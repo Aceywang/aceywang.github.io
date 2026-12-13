@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endsight | Sicheng (Acey) Wang</title>
+  <meta name="description" content="A Love Letter variant where you play two cards and their sum decides your move.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/endsight.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/endsight.html">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
+  <script src="assets/links.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-side="Endsight">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="32" height="32">
+        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <nav class="nav-menu" id="nav-menu">
+        <a class="nav-link" href="index.html#work">Work</a>
+        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Design CV</a>
+        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Production CV</a>
+        <a class="nav-link" href="zh/endsight.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a class="nav-mail" href="mailto:alexios.wsc11@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band band--light proj-head">
+      <div class="wrap">
+        <h1 class="rv">Endsight</h1>
+        <dl class="proj-meta">
+          <div class="rv">
+            <dt>Role:</dt>
+            <dd>Lead designer (gameplay, mechanics, art direction, worldbuilding) and playtest organizer</dd>
+          </div>
+          <div class="rv">
+            <dt>Team:</dt>
+            <dd>Course project (DGM 6650) with Fangda Song and Xiaolong Xu, who prepared materials, summarized playtests, coordinated the team, and pushed back on rules that got too complex</dd>
+          </div>
+          <div class="rv">
+            <dt>Timeline:</dt>
+            <dd>Oct 2026</dd>
+          </div>
+          <div class="rv">
+            <dt>Players:</dt>
+            <dd>2 to 6</dd>
+          </div>
+        </dl>
+        <div class="btn-row rv">
+          <a class="btn btn--secondary" href="assets/endsight/Endsight_Rulebook_v5.pdf" target="_blank" rel="noopener" data-file>Rulebook (PDF)</a>
+          <a class="btn btn--primary" data-link="playingcards" target="_blank" rel="noopener">Play online on PlayingCards.io</a>
+        </div>
+        <div class="cards6">
+          <figure class="fig">
+            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-dawn.png" alt="Endsight card: Dawn"></div>
+          </figure>
+          <figure class="fig">
+            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-dusk.png" alt="Endsight card: Dusk"></div>
+          </figure>
+          <figure class="fig">
+            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-night.png" alt="Endsight card: Night"></div>
+          </figure>
+          <figure class="fig">
+            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-bloodmoon.png" alt="Endsight card: Blood Moon"></div>
+          </figure>
+          <figure class="fig">
+            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-omega.png" alt="Endsight card: Omega"></div>
+          </figure>
+          <figure class="fig">
+            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-lore.png" alt="Endsight card: Lore"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">01</span>
+          <h2>Overview</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">Endsight is a variant of Love Letter (by Seiji Kanai), built for a course assignment. Players are seers racing toward a final vision.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">02</span>
+          <h2>The core change: play two, keep one</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">In Love Letter, you hold two cards and play one, so each turn has two options. In Endsight, you draw two, hold three, then play two and keep one, so each turn has three options. The two cards you play are added together, and the total (0 to 8) decides which of nine effects you trigger. If both cards share a color, you also trigger an extra effect called an Echo. Every choice changes both your effect and your hand.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">03</span>
+          <h2>Iteration</h2>
+        </header>
+        <div class="prose">
+          <ul>
+            <li class="rv">After week 2, my instructor and our first playtest agreed the game was too complex. I kept "play two, keep one" and cut everything else back: six color combinations became three Echoes, three extra markers and one effect were removed, and Afterimage became a simple card swap.</li>
+            <li class="rv">Playtests showed some new rules were unclear, so I rewrote them (rulebook v3 to v4).</li>
+            <li class="rv">After the final class playtest and seven written peer reviews, I removed Snuff, which felt like random revenge, and moved each special case next to the rule it affects (v5).</li>
+            <li class="rv">I did not take every note. Classmates suggested adding symbols to the colors, but each color already has a name and a distinct art style, so symbols would only add clutter.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">04</span>
+          <h2>Playtesting</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">Seven to eight rounds with three to four players each, including extra sessions I organized in class.</p>
+        </div>
+        <figure class="fig">
+          <div class="media wipe" data-zoom data-optional><img src="assets/endsight/table.jpg" alt="Endsight being played at a table" loading="lazy"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">05</span>
+          <h2>Deadline call</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">On submission day, with about seven hours left, I set priorities: required components first, then the rulebook, then the reflection. I reprinted only the rulebook.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">06</span>
+          <h2>How AI was used</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">I generated the card art with ChatGPT, using prompts written with Claude. Card text layout and print files were produced by a script.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="band band--green pager">
+      <div class="wrap">
+        <a class="btn btn--secondary rv" href="index.html#work">Back to all work</a>
+        <a class="btn btn--primary rv" href="circuit-confession.html">Next: Circuit Confession</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="band band--light site-footer">
+    <div class="wrap">
+      <p class="rv">Contact: <a href="mailto:alexios.wsc11@gmail.com">alexios.wsc11@gmail.com</a></p>
+      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </footer>
+</body>
+</html>

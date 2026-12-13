@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circuit Confession | Sicheng (Acey) Wang</title>
+  <meta name="description" content="A hub and three areas, each built on a different spatial rule.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/circuit-confession.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/circuit-confession.html">
+  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
+  <script src="assets/links.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-side="Circuit Confession">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="32" height="32">
+        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+      <nav class="nav-menu" id="nav-menu">
+        <a class="nav-link" href="index.html#work">Work</a>
+        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Design CV</a>
+        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Production CV</a>
+        <a class="nav-link" href="zh/circuit-confession.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+        <a class="nav-mail" href="mailto:alexios.wsc11@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band band--light proj-head">
+      <div class="wrap">
+        <h1 class="rv">Circuit Confession</h1>
+        <dl class="proj-meta">
+          <div class="rv">
+            <dt>Role:</dt>
+            <dd>Solo designer (level design, puzzle design, narrative)</dd>
+          </div>
+          <div class="rv">
+            <dt>Built with:</dt>
+            <dd>Unreal Engine 5.8, Blueprints, C++, Python editor scripting</dd>
+          </div>
+          <div class="rv">
+            <dt>Timeline:</dt>
+            <dd>Oct to Dec 2026, about 7 weeks</dd>
+          </div>
+          <div class="rv">
+            <dt>Platform:</dt>
+            <dd>Windows PC</dd>
+          </div>
+        </dl>
+        <div class="media media--embed wipe" data-embed="youtube" data-title="Circuit Confession playthrough video"></div>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">01</span>
+          <h2>Overview</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">Circuit Confession is a puzzle-adventure whitebox level set in an abandoned research facility. Three areas surround a central hub, and each area teaches one rule of its own.</p>
+        </div>
+        <figure class="fig">
+          <div class="media wipe" data-zoom><img src="assets/circuit-confession/hub.jpg" alt="The central hub of the abandoned research facility" loading="lazy"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">02</span>
+          <h2>Below: one ring, every route</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">A vertical shaft with a rotating ring at its center. Each turn of the ring lines the stairs up with a different floor, so every route starts from the ring and returns to it. In my first playtest I found players could reach the long back route before they understood the switches, so I added an interlocked gate that closes that route while the main gate is open.</p>
+        </div>
+        <figure class="fig">
+          <div class="media wipe" data-zoom><img src="assets/circuit-confession/below-ring.jpg" alt="The vertical shaft in Below, with the rotating ring at its center" loading="lazy"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">03</span>
+          <h2>The Labs: rules before rooms</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">I wrote the rules for this area first: every hazard is visible, getting caught means you fall, each room has one solution, and the devices set the order of steps. Room layouts were generated by AI from these rules, then I playtested each room and revised it. Playtest changes included larger rooms, one wire per device, shutters slowed to 3.6 m/s, conveyor belts redrawn so they no longer look like floor grates, and rooms that reset after a fall.</p>
+        </div>
+        <figure class="fig">
+          <div class="media wipe" data-zoom><img src="assets/circuit-confession/labs-room.jpg" alt="A room in The Labs" loading="lazy"></div>
+        </figure>
+        <div class="prose">
+          <p class="rv">The tower room is inspired by the "Gatekeeper" level in Ghostrunner. The platform keeps descending, then the camera turns straight down and the room becomes a top-down dodging challenge. Difficulty rises one step at a time: either the safe zone shrinks or the lasers start moving, never both. Laser patterns borrow from bullet-hell shooters.</p>
+        </div>
+        <figure class="fig">
+          <div class="media wipe" data-zoom><img src="assets/circuit-confession/labs-tower-topdown.jpg" alt="The tower room in The Labs, with the camera turned straight down" loading="lazy"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">04</span>
+          <h2>Duality: three rooms, three rules of space</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">The player links with a companion and enters a series of consciousness rooms.</p>
+        </div>
+        <ul class="rooms">
+          <li>
+            <p class="rv"><strong>Portal room.</strong> One place exists in two states, intact and collapsed. A doorframe stands at the same spot in both, and through it you see the other state live. Walk through and you switch. What you do in the intact state also happens in the collapsed one, but not the other way around. The companion always stays in the intact state. The path hides in the differences: a gap you cannot cross becomes passable once a pillar has fallen across it, and a cliff becomes a slope of rubble. Two paths exist only in the collapsed state, so you have to look through the frame to choose the right one.</p>
+            <div class="fig-row fig-row--3">
+              <figure class="fig">
+                <div class="media wipe" data-zoom><img src="assets/circuit-confession/portal-intact.jpg" alt="The portal room in its intact state" loading="lazy"></div>
+              </figure>
+              <figure class="fig">
+                <div class="media wipe" data-zoom><img src="assets/circuit-confession/portal-collapsed.jpg" alt="The portal room in its collapsed state" loading="lazy"></div>
+              </figure>
+              <figure class="fig">
+                <div class="media wipe" data-optional><video src="assets/circuit-confession/clip-portal.mp4" muted loop playsinline preload="metadata" aria-label="Short clip of the portal room"></video></div>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <p class="rv"><strong>Infinite corridor.</strong> A zigzag corridor of four segments: a stopped factory line, a cathedral, a forest, and a time rift, each with its own color. As you walk forward, the segment behind you moves ahead of you, so the corridor never ends. The corners block your view, so you never see the move. The way out is behind you: the plate your companion must stand on sits at the far end of the platform you just reached, facing back the way you came. You only find it if you turn around.</p>
+            <div class="fig-row fig-row--3">
+              <figure class="fig">
+                <div class="media wipe" data-zoom><img src="assets/circuit-confession/corridor.jpg" alt="The infinite corridor" loading="lazy"></div>
+              </figure>
+              <figure class="fig">
+                <div class="media wipe" data-zoom><img src="assets/circuit-confession/corridor-plate.jpg" alt="The plate in the infinite corridor where the companion must stand" loading="lazy"></div>
+              </figure>
+              <figure class="fig">
+                <div class="media wipe" data-optional><video src="assets/circuit-confession/clip-corridor.mp4" muted loop playsinline preload="metadata" aria-label="Short clip of the infinite corridor"></video></div>
+              </figure>
+            </div>
+          </li>
+          <li>
+            <p class="rv"><strong>Time-stop room.</strong> The room is the moment of the accident: the test lab at 2:09 a.m., frozen mid-explosion. The floor is a time walkway. Walking along it moves time forward or back at a steady pace, and the debris flies out or returns with you. The piece your companion stands on ignores time. You build a path from pieces at different moments: your companion pins one piece in place, then you walk to another moment to line up the rest. Four puzzles, each adding one rule.</p>
+            <figure class="fig">
+              <div class="media media--narrow wipe" data-optional><video src="assets/circuit-confession/clip-timestop.mp4" muted loop playsinline preload="metadata" aria-label="Short clip of the time-stop room"></video></div>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">05</span>
+          <h2>Top-down maps</h2>
+        </header>
+        <div class="fig-row">
+          <figure class="fig">
+            <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-hub.png" alt="Top-down map of the hub" loading="lazy"></div>
+            <figcaption class="rv">Hub</figcaption>
+          </figure>
+          <figure class="fig">
+            <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-below.png" alt="Top-down map of Below" loading="lazy"></div>
+            <figcaption class="rv">Below</figcaption>
+          </figure>
+          <figure class="fig">
+            <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-labs.png" alt="Top-down map of The Labs" loading="lazy"></div>
+            <figcaption class="rv">The Labs</figcaption>
+          </figure>
+          <figure class="fig">
+            <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-duality.png" alt="Top-down map of Duality" loading="lazy"></div>
+            <figcaption class="rv">Duality</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">06</span>
+          <h2>Iteration: the time-stop room</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">The first version was a set of floating islands that changed position. In playtests the pattern was hard to read and not fun, so I scrapped it and rebuilt the room around one idea: the rules of the space itself should change. After that, playtests led to three fixes:</p>
+          <ol class="rv">
+            <li>Time jumped instantly to wherever you stepped, which felt jarring. Now it flows at a steady pace, and a line of light marks the current moment.</li>
+            <li>I got stuck on the second puzzle because the timeline read right to left. It now reads left to right, the same direction you face as you move forward.</li>
+            <li>The last puzzle could be solved without the companion, so I added a door that opens only when the companion stands on it.</li>
+          </ol>
+        </div>
+        <div class="fig-row">
+          <figure class="fig">
+            <div class="media wipe" data-zoom data-optional><img src="assets/circuit-confession/timestop-old.jpg" alt="The first version of the time-stop room, built from floating islands" loading="lazy"></div>
+          </figure>
+          <figure class="fig">
+            <div class="media wipe" data-zoom><img src="assets/circuit-confession/timestop.jpg" alt="The time-stop room, frozen mid-explosion" loading="lazy"></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--green">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">07</span>
+          <h2>Process</h2>
+        </header>
+        <div class="prose">
+          <ul>
+            <li class="rv">Six packaged versions, each one playtested and fixed before the next. Four external playtesters were happy with the gameplay. Their feedback mostly found edge-case bugs, and I fixed them.</li>
+            <li class="rv">Before every change, a checklist: what changes, why, what I will see, and what is out of scope. A change counts as done only when I have seen it in game.</li>
+            <li class="rv">After two full playthroughs, I cut combat, enemies, the boss, and most audio to keep the level focused on its puzzles.</li>
+            <li class="rv">External builds record play data. When a playtester reported shutters "moving wildly" after a fall, the data showed they had re-entered the room before the shutter reset. I fixed the timing and reproduced the fix in the editor.</li>
+            <li class="rv">Performance target: 1080p at 120 fps on a GTX 1060 class GPU. I cut frame time from 5.2 to 9.2 ms down to 2.4 to 4.2 ms (measured on my development PC).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--light">
+      <div class="wrap">
+        <header class="sec-head rv">
+          <span class="sec-num">08</span>
+          <h2>How AI was used</h2>
+        </header>
+        <div class="prose">
+          <p class="rv">I designed the level, its rules, and its puzzles. The whitebox geometry, Blueprints, and C++ were built by Claude (Anthropic) through Python editor scripts, following my instructions. I reviewed and playtested every change. Room layouts in The Labs were generated by AI from my rules and revised through my playtests. The concept art is AI-generated (ChatGPT).</p>
+        </div>
+        <figure class="fig">
+          <div class="media wipe" data-zoom><img src="assets/circuit-confession/concept-art.jpg" alt="AI-generated concept art for Circuit Confession" loading="lazy"></div>
+          <figcaption class="rv">AI-generated concept art (ChatGPT).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="band band--green pager">
+      <div class="wrap">
+        <a class="btn btn--secondary rv" href="index.html#work">Back to all work</a>
+        <a class="btn btn--primary rv" href="bitter-banquet.html">Next: Bitter Banquet</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="band band--light site-footer">
+    <div class="wrap">
+      <p class="rv">Contact: <a href="mailto:alexios.wsc11@gmail.com">alexios.wsc11@gmail.com</a></p>
+      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
+    </div>
+  </footer>
+</body>
+</html>

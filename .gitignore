@@ -1,0 +1,9 @@
+# 只留在本地，不推送到公开仓库
+CLAUDE.md
+Acey_Portfolio_Site_Spec.md
+.claude/
+
+# 系统生成的杂项文件
+.DS_Store
+Thumbs.db
+desktop.ini
