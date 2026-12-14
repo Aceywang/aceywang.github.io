@@ -34,7 +34,7 @@
         <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>设计简历</a>
         <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>制作简历</a>
         <a class="nav-link" href="../circuit-confession.html" hreflang="en" lang="en">EN</a>
-        <a class="nav-mail" href="mailto:alexios.wsc11@gmail.com" aria-label="发邮件">
+        <a class="nav-mail" href="mailto:acey.wang.game@gmail.com" aria-label="发邮件">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
         </a>
       </nav>
@@ -74,7 +74,7 @@
           <h2>概述</h2>
         </header>
         <div class="prose">
-          <p class="rv">Circuit Confession 是一个解谜冒险白盒关卡，场景是一座废弃的研究设施。中心大厅周围有三个区域，每个区域教给玩家一条它自己的规则。</p>
+          <p class="rv">Circuit Confession 是一个解谜冒险白盒关卡，场景是一座废弃的研究设施。关卡是竖着叠起来的，从下到上依次是围绕电梯井的检修竖井、中心大厅、同伴区域的现实房间和实验室。大厅是中枢，玩家在区域之间都会回到这里；每个区域都围绕各自的一套机制展开。</p>
         </div>
         <figure class="fig">
           <div class="media wipe" data-zoom><img src="../assets/circuit-confession/hub.jpg" alt="废弃研究设施的中心大厅" loading="lazy"></div>
@@ -89,7 +89,7 @@
           <h2>Below：一个环，串起所有路线</h2>
         </header>
         <div class="prose">
-          <p class="rv">一条竖井，中间是一个旋转环。环每转一次，楼梯就对上另一层，所以每条路线都从环出发，最后又回到环上。第一次测试时我发现，玩家还没弄懂开关，就已经能走到后面那条长路线上了，于是我加了一道联锁门：主门开着的时候，这条路线是关上的。</p>
+          <p class="rv">一条竖井，中间是一个旋转环，四周围着三层环形楼层和一层底层地面。环上有三道楼梯，每层一道；环每转一次，每道楼梯都会转到本层的另一个房间，所以每条路线都从环出发，最后又回到环上。第一次测试时我发现，玩家还没弄懂开关，就已经能走到后面那条长路线上了，于是我加了一道联锁门：主门开着的时候，这条路线是关上的。</p>
         </div>
         <figure class="fig">
           <div class="media wipe" data-zoom><img src="../assets/circuit-confession/below-ring.jpg" alt="Below 区域的竖井，中间是旋转环" loading="lazy"></div>
@@ -104,7 +104,7 @@
           <h2>The Labs：先定规则，再做房间</h2>
         </header>
         <div class="prose">
-          <p class="rv">这个区域我先写了规则：所有危险都看得见；中招就会掉下去；每个房间只有一种解法；操作顺序由机关决定。房间布局是 AI 按这些规则生成的，之后我逐个房间测试、修改。根据测试做的调整有：房间加大；每个机关只接一根线；挡板速度降到 3.6 m/s；传送带重画，不再像地面格栅；掉下去之后房间会重置。</p>
+          <p class="rv">这个区域我先写了规则：所有危险都看得见；中招就算失败；每个房间只有一种解法；操作顺序由机关决定。然后我逐个设计房间，每个房间都经过测试和修改。根据测试做的调整有：房间加大；每个机关只接一根线；移动护盾的速度降到 3.6 m/s；传送带重画，不再像地面格栅；失败后房间会重置。</p>
         </div>
         <figure class="fig">
           <div class="media wipe" data-zoom><img src="../assets/circuit-confession/labs-room.jpg" alt="The Labs 里的一个房间" loading="lazy"></div>
@@ -122,10 +122,10 @@
       <div class="wrap">
         <header class="sec-head rv">
           <span class="sec-num">04</span>
-          <h2>Duality：三个房间，三种空间规则</h2>
+          <h2>Duality：七个意识房间，各有一条规则</h2>
         </header>
         <div class="prose">
-          <p class="rv">玩家和一名同伴建立连接，进入一个接一个的意识房间。</p>
+          <p class="rv">玩家和一名同伴建立连接，依次进入七个意识房间。下面是其中三个：</p>
         </div>
         <ul class="rooms">
           <li>
@@ -157,7 +157,7 @@
             </div>
           </li>
           <li>
-            <p class="rv"><strong>时停房间。</strong>这个房间就是事故发生的那一刻：凌晨 2:09 的测试实验室，定格在爆炸的瞬间。地面是一条时间走道，沿着它走，时间会匀速往前或往回走，碎片也跟着你飞出去或飞回来。同伴站着的那块碎片不受时间影响。你要用不同时刻的碎片拼出一条路：同伴先把一块碎片定在原处，你再走到另一个时刻，把其余的碎片对齐。一共四个谜题，每个多一条规则。</p>
+            <p class="rv"><strong>时停房间。</strong>这个房间就是事故发生的那一刻：凌晨 2:09 的实验舱，定格在爆炸的瞬间。地面是一条时间走道，沿着它走，时间会匀速往前或往回走，碎片也跟着你飞出去或飞回来。同伴站着的那块碎片不受时间影响。你要用不同时刻的碎片拼出一条路：同伴先把一块碎片定在原处，你再走到另一个时刻，把其余的碎片对齐。一共四个谜题，每个多一条规则。</p>
             <figure class="fig">
               <div class="media media--narrow wipe" data-optional><video src="../assets/circuit-confession/clip-timestop.mp4" muted loop playsinline preload="metadata" aria-label="时停房间短片"></video></div>
             </figure>
@@ -170,25 +170,30 @@
       <div class="wrap">
         <header class="sec-head rv">
           <span class="sec-num">05</span>
-          <h2>俯视地图</h2>
+          <h2>关卡布局</h2>
         </header>
-        <div class="fig-row">
-          <figure class="fig">
-            <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-hub.png" alt="中心大厅俯视地图" loading="lazy"></div>
-            <figcaption class="rv">中心大厅</figcaption>
+        <div class="layout-grid">
+          <figure class="fig layout-section">
+            <div class="media media--tall wipe" data-zoom><img src="../assets/circuit-confession/side-section.png" alt="UE5 编辑器里的关卡侧视剖面图，从下到上依次是围绕电梯井的检修竖井、中心大厅、同伴区域的现实房间和实验室" loading="lazy"></div>
           </figure>
-          <figure class="fig">
-            <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-below.png" alt="Below 俯视地图" loading="lazy"></div>
-            <figcaption class="rv">Below</figcaption>
-          </figure>
-          <figure class="fig">
-            <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-labs.png" alt="The Labs 俯视地图" loading="lazy"></div>
-            <figcaption class="rv">The Labs</figcaption>
-          </figure>
-          <figure class="fig">
-            <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-duality.png" alt="Duality 俯视地图" loading="lazy"></div>
-            <figcaption class="rv">Duality</figcaption>
-          </figure>
+          <div class="layout-tops">
+            <figure class="fig">
+              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-hub.png" alt="UE5 编辑器里中心大厅的俯视图" loading="lazy"></div>
+              <figcaption class="rv">中心大厅</figcaption>
+            </figure>
+            <figure class="fig">
+              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-below.png" alt="UE5 编辑器里 Below 的俯视图" loading="lazy"></div>
+              <figcaption class="rv">Below</figcaption>
+            </figure>
+            <figure class="fig">
+              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-labs.png" alt="UE5 编辑器里 The Labs 的俯视图" loading="lazy"></div>
+              <figcaption class="rv">The Labs</figcaption>
+            </figure>
+            <figure class="fig">
+              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-duality.png" alt="Duality 现实房间和意识房间的俯视图拼合示意，不按比例" loading="lazy"></div>
+              <figcaption class="rv">Duality</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -226,11 +231,10 @@
         </header>
         <div class="prose">
           <ul>
-            <li class="rv">一共打包了六个版本，每个版本都测试、修好之后才做下一个。四位外部测试者对玩法很满意，他们的反馈主要是找出了一些边界情况下的 bug，我都修好了。</li>
+            <li class="rv">打包了 25 个以上的版本，每个都测试、修好之后才做下一个。四位外部测试者对玩法很满意，他们的反馈主要是找出了一些边界情况下的 bug，我都修好了。</li>
             <li class="rv">每次改动之前先过一遍清单：改什么、为什么改、改完应该看到什么、哪些不在这次范围内。只有在游戏里亲眼看到效果，这次改动才算完成。</li>
-            <li class="rv">完整通关两遍之后，我砍掉了战斗、敌人、Boss 和大部分音频，让关卡集中在谜题上。</li>
-            <li class="rv">外部测试版会记录游玩数据。有位测试者说掉下去之后挡板“乱动”，数据显示，这位测试者是在挡板复位之前就重新进了房间。我改了复位的时机，并在编辑器里复现了一遍，确认已经修好。</li>
-            <li class="rv">性能目标：GTX 1060 级别的显卡上跑到 1080p、120 fps。我把每帧耗时从 5.2 到 9.2 ms 降到了 2.4 到 4.2 ms（在我的开发电脑上测得）。</li>
+            <li class="rv">完整通关两遍之后，我取消了后续的战斗开发（巡逻、远程敌人、Boss），音效也只保留脚步声，让关卡集中在谜题上。后来发现翻滚能跳过一个谜题房间，我就去掉了玩家的攻击和翻滚。</li>
+            <li class="rv">外部测试版会记录游玩数据。有位测试者说失败之后护盾“乱动”，数据显示，这位测试者是在护盾复位之前就重新进了房间。我改了复位的时机，并在编辑器里复现了一遍，确认已经修好。</li>
           </ul>
         </div>
       </div>
@@ -243,12 +247,8 @@
           <h2>AI 的使用</h2>
         </header>
         <div class="prose">
-          <p class="rv">关卡、关卡规则和谜题都是我设计的。白盒几何、蓝图和 C++ 是 Claude（Anthropic）按我的指示，通过 Python 编辑器脚本搭出来的。每一处改动我都检查过、亲自测过。The Labs 的房间布局由 AI 按我的规则生成，再经过我的测试修改。概念图是 AI 生成的（ChatGPT）。</p>
+          <p class="rv">游戏设计、关卡设计和叙事都是我做的：关卡、关卡规则、谜题，还有每一个房间，都是我逐个设计的。Claude（Anthropic）按照我的设计，通过 Python 编辑器脚本搭出了白盒几何和蓝图，并编写了 C++。每一处改动我都检查过、亲自测过。</p>
         </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/circuit-confession/concept-art.jpg" alt="Circuit Confession 的 AI 概念图" loading="lazy"></div>
-          <figcaption class="rv">AI 生成的概念图（ChatGPT）。</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -262,7 +262,7 @@
 
   <footer class="band band--light site-footer">
     <div class="wrap">
-      <p class="rv">联系方式：<a href="mailto:alexios.wsc11@gmail.com">alexios.wsc11@gmail.com</a></p>
+      <p class="rv">联系方式：<a href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a></p>
       <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
   </footer>

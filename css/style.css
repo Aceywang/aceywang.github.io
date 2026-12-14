@@ -700,6 +700,29 @@ p { margin: 0; }
   .proj-meta > div:nth-child(n) { grid-column: 1 / -1; }
 }
 
+/* Circuit Confession 关卡布局：左边侧视剖面图，右边 2×2 俯视图 */
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: start;
+}
+.layout-grid > .layout-section { grid-column: 1 / span 5; }
+.layout-grid > .layout-tops {
+  grid-column: 6 / span 7;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.js .media--tall:not(.is-loaded) { aspect-ratio: 2 / 3; }
+@media (max-width: 767px) {
+  .layout-grid > .layout-section,
+  .layout-grid > .layout-tops { grid-column: 1 / -1; }
+}
+@media (max-width: 599px) {
+  .layout-grid > .layout-tops { grid-template-columns: 1fr; }
+}
+
 /* Endsight 卡面图一排 */
 .cards6 {
   display: grid;

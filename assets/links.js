@@ -21,5 +21,5 @@ window.SITE_LINKS = {
   playingcards: "",
 
   // 底部的 LinkedIn 个人主页
-  linkedin: ""
+  linkedin: "https://www.linkedin.com/in/acey-wang"
 };
