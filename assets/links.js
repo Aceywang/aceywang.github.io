@@ -14,6 +14,9 @@ window.SITE_LINKS = {
   // 例如 "https://www.bilibili.com/video/BVxxxxxxxxxx"（要带 BV 号的完整链接，b23.tv 短链接认不出来）
   bilibili: "",
 
+  // Circuit Confession 的 Windows 试玩版下载页
+  circuitDemo: "https://acey-wang.itch.io/circuit-confession",
+
   // Bitter Banquet 在 itch.io 的试玩页
   itch: "https://acey-wang.itch.io/bitter-banquet",
 

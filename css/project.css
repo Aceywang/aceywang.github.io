@@ -1864,6 +1864,10 @@ html.viewing {
   .chapters span {
     font-size: 11px;
   }
+  .circuit-confession .actions .btn--secondary {
+    padding-inline: 9px;
+    gap: 6px;
+  }
   .endsight .actions {
     gap: 6px;
   }
