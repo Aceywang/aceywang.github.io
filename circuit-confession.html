@@ -1,270 +1,1399 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Circuit Confession | Sicheng (Acey) Wang</title>
-  <meta name="description" content="A hub and three areas, each built on a different spatial rule.">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/circuit-confession.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/circuit-confession.html">
-  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
-  <script src="assets/links.js" defer></script>
-  <script src="js/main.js" defer></script>
-</head>
-<body data-side="Circuit Confession">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Circuit Confession | Sicheng (Acey) Wang</title>
+    <meta
+      name="description"
+      content="Circuit Confession is a UE5 puzzle level built around a rotating ring, a sequence of stealth puzzles and seven rooms shared with a companion."
+    />
+    <meta name="theme-color" content="#0d2436" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aceywang.github.io/circuit-confession.html" />
+    <link rel="alternate" hreflang="en" href="https://aceywang.github.io/circuit-confession.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/circuit-confession.html" />
+    <link rel="alternate" hreflang="x-default" href="https://aceywang.github.io/circuit-confession.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aceywang.github.io/circuit-confession.html" />
+    <meta property="og:title" content="Circuit Confession | Sicheng (Acey) Wang" />
+    <meta
+      property="og:description"
+      content="Circuit Confession is a UE5 puzzle level built around a rotating ring, a sequence of stealth puzzles and seven rooms shared with a companion."
+    />
+    <meta property="og:image" content="https://aceywang.github.io/assets/circuit-confession/reel.jpg" />
+    <link
+      rel="preload"
+      href="assets/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/project.css" />
+    <script defer src="assets/links.js"></script>
+    <script defer src="js/art.js"></script>
 
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/logo.svg" alt="" width="32" height="32">
-        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <nav class="nav-menu" id="nav-menu">
-        <a class="nav-link" href="index.html#work">Work</a>
-        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Design CV</a>
-        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Production CV</a>
-        <a class="nav-link" href="zh/circuit-confession.html" hreflang="zh-CN" lang="zh-CN">中文</a>
-        <a class="nav-mail" href="mailto:acey.wang.game@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
-        </a>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/project.js"></script>
+    <link rel="stylesheet" href="css/iteration.css" />
+    <script defer src="js/iteration.js"></script>
+  </head>
+  <body id="top" class="case circuit-confession" data-hue="1">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Sicheng (Acey) Wang"
+        ><img alt="" src="assets/logo.svg" /><span>Sicheng <i class="acey">(Acey)</i> Wang</span></a
+      >
+      <nav aria-label="Main">
+        <a class="all" href="index.html#work">Projects</a
+        ><a href="assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener"
+          >Design CV<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener"
+          >Production CV<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="mailto:acey.wang.game@gmail.com"
+          >Email<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a class="locale" lang="zh-CN" hreflang="zh-CN" href="zh/circuit-confession.html">中文</a>
       </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="band band--light proj-head">
-      <div class="wrap">
-        <h1 class="rv">Circuit Confession</h1>
-        <dl class="proj-meta">
-          <div class="rv">
-            <dt>Role:</dt>
-            <dd>Solo designer (level design, puzzle design, narrative)</dd>
-          </div>
-          <div class="rv">
-            <dt>Built with:</dt>
-            <dd>Unreal Engine 5.8, Blueprints, C++, Python editor scripting</dd>
-          </div>
-          <div class="rv">
-            <dt>Timeline:</dt>
-            <dd>Oct to Dec 2026, about 7 weeks</dd>
-          </div>
-          <div class="rv">
-            <dt>Platform:</dt>
-            <dd>Windows PC</dd>
-          </div>
-        </dl>
-        <div class="media media--embed wipe" data-embed="youtube" data-title="Circuit Confession playthrough video"></div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">01</span>
-          <h2>Overview</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">Circuit Confession is a puzzle-adventure whitebox level set in an abandoned research facility. The level is stacked vertically, from bottom to top: a maintenance well around the elevator shaft, a central hall, the real rooms of the companion area, and the labs. The hall is the hub the player returns to between areas, and each area is built around its own mechanic.</p>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="backplane" aria-hidden="true">
+          <div class="haze h1"></div>
+          <div class="drawings" data-motif="1"></div>
         </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="assets/circuit-confession/hub.jpg" alt="The central hub of the abandoned research facility" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">02</span>
-          <h2>Below: one ring, every route</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">A vertical shaft with a rotating ring at its center, surrounded by three ring-shaped floors and a ground level. The ring has three stairs, one for each floor, and each turn swings every stair to a different room on its floor, so every route starts from the ring and returns to it. In my first playtest I found players could reach the long back route before they understood the switches, so I added an interlocked gate that closes that route while the main gate is open.</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="assets/circuit-confession/below-ring.jpg" alt="The vertical shaft in Below, with the rotating ring at its center" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">03</span>
-          <h2>The Labs: rules before rooms</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">I wrote the rules for this area first: every hazard is visible, getting caught means you fail, each room has one solution, and the devices set the order of steps. Then I designed each room one by one, playtested it, and revised it. Playtest changes included larger rooms, one wire per device, moving shields slowed to 3.6 m/s, conveyor belts redrawn so they no longer look like floor grates, and rooms that reset after a failure.</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="assets/circuit-confession/labs-room.jpg" alt="A room in The Labs" loading="lazy"></div>
-        </figure>
-        <div class="prose">
-          <p class="rv">The tower room is inspired by the "Gatekeeper" level in Ghostrunner. The platform keeps descending, then the camera turns straight down and the room becomes a top-down dodging challenge. Difficulty rises one step at a time: either the safe zone shrinks or the lasers start moving, never both. Laser patterns borrow from bullet-hell shooters.</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="assets/circuit-confession/labs-tower-topdown.jpg" alt="The tower room in The Labs, with the camera turned straight down" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">04</span>
-          <h2>Duality: seven consciousness rooms, each with its own rule</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">The player links with a companion and enters a series of seven consciousness rooms. Three of them:</p>
-        </div>
-        <ul class="rooms">
-          <li>
-            <p class="rv"><strong>Portal room.</strong> One place exists in two states, intact and collapsed. A doorframe stands at the same spot in both, and through it you see the other state live. Walk through and you switch. What you do in the intact state also happens in the collapsed one, but not the other way around. The companion always stays in the intact state. The path hides in the differences: a gap you cannot cross becomes passable once a pillar has fallen across it, and a cliff becomes a slope of rubble. Two paths exist only in the collapsed state, so you have to look through the frame to choose the right one.</p>
-            <div class="fig-row fig-row--3">
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="assets/circuit-confession/portal-intact.jpg" alt="The portal room in its intact state" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="assets/circuit-confession/portal-collapsed.jpg" alt="The portal room in its collapsed state" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-optional><video src="assets/circuit-confession/clip-portal.mp4" muted loop playsinline preload="metadata" aria-label="Short clip of the portal room"></video></div>
-              </figure>
+        <div class="page">
+          <div class="twocol">
+            <div class="about">
+              <p class="kicker">
+                <svg
+                  aria-hidden="true"
+                  class="emblem"
+                  viewbox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+                  <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+                  <circle cx="42" cy="24" r="2.1"></circle>
+                  <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+                >UE5 puzzle adventure · PC
+              </p>
+              <h1>Circuit Confession</h1>
+              <p class="role">Solo level and puzzle designer <span>·</span> Oct–Dec 2026</p>
+              <p class="pitch">
+                I designed the layout, mechanics and puzzles for three areas in a research facility. Players
+                reconfigure a shaft, navigate a series of stealth puzzles and work with a companion to find
+                paths through changing spaces.
+              </p>
+              <div class="actions">
+                <button class="btn btn--primary" data-seek="0" type="button">
+                  <svg
+                    class="play"
+                    width="20"
+                    height="20"
+                    viewbox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                  >Watch the reel</button
+                ><a
+                  class="outside"
+                  data-link="video"
+                  href="https://youtu.be/WHIrLwgOJdg"
+                  target="_blank"
+                  rel="noopener"
+                  >YouTube
+                  <svg
+                    aria-hidden="true"
+                    class="arrow"
+                    viewbox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg
+                ></a>
+              </div>
+              <a class="teamlink" href="#credits">Independent project · Unreal Engine 5.8 · Credits ↓</a>
             </div>
-          </li>
-          <li>
-            <p class="rv"><strong>Infinite corridor.</strong> A zigzag corridor of four segments: a stopped factory line, a cathedral, a forest, and a time rift, each with its own color. As you walk forward, the segment behind you moves ahead of you, so the corridor never ends. The corners block your view, so you never see the move. The way out is behind you: the plate your companion must stand on sits at the far end of the platform you just reached, facing back the way you came. You only find it if you turn around.</p>
-            <div class="fig-row fig-row--3">
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="assets/circuit-confession/corridor.jpg" alt="The infinite corridor" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="assets/circuit-confession/corridor-plate.jpg" alt="The plate in the infinite corridor where the companion must stand" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-optional><video src="assets/circuit-confession/clip-corridor.mp4" muted loop playsinline preload="metadata" aria-label="Short clip of the infinite corridor"></video></div>
-              </figure>
+            <div class="feature">
+              <div id="showreel" class="screen">
+                <button
+                  type="button"
+                  class="reel"
+                  data-seek="0"
+                  aria-label="Circuit Confession level design reel with English captions"
+                >
+                  <img
+                    src="assets/circuit-confession/preview/reel-1080.webp"
+                    width="1600"
+                    height="900"
+                    alt=""
+                    fetchpriority="high"
+                  /><span
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                  ></span>
+                </button>
+              </div>
+              <div class="chapters">
+                <button type="button" data-seek="0"><span>0:00</span> Hub</button
+                ><button type="button" data-seek="15"><span>0:15</span> Below</button
+                ><button type="button" data-seek="29"><span>0:29</span> The Labs</button
+                ><button type="button" data-seek="71"><span>1:11</span> Duality</button
+                ><button type="button" data-seek="93"><span>1:33</span> Corridor</button
+                ><button type="button" data-seek="122"><span>2:02</span> Time</button>
+              </div>
             </div>
-          </li>
-          <li>
-            <p class="rv"><strong>Time-stop room.</strong> The room is the moment of the accident: the test lab at 2:09 a.m., frozen mid-explosion. The floor is a time walkway. Walking along it moves time forward or back at a steady pace, and the debris flies out or returns with you. The piece your companion stands on ignores time. You build a path from pieces at different moments: your companion pins one piece in place, then you walk to another moment to line up the rest. Four puzzles, each adding one rule.</p>
-            <figure class="fig">
-              <div class="media media--narrow wipe" data-optional><video src="assets/circuit-confession/clip-timestop.mp4" muted loop playsinline preload="metadata" aria-label="Short clip of the time-stop room"></video></div>
-            </figure>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">05</span>
-          <h2>Level layout</h2>
-        </header>
-        <div class="layout-grid">
-          <figure class="fig layout-section">
-            <div class="media media--tall wipe" data-zoom><img src="assets/circuit-confession/side-section.png" alt="Side section of the level in the UE5 editor, showing the maintenance well around the elevator shaft, the central hall, the real rooms of the companion area, and the labs stacked from bottom to top" loading="lazy"></div>
-          </figure>
-          <div class="layout-tops">
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-hub.png" alt="Top view of the hub in the UE5 editor" loading="lazy"></div>
-              <figcaption class="rv">Hub</figcaption>
-            </figure>
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-below.png" alt="Top view of Below in the UE5 editor" loading="lazy"></div>
-              <figcaption class="rv">Below</figcaption>
-            </figure>
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-labs.png" alt="Top view of The Labs in the UE5 editor" loading="lazy"></div>
-              <figcaption class="rv">The Labs</figcaption>
-            </figure>
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="assets/circuit-confession/map-duality.png" alt="Combined top views of the real rooms and consciousness rooms in Duality, not to scale" loading="lazy"></div>
-              <figcaption class="rv">Duality</figcaption>
-            </figure>
+          </div>
+          <div class="paths">
+            <a class="path" href="#design"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6.7 12 2l9 4.7-9 4.6Z M3 12l9 4.7 9-4.7 M3 17l9 4.7 9-4.7"></path></svg
+              ><span>Game design</span><b>Level layout and puzzle mechanics</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a
+            ><a class="path" href="#production"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5.5h18M3 12h18M3 18.5h18M7 3v5M16 9.5v5M10 16v5"></path></svg
+              ><span>Production</span><b>Scope and build testing</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+            ></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">06</span>
-          <h2>Iteration: the time-stop room</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">The first version was a set of floating islands that changed position. In playtests the pattern was hard to read and not fun, so I scrapped it and rebuilt the room around one idea: the rules of the space itself should change. After that, playtests led to three fixes:</p>
-          <ol class="rv">
-            <li>Time jumped instantly to wherever you stepped, which felt jarring. Now it flows at a steady pace, and a line of light marks the current moment.</li>
-            <li>I got stuck on the second puzzle because the timeline read right to left. It now reads left to right, the same direction you face as you move forward.</li>
-            <li>The last puzzle could be solved without the companion, so I added a door that opens only when the companion stands on it.</li>
-          </ol>
+      </section>
+      <nav class="jumpbar" aria-label="On this page">
+        <div class="page">
+          <a class="back" href="#main" aria-label="Circuit Confession · Back to top"
+            ><svg
+              aria-hidden="true"
+              class="emblem"
+              viewbox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+              <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+              <circle cx="42" cy="24" r="2.1"></circle>
+              <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+            ><span>Circuit Confession</span
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7"></path></svg></a
+          ><a href="#design">Game design</a><a href="#production">Production</a><a href="#credits">Credits</a>
         </div>
-        <div class="fig-row">
-          <figure class="fig">
-            <div class="media wipe" data-zoom data-optional><img src="assets/circuit-confession/timestop-old.jpg" alt="The first version of the time-stop room, built from floating islands" loading="lazy"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media wipe" data-zoom><img src="assets/circuit-confession/timestop.jpg" alt="The time-stop room, frozen mid-explosion" loading="lazy"></div>
-          </figure>
+      </nav>
+      <section id="design" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>Game design</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="spatial zone" id="layout" aria-labelledby="heading-layout">
+            <div class="narrative">
+              <div class="zone-name">Level layout</div>
+              <h3 id="heading-layout">A route through a vertical facility</h3>
+              <p>
+                I put the maintenance shaft below the central hall and the labs at the top of the facility.
+                The physical rooms of Duality occupy the space between the labs and the hall.
+              </p>
+              <p>
+                Players descend into the shaft, restore the lift and ride back to the hall. From there, they
+                take the lift up to the labs. The route continues from the labs into Duality and eventually
+                brings players back to the hall where they started.
+              </p>
+              <div class="map-list">
+                <a href="#below"
+                  ><strong>01 Below</strong><span>Reroute three floors</span
+                  ><span aria-hidden="true">↓</span></a
+                ><a href="#labs"
+                  ><strong>02 The Labs</strong><span>Stealth puzzle progression</span
+                  ><span aria-hidden="true">↓</span></a
+                ><a href="#duality"
+                  ><strong>03 Duality</strong><span>Solve puzzles with a companion</span
+                  ><span aria-hidden="true">↓</span></a
+                >
+              </div>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-side-section" class="diagram square">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/side-section.png"
+                    data-full="assets/circuit-confession/side-section.png"
+                    ><img
+                      src="assets/circuit-confession/preview/side-section-1080.webp"
+                      width="2160"
+                      height="2200"
+                      alt="A cross section shows the shaft below the central hall and the rooms of Duality between the hall and the labs."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Section</figcaption>
+                </figure>
+                <figure id="view-map-hub" class="diagram square">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/map-hub.png"
+                    data-full="assets/circuit-confession/map-hub.png"
+                    ><img
+                      src="assets/circuit-confession/preview/map-hub-1080.webp"
+                      width="1920"
+                      height="1920"
+                      alt="Plan of the circular hall with the lift at its center."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Hall plan</figcaption>
+                </figure>
+                <figure id="view-hub" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/hub.jpg"
+                    data-full="assets/circuit-confession/hub.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/hub-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The central hub of the abandoned research facility"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>In-game view</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="A route through a vertical facility">
+                <button type="button" aria-controls="view-side-section" aria-pressed="true">Section</button
+                ><button type="button" aria-controls="view-map-hub" aria-pressed="false">Hall plan</button
+                ><button type="button" aria-controls="view-hub" aria-pressed="false">In-game view</button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial zone" id="below" aria-labelledby="heading-below">
+            <div class="narrative">
+              <div class="zone-name">01 Below</div>
+              <h3 id="heading-below">One ring reroutes three floors</h3>
+              <p>
+                I mounted two stairways and a level bridge on a ring around the lift shaft. One stairway leads
+                up, the other leads down, and the bridge meets the middle floor.
+              </p>
+              <p>
+                Players turn the ring to line up a crossing with a landing. All three crossings move together,
+                so reaching a new room also changes the routes available on the other floors. Players use the
+                ring repeatedly as they work their way down to the pump.
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-below-ring" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/below-ring.jpg"
+                    data-full="assets/circuit-confession/below-ring.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/below-ring-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The vertical shaft in Below, with the rotating ring at its center"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Rotating ring</figcaption>
+                </figure>
+                <figure id="view-below-bridge" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/below-bridge.jpg"
+                    data-full="assets/circuit-confession/below-bridge.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/below-bridge-1080.webp"
+                      width="2560"
+                      height="1440"
+                      alt="A level bridge connects the rotating ring to a landing on the middle floor."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Level bridge</figcaption>
+                </figure>
+                <figure id="view-map-below" class="diagram square">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/map-below.png"
+                    data-full="assets/circuit-confession/map-below.png"
+                    ><img
+                      src="assets/circuit-confession/preview/map-below-1080.webp"
+                      width="1920"
+                      height="1920"
+                      alt="Plan of the shaft with the rotating ring and its three crossings highlighted."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Floor plan</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="One ring reroutes three floors">
+                <button type="button" aria-controls="view-below-ring" aria-pressed="true">
+                  Rotating ring</button
+                ><button type="button" aria-controls="view-below-bridge" aria-pressed="false">
+                  Level bridge</button
+                ><button type="button" aria-controls="view-map-below" aria-pressed="false">Floor plan</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="15"
+                  data-stop="29"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >0:15</span
+                  ><span class="play-label">Watch the ring turn</span
+                  ><span class="gallery-label">← Back to images</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial zone" id="labs" aria-labelledby="heading-labs">
+            <div class="narrative">
+              <div class="zone-name">02 The Labs</div>
+              <h3 id="heading-labs">How the stealth puzzles build on one another</h3>
+              <p>
+                I used the early rooms to teach players to plan their moves. In one, they switch which half of
+                the room the cameras watch to cross in two stages. In the mirror puzzle, turning the nearest
+                mirror first sends a laser across the path to the second switch.
+              </p>
+              <p>
+                I introduced noisy floors and moving shields in separate rooms. To combine them, I alternated
+                metal grating with solid flooring along a corridor. Players have to walk on the grating to
+                stay quiet, then sprint on the solid floor to catch up with the shield.
+              </p>
+              <p>
+                In the conveyor maze, players set the direction of the belts before starting the platform. In
+                the tower, they choose a path on the way down. I moved the camera overhead so players could
+                see the gaps in each layer of lasers as the platform descended.
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-map-labs" class="atlas square">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/map-labs.png"
+                    data-full="assets/circuit-confession/map-labs.png"
+                    ><img
+                      src="assets/circuit-confession/preview/map-labs-1080.webp"
+                      width="1920"
+                      height="1920"
+                      alt="Plan of the interconnected rooms in The Labs, including the circular platform in the tower."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>The Labs · Floor plan</figcaption>
+                </figure>
+                <figure id="view-labs-mirrors" class="atlas">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/labs-mirrors.jpg"
+                    data-full="assets/circuit-confession/labs-mirrors.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/labs-mirrors-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="Two mirrors redirect a beam across the route between the switches."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Mirror sequence</figcaption>
+                </figure>
+                <figure id="view-labs-shield" class="atlas">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/labs-shield.jpg"
+                    data-full="assets/circuit-confession/labs-shield.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/labs-shield-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="A shield creates a moving gap in a row of lasers."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Moving shield</figcaption>
+                </figure>
+                <figure id="view-labs-floor" class="atlas">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/labs-floor.jpg"
+                    data-full="assets/circuit-confession/labs-floor.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/labs-floor-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="Metal grating alternates with solid floor along the path of a moving shield."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Metal grating and cover</figcaption>
+                </figure>
+                <figure id="view-lab-belts" class="atlas">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/lab-belts.jpg"
+                    data-full="assets/circuit-confession/lab-belts.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/lab-belts-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="Arrows show the direction of travel on each conveyor belt."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Conveyor maze</figcaption>
+                </figure>
+                <figure id="view-labs-tower-topdown" class="atlas">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/labs-tower-topdown.jpg"
+                    data-full="assets/circuit-confession/labs-tower-topdown.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/labs-tower-topdown-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The tower room in The Labs, with the camera turned straight down"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Descending tower platform</figcaption>
+                </figure>
+              </div>
+              <div class="switches">
+                <button class="scene-watch" type="button" aria-pressed="false" data-begin="29" data-stop="71">
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >0:29</span
+                  >
+                  <span class="play-label">Watch the lab sequence</span
+                  ><span class="gallery-label">← Back to room views</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial zone" id="duality" aria-labelledby="heading-duality">
+            <div class="narrative">
+              <div class="zone-name">03 Duality</div>
+              <h3 id="heading-duality">Seven rooms with a companion</h3>
+              <p>
+                I designed seven puzzle rooms around the relationship between the player and a companion.
+                Between puzzles, the player returns to the facility and finds the next connection point.
+              </p>
+              <p>
+                In one room, the companion stands on a surface above the player. In another, the player
+                crosses into the ruins while the companion stays behind. These changes in where each character
+                can go determine how they can help each other.
+              </p>
+              <div class="map-list">
+                <a href="#corridor"
+                  ><strong>Endless corridor</strong><span>Change the sequence</span
+                  ><span aria-hidden="true">↓</span></a
+                ><a href="#worlds"
+                  ><strong>Two worlds</strong><span>Compare the terrain</span
+                  ><span aria-hidden="true">↓</span></a
+                ><a href="#time"
+                  ><strong>Time manipulation</strong><span>Build a path from debris</span
+                  ><span aria-hidden="true">↓</span></a
+                >
+              </div>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-map-duality" class="diagram square">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/map-duality.png"
+                    data-full="assets/circuit-confession/map-duality.png"
+                    ><img
+                      src="assets/circuit-confession/preview/map-duality-1080.webp"
+                      width="2400"
+                      height="2400"
+                      alt="Plans of the physical rooms and the seven puzzle rooms in Duality, not to scale."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Room plans · Not to scale</figcaption>
+                </figure>
+                <figure id="view-duality-mirror" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/duality-mirror.jpg"
+                    data-full="assets/circuit-confession/duality-mirror.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/duality-mirror-1080.webp"
+                      width="2560"
+                      height="1440"
+                      alt="The player stands on the lower path, with the companion on an inverted path overhead."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Mirrored paths</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="Seven rooms with a companion">
+                <button type="button" aria-controls="view-map-duality" aria-pressed="true">Room plans</button
+                ><button type="button" aria-controls="view-duality-mirror" aria-pressed="false">
+                  Mirrored paths
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial subcase" id="corridor" aria-labelledby="heading-corridor">
+            <div class="narrative">
+              <div class="zone-name">Duality / Endless corridor</div>
+              <h4 id="heading-corridor">Four sections with no end in sight</h4>
+              <p>
+                I arranged four sections in a zigzag. Each corner blocks the view behind the player long
+                enough for a section they just passed to move ahead and reconnect to the route.
+              </p>
+              <p>
+                The player passes through a factory, a cathedral, a forest and a time rift, then sees the
+                factory again. Looking back reveals a pressure plate for the companion. Activating it changes
+                the order of the spaces ahead so the player can reach the exit.
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-loop-overhead" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/loop-overhead.jpg"
+                    data-full="assets/circuit-confession/loop-overhead.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/loop-overhead-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="An overhead view of the four sections, with an arrow indicating where a section moves."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Overhead</figcaption>
+                </figure>
+                <figure id="view-corridor" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/corridor.jpg"
+                    data-full="assets/circuit-confession/corridor.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/corridor-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The infinite corridor"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Inside</figcaption>
+                </figure>
+                <figure id="view-corridor-plate" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/corridor-plate.jpg"
+                    data-full="assets/circuit-confession/corridor-plate.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/corridor-plate-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The plate in the infinite corridor where the companion must stand"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Plate</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="Four sections with no end in sight">
+                <button type="button" aria-controls="view-loop-overhead" aria-pressed="true">Overhead</button
+                ><button type="button" aria-controls="view-corridor" aria-pressed="false">Inside</button
+                ><button type="button" aria-controls="view-corridor-plate" aria-pressed="false">Plate</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="98"
+                  data-stop="122"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >1:38</span
+                  ><span class="play-label">Watch the layout change</span
+                  ><span class="gallery-label">← Back to images</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial subcase" id="worlds" aria-labelledby="heading-worlds">
+            <div class="narrative">
+              <div class="zone-name">Duality / Two worlds</div>
+              <h4 id="heading-worlds">A fallen pillar becomes a bridge</h4>
+              <p>
+                I placed matching doorframes in the intact room and its ruins. Each frame shows the other side
+                in real time. Players can cross between the two worlds while their companion stays in the
+                intact room.
+              </p>
+              <p>Some switches affect both versions of the room. What changes depends on the switch.</p>
+              <p>
+                The same pillar that stands upright in the intact room lies across a gap in the ruins. Players
+                can spot the crossing through the frame before they step through.
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-portal-intact" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/portal-intact.jpg"
+                    data-full="assets/circuit-confession/portal-intact.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/portal-intact-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The portal room in its intact state"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Intact room</figcaption>
+                </figure>
+                <figure id="view-portal-collapsed" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/portal-collapsed.jpg"
+                    data-full="assets/circuit-confession/portal-collapsed.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/portal-collapsed-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The portal room in its collapsed state"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Ruins</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="A fallen pillar becomes a bridge">
+                <button type="button" aria-controls="view-portal-intact" aria-pressed="true">
+                  Intact room</button
+                ><button type="button" aria-controls="view-portal-collapsed" aria-pressed="false">
+                  Ruins</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="76"
+                  data-stop="93"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >1:16</span
+                  ><span class="play-label">Watch both worlds change</span
+                  ><span class="gallery-label">← Back to images</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial subcase" id="time" aria-labelledby="heading-time">
+            <div class="narrative">
+              <div class="zone-name">Duality / Time manipulation</div>
+              <h4 id="heading-time">A path made of different moments</h4>
+              <p>
+                I turned a walkway into a timeline. Moving along it in opposite directions sends the broken
+                sections of floor apart or brings them back together.
+              </p>
+              <p>
+                The fragment under the companion’s feet stays still. Players can leave the companion on one
+                piece, then move along the timeline until a second piece lines up with it. The crossing
+                combines pieces from different moments.
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-time-gap" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/time-gap.jpg"
+                    data-full="assets/circuit-confession/time-gap.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/time-gap-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="A gap separates the player and companion from the far platform."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Gap</figcaption>
+                </figure>
+                <figure id="view-time-joined" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/time-joined.jpg"
+                    data-full="assets/circuit-confession/time-joined.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/time-joined-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="Two pieces of the floor line up to bridge the gap."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Path</figcaption>
+                </figure>
+                <figure id="view-timestop" class="diagram">
+                  <a
+                    class="media"
+                    href="assets/circuit-confession/timestop.jpg"
+                    data-full="assets/circuit-confession/timestop.jpg"
+                    ><img
+                      src="assets/circuit-confession/preview/timestop-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="Sections of the floor suspended above a gap in the time puzzle."
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>Lab</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="A path made of different moments">
+                <button type="button" aria-controls="view-time-gap" aria-pressed="true">Gap</button
+                ><button type="button" aria-controls="view-time-joined" aria-pressed="false">Path</button
+                ><button type="button" aria-controls="view-timestop" aria-pressed="false">Lab</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="122"
+                  data-stop="143"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >2:02</span
+                  ><span class="play-label">Watch the path take shape</span
+                  ><span class="gallery-label">← Back to images</span>
+                </button>
+              </div>
+            </div>
+          </article>
+<article class="story plain study" id="crossings">
+ <div class="narrative"><h3>From one crossing to four</h3><p>My prototype asked players to control time and direct their companion at the first gap. I moved that combination to the second crossing so players could first see how their own movement affects a single slab.</p></div>
+ <div class="blueprint lab-study" data-at="2">
+ <div class="route-sheets" role="img" aria-label="The prototype has a single L-shaped crossing. In the current room four gaps separate five platforms, with two parallel routes across the last gap.">
+  <div class="route-sheet draft"><b>Prototype</b><svg aria-hidden="true" class="floorplan" viewBox="-8 -14 30 35"><rect x="-6.00" y="-12.00" width="12.00" height="24.00" rx="0.36" class="stone"/><rect x="10.00" y="9.00" width="10.00" height="10.00" rx="0.36" class="stone"/><rect x="-4.00" y="-10.00" width="2.00" height="20.00" rx="0.36" class="rail"/><rect x="6.08" y="-2.92" width="5.84" height="5.84" rx="0.36" class="slab"/><rect x="12.08" y="-2.92" width="5.84" height="5.84" rx="0.36" class="slab"/><rect x="12.08" y="3.08" width="5.84" height="5.84" rx="0.36" class="slab"/><circle class="pin" cx="9" cy="0" r="0.9"/></svg></div>
+  <div class="route-sheet built"><b>Current room</b><svg aria-hidden="true" class="floorplan" viewBox="-10 -15 98 31"><rect x="-8.00" y="-8.00" width="12.00" height="16.00" rx="0.36" class="stone"/><rect x="10.00" y="-8.00" width="10.00" height="16.00" rx="0.36" class="stone"/><rect x="32.00" y="-8.00" width="10.00" height="16.00" rx="0.36" class="stone"/><rect x="48.00" y="-10.00" width="10.00" height="22.00" rx="0.36" class="stone"/><rect x="76.00" y="-10.00" width="10.00" height="22.00" rx="0.36" class="stone"/><g class="phase phase1"><rect x="-3.00" y="-5.00" width="2.00" height="10.00" rx="0.36" class="rail"/><rect x="4.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><text x="7" y="-10.85" text-anchor="middle" class="ordinal">01</text></g><g class="phase phase2"><rect x="11.50" y="-5.00" width="2.00" height="10.00" rx="0.36" class="rail"/><rect x="20.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><rect x="26.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><circle class="pin" cx="23" cy="0" r="0.9"/><text x="26" y="-10.85" text-anchor="middle" class="ordinal">02</text></g><g class="phase phase3"><rect x="33.50" y="-5.00" width="2.00" height="10.00" rx="0.36" class="rail"/><rect x="42.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><circle class="pin" cx="44.5" cy="0" r="0.9"/><rect x="48.20" y="-4.00" width="0.45" height="8.00" rx="0.08" class="obstacle"/><text x="45" y="-10.85" text-anchor="middle" class="ordinal">03</text></g><g class="phase phase4"><rect x="58.10" y="-8.00" width="5.80" height="6.00" rx="0.36" class="slab"/><rect x="64.10" y="-8.00" width="5.80" height="6.00" rx="0.36" class="slab"/><rect x="70.10" y="-8.00" width="5.80" height="6.00" rx="0.36" class="slab"/><circle class="pin" cx="61" cy="-5" r="0.9"/><rect x="58.10" y="0.00" width="5.90" height="12.00" rx="0.36" class="deck"/><rect x="60.00" y="1.00" width="2.00" height="10.00" rx="0.36" class="rail"/><path d="M65 6 H74" class="shift"/><path class="push" d="M72 4L74 6L72 8"/><text x="67" y="-10.85" text-anchor="middle" class="ordinal">04</text></g></svg></div>
+ </div>
+ <div class="key"><span><i class="tl"></i>Time walkway</span><span><i class="tile"></i>Floor fragment</span><span><i class="held"></i>Held by companion</span></div>
+ <div class="phase-switch" role="group" aria-label="Choose a crossing" hidden><button type="button" data-phase="1" aria-pressed="false" aria-controls="phase-1"><span>01</span>Align the floor</button><button type="button" data-phase="2" aria-pressed="false" aria-controls="phase-2"><span>02</span>Hold a moment</button><button type="button" data-phase="3" aria-pressed="false" aria-controls="phase-3"><span>03</span>Clear a path</button><button type="button" data-phase="4" aria-pressed="false" aria-controls="phase-4"><span>04</span>Split the route</button></div>
+ <div class="stage-text" aria-live="polite" aria-atomic="true"><div id="phase-1" class="phase-copy"><span class="fallback-label">01 · Align the floor</span>Move along the walkway until one slab fills the gap. The companion can follow you across.</div><div id="phase-2" class="phase-copy"><span class="fallback-label">02 · Hold a moment</span>The slabs line up at different times. Leave the companion on the first while you bring the second into place.</div><div id="phase-3" class="phase-copy"><span class="fallback-label">03 · Clear a path</span>When the floor lines up, a bank of screens blocks the far side. Pin the floor and move time forward or back to slide the screens away.</div><div id="phase-4" class="phase-copy"><span class="fallback-label">04 · Split the route</span>The companion would freeze the moving platform. Send them onto the first fragment beside it, then ride the platform to bring the rest of their route into place.</div></div>
+ </div><div class="study-note">Route diagrams redrawn from the two level layouts at different scales.</div></article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">07</span>
-          <h2>Process</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv">More than 25 packaged builds, each one playtested and fixed before the next. Four external playtesters were happy with the gameplay. Their feedback mostly found edge-case bugs, and I fixed them.</li>
-            <li class="rv">Before every change, a checklist: what changes, why, what I will see, and what is out of scope. A change counts as done only when I have seen it in game.</li>
-            <li class="rv">After two full playthroughs, I canceled further combat work (patrols, a ranged enemy, the boss) and kept audio to footsteps only, so the level stays focused on its puzzles. Later I removed the player's attack and roll, after a roll was found to skip a puzzle room.</li>
-            <li class="rv">External builds record play data. When a playtester reported shields "moving wildly" after a failure, the data showed they had re-entered the room before the shield reset. I fixed the timing and reproduced the fix in the editor.</li>
-          </ul>
+      </section>
+      <section id="production" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>Production</h2>
+            <span class="rule"></span>
+          </header>
+          <dl class="facts">
+            <div>
+              <dt>Puzzle areas</dt>
+              <dd>3</dd>
+            </div>
+            <div>
+              <dt>Builds</dt>
+              <dd>10+</dd>
+            </div>
+            <div>
+              <dt>Weeks for testing and polish</dt>
+              <dd>≈2.5</dd>
+            </div>
+          </dl>
+          <article class="story plain" id="scope">
+            <div class="narrative">
+              <h3>Cutting combat to make time for testing</h3>
+              <p>
+                The animation packs for combat exceeded my budget. I cut combat and locked down the puzzle mechanics, leaving about two and a half weeks to test and refine the level.
+              </p>
+            </div>
+          </article>
+          <article class="story plain" id="recovery">
+            <div class="narrative">
+              <h3>Recovering from a wrong move</h3>
+              <p>
+                I tracked player routes during external playtests and used those observations alongside player feedback to prioritize fixes across more than ten builds. In my own tests, I checked whether players could recover from mistakes without restarting the level.
+              </p>
+              <p>
+                In The Labs, I verified that the lift stops if a player stands beneath it and resumes its descent when the player moves clear. I also confirmed that players can reset the conveyor switches and reroute a platform that went the wrong way.
+              </p>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">08</span>
-          <h2>How AI was used</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">Game design, level design, and narrative are mine: I designed the level, its rules, its puzzles, and every room one by one. Following my designs, Claude (Anthropic) built the whitebox geometry and Blueprints through Python editor scripts and wrote the C++. I reviewed and playtested every change.</p>
+      </section>
+      <section id="credits" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>Credits</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="team">
+            <div class="narrative">
+              <h3 class="credit-label">My contribution</h3>
+              <p>
+                I designed the level layout, puzzle mechanics and narrative. Claude (Anthropic) implemented my
+                designs in Unreal Engine 5.8. I reviewed the results and playtested the level.
+              </p>
+            </div>
+          </article>
         </div>
+      </section>
+      <nav class="page move" aria-label="More projects">
+        <a class="return" href="index.html#work">← All projects</a
+        ><a class="next-game" href="bitter-banquet.html"
+          ><svg
+            aria-hidden="true"
+            class="emblem"
+            viewbox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 26C3 19 15 6 23 5c7-2 19 6 21 16 1 5-4 6-16 7-13 2-20 1-23-2Z"></path>
+            <path
+              d="M5.5 26c2-3 11-6 19-6.6 10-1 17 .4 19.5 3M20 24c.5 8-2 14-5 17 4 3 12 3 17 0-5-5-5-11-6-17M10 27l9-2m-4 3 3.5-2M33 27l-4-3M39 25l-11-2M16 34h-4m23 2h3"
+            ></path>
+            <ellipse cx="24" cy="11" rx="2.1" ry="1.8" transform="rotate(-17 24 11)"></ellipse>
+            <path
+              d="M16 15.5c-3 .6-3 2.5-.6 2.4 2.5 0 3.5-3 .6-2.4m18.5-2.7c-3-1.2-3 2.3-.3 2.7 2.4.3 3-1.5.3-2.7"
+            ></path></svg
+          ><span><small>Next project</small>Bitter Banquet</span
+          ><svg
+            aria-hidden="true"
+            class="icon"
+            viewbox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12h20m-8-8 8 8-8 8"></path></svg
+        ></a>
+      </nav>
+    </main>
+    <footer class="foot">
+      <span>Sicheng (Acey) Wang</span
+      ><a class="" href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a
+      ><a
+        class=""
+        href="https://www.linkedin.com/in/acey-wang"
+        target="_blank"
+        rel="noopener"
+        data-link="linkedin"
+        >LinkedIn ↗</a
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caption">
+      <div class="tools">
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="enlarge" title="Zoom in" aria-label="Zoom in">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="fit" title="Fit image" aria-label="Fit image">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M7 10h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="close" title="Close" aria-label="Close">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <div class="band band--green pager">
-      <div class="wrap">
-        <a class="btn btn--secondary rv" href="index.html#work">Back to all work</a>
-        <a class="btn btn--primary rv" href="bitter-banquet.html">Next: Bitter Banquet</a>
+      <div class="canvas" tabindex="0"></div>
+      <div class="steps">
+        <button type="button" class="previous" title="Previous image" aria-label="Previous image">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 4-8 8 8 8" />
+          </svg>
+        </button>
+        <span class="count"></span>
+        <button type="button" class="following" title="Next image" aria-label="Next image">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 4 8 8-8 8" />
+          </svg>
+        </button>
       </div>
-    </div>
-  </main>
-
-  <footer class="band band--light site-footer">
-    <div class="wrap">
-      <p class="rv">Contact: <a href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a></p>
-      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-  </footer>
-</body>
+    </dialog>
+  </body>
 </html>

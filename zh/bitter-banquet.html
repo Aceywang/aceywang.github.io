@@ -1,211 +1,686 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bitter Banquet | Sicheng (Acey) Wang</title>
-  <meta name="description" content="培育出完美的毒药，摸清目标的底细，再嫁祸给别人。">
-  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/bitter-banquet.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/bitter-banquet.html">
-  <link rel="preload" href="../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
-  <script src="../assets/links.js" defer></script>
-  <script src="../js/main.js" defer></script>
-</head>
-<body data-side="Bitter Banquet">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bitter Banquet | Sicheng (Acey) Wang</title>
+    <meta
+      name="description"
+      content="在 Bitter Banquet 里，多问一句就可能改变结局。侦探的判决取决于玩家培育的蘑菇，也取决于他们相信谁。"
+    />
+    <meta name="theme-color" content="#36101e" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aceywang.github.io/zh/bitter-banquet.html" />
+    <link rel="alternate" hreflang="en" href="https://aceywang.github.io/bitter-banquet.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/bitter-banquet.html" />
+    <link rel="alternate" hreflang="x-default" href="https://aceywang.github.io/bitter-banquet.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aceywang.github.io/zh/bitter-banquet.html" />
+    <meta property="og:title" content="Bitter Banquet | Sicheng (Acey) Wang" />
+    <meta
+      property="og:description"
+      content="在 Bitter Banquet 里，多问一句就可能改变结局。侦探的判决取决于玩家培育的蘑菇，也取决于他们相信谁。"
+    />
+    <meta property="og:image" content="https://aceywang.github.io/assets/bitter-banquet/card.jpg" />
+    <link
+      rel="preload"
+      href="../assets/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+    <script defer src="../assets/links.js"></script>
+    <script defer src="../js/art.js"></script>
 
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="../assets/logo.svg" alt="" width="32" height="32">
-        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="菜单">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <nav class="nav-menu" id="nav-menu">
-        <a class="nav-link" href="index.html#work">作品</a>
-        <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>设计简历</a>
-        <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>制作简历</a>
-        <a class="nav-link" href="../bitter-banquet.html" hreflang="en" lang="en">EN</a>
-        <a class="nav-mail" href="mailto:acey.wang.game@gmail.com" aria-label="发邮件">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
-        </a>
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/project.js"></script>
+    <link rel="stylesheet" href="../css/iteration.css" />
+    <script defer src="../js/iteration.js"></script>
+  </head>
+  <body id="top" class="case bitter-banquet" data-hue="2">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Sicheng (Acey) Wang"
+        ><img alt="" src="../assets/logo.svg" /><span>Sicheng <i class="acey">(Acey)</i> Wang</span></a
+      >
+      <nav aria-label="主导航">
+        <a class="all" href="index.html#work">项目</a
+        ><a href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener"
+          >设计简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener"
+          >制作简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="mailto:acey.wang.game@gmail.com"
+          >邮件联系<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a class="locale" lang="en" hreflang="en" href="../bitter-banquet.html">English</a>
       </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="band band--light proj-head">
-      <div class="wrap">
-        <h1 class="rv">Bitter Banquet</h1>
-        <dl class="proj-meta">
-          <div class="rv">
-            <dt>职责：</dt>
-            <dd>整个项目的设计和主导（游戏设计、系统、数值平衡、游戏测试、美术指导）</dd>
-          </div>
-          <div class="rv">
-            <dt>制作工具：</dt>
-            <dd>HTML、CSS、JavaScript（单个文件，可离线运行）</dd>
-          </div>
-          <div class="rv">
-            <dt>时间：</dt>
-            <dd>2026 年 10 月下旬至 12 月</dd>
-          </div>
-          <div class="rv">
-            <dt>背景：</dt>
-            <dd>课程期末项目（DGM 6650）。设计全部由我完成，用 Claude Code 搭建。</dd>
-          </div>
-        </dl>
-        <div class="btn-row rv">
-          <a class="btn btn--primary" data-link="itch" target="_blank" rel="noopener">在 itch.io 上网页试玩</a>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="backplane" aria-hidden="true">
+          <div class="haze h2"></div>
+          <div class="drawings" data-motif="2"></div>
         </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/bitter-banquet/card.jpg" alt="Bitter Banquet 游戏截图"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">01</span>
-          <h2>概述</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">你是一名宫廷药师。一封匿名信命令你：在 12 天后的宴会上毒死一位贵族，再让别人顶罪。八位贵族，只有一个是目标。你知道目标是谁，却不知道目标得的是什么病、平时用什么药、有什么口味。你要把这些查出来，培育出对的毒药，并赶在侦探决定抓谁之前，把物证栽到别人身上。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">02</span>
-          <h2>核心循环</h2>
-        </header>
-        <ol class="steps">
-          <li>
-            <div class="step-text rv">
-              <p><strong>培育。</strong>把两朵同等级的蘑菇杂交，得到高一级的蘑菇。颜色、形状和花纹都会遗传：父母双方相同的性状一定会传下去；不同的性状各有 45% 的概率传下去，剩下 10% 是变异，由玩家来挑结果。</p>
+        <div class="page">
+          <div class="twocol">
+            <div class="about">
+              <p class="kicker">
+                <svg
+                  aria-hidden="true"
+                  class="emblem"
+                  viewbox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 26C3 19 15 6 23 5c7-2 19 6 21 16 1 5-4 6-16 7-13 2-20 1-23-2Z"></path>
+                  <path
+                    d="M5.5 26c2-3 11-6 19-6.6 10-1 17 .4 19.5 3M20 24c.5 8-2 14-5 17 4 3 12 3 17 0-5-5-5-11-6-17M10 27l9-2m-4 3 3.5-2M33 27l-4-3M39 25l-11-2M16 34h-4m23 2h3"
+                  ></path>
+                  <ellipse cx="24" cy="11" rx="2.1" ry="1.8" transform="rotate(-17 24 11)"></ellipse>
+                  <path
+                    d="M16 15.5c-3 .6-3 2.5-.6 2.4 2.5 0 3.5-3 .6-2.4m18.5-2.7c-3-1.2-3 2.3-.3 2.7 2.4.3 3-1.5.3-2.7"
+                  ></path></svg
+                >策略推理游戏 · 网页
+              </p>
+              <h1>Bitter Banquet</h1>
+              <p class="role">独立负责玩法与系统设计 <span>·</span> 2026 年 10 至 12 月</p>
+              <p class="pitch">
+                你是宫廷药师，有十二天时间毒杀八位贵族中的一位，并嫁祸给别人。我让同一朵蘑菇有了三种相互冲突的用途。你可以用它换取线索，留下它培育下一代，也可以把它变成物证。
+              </p>
+              <div class="actions">
+                <a
+                  class="btn btn--primary"
+                  href="https://acey-wang.itch.io/bitter-banquet"
+                  target="_blank"
+                  rel="noopener"
+                  data-link="itch"
+                  >在 itch.io 试玩
+                  <svg
+                    aria-hidden="true"
+                    class="arrow"
+                    viewbox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg
+                ></a>
+              </div>
+              <a class="teamlink" href="#credits">HTML、CSS、JavaScript · 分工 ↓</a>
             </div>
-            <figure class="fig">
-              <div class="media wipe" data-zoom><img src="../assets/bitter-banquet/breed.jpg" alt="Bitter Banquet 里培育蘑菇的界面" loading="lazy"></div>
-            </figure>
-          </li>
-          <li>
-            <div class="step-text rv">
-              <p><strong>送药打听。</strong>蘑菇也是药材。把药送给贵族能赚钱，每送一次还能问一个关于目标的问题：目标得的病透露毒药的颜色，常用的药透露形状，宴会上的口味透露花纹。</p>
+            <div class="feature">
+              <img
+                class="print-cover"
+                alt=""
+                src="../assets/bitter-banquet/preview/card-620.webp"
+                width="620"
+                height="775"
+              />
+              <figure class="plate featured hero">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/hero.jpg"
+                  data-full="../assets/bitter-banquet/hero.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/hero-1080.webp"
+                    width="1920"
+                    height="1080"
+                    alt="Bitter Banquet 游戏截图"
+                    fetchpriority="high"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+              </figure>
             </div>
-            <figure class="fig">
-              <div class="media wipe" data-zoom><img src="../assets/bitter-banquet/deliver.jpg" alt="给贵族送药，打听目标" loading="lazy"></div>
-            </figure>
-          </li>
-          <li>
-            <div class="step-text rv">
-              <p><strong>推理。</strong>有三个人替目标瞒着，他们说的永远和事实相反。其中一个一开局就是公开的；情人和盟友要你自己找出来。向他们打听，他们也会去告密，你的嫌疑会上升。你也可以改为看脸色：不用开口，也不会被告密，但能看出这个人是不是目标的仇人。在笔记本上标出谁可信，游戏会帮你排除不可能的答案。</p>
+          </div>
+          <div class="paths">
+            <a class="path" href="#design"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6.7 12 2l9 4.7-9 4.6Z M3 12l9 4.7 9-4.7 M3 17l9 4.7 9-4.7"></path></svg
+              ><span>游戏设计</span><b>线索、培育与物证</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a
+            ><a class="path" href="#production"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5.5h18M3 12h18M3 18.5h18M7 3v5M16 9.5v5M10 16v5"></path></svg
+              ><span>游戏制作</span><b>原型筛选与测试</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <nav class="jumpbar" aria-label="页内导航">
+        <div class="page">
+          <a class="back" href="#main" aria-label="Bitter Banquet · 回到顶部"
+            ><svg
+              aria-hidden="true"
+              class="emblem"
+              viewbox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 26C3 19 15 6 23 5c7-2 19 6 21 16 1 5-4 6-16 7-13 2-20 1-23-2Z"></path>
+              <path
+                d="M5.5 26c2-3 11-6 19-6.6 10-1 17 .4 19.5 3M20 24c.5 8-2 14-5 17 4 3 12 3 17 0-5-5-5-11-6-17M10 27l9-2m-4 3 3.5-2M33 27l-4-3M39 25l-11-2M16 34h-4m23 2h3"
+              ></path>
+              <ellipse cx="24" cy="11" rx="2.1" ry="1.8" transform="rotate(-17 24 11)"></ellipse>
+              <path
+                d="M16 15.5c-3 .6-3 2.5-.6 2.4 2.5 0 3.5-3 .6-2.4m18.5-2.7c-3-1.2-3 2.3-.3 2.7 2.4.3 3-1.5.3-2.7"
+              ></path></svg
+            ><span>Bitter Banquet</span
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7"></path></svg></a
+          ><a href="#design">游戏设计</a><a href="#production">游戏制作</a><a href="#credits">分工</a>
+        </div>
+      </nav>
+      <section id="design" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>游戏设计</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story with-media" id="breeding">
+            <div class="narrative">
+              <h3>哪一朵蘑菇值得拿去换线索？</h3>
+              <p>
+                我给每朵蘑菇设计了三种能直接看出的性状。目标的病症对应颜色，常用药对应形状，口味对应花纹。替其他贵族配好药，可以赚取银币，也有机会打听其中一条线索。
+              </p>
+              <p>
+                送出去的蘑菇就离开了菌床。留下来和同级蘑菇杂交，后代能升一级，最高到四级。我让相同的性状稳定遗传。比如用两朵蓝色蘑菇杂交，就能保住蓝色，继续尝试不同的形状和花纹。
+              </p>
             </div>
-            <figure class="fig">
-              <div class="media wipe" data-zoom><img src="../assets/bitter-banquet/notebook.jpg" alt="用来推理的笔记本" loading="lazy"></div>
-            </figure>
-          </li>
-          <li>
-            <div class="step-text rv">
-              <p><strong>下毒和嫁祸。</strong>培育出一朵三项性状都对的 4 级毒蘑菇。侦探会逮捕动机和物证最充分的人，而你一开局身上就有物证，所以必须偷放一朵和毒药一模一样的蘑菇到别人房里。每天一次。</p>
+            <div class="photos set2">
+              <figure class="plate breed" id="view-breed">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/breed.jpg"
+                  data-full="../assets/bitter-banquet/breed.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/breed-1080.webp"
+                    width="1920"
+                    height="1080"
+                    alt="Bitter Banquet 里培育蘑菇的界面"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>选择亲本性状</figcaption>
+              </figure>
+              <figure class="plate deliver" id="view-deliver">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/deliver.jpg"
+                  data-full="../assets/bitter-banquet/deliver.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/deliver-1080.webp"
+                    width="1920"
+                    height="1080"
+                    alt="给贵族送药，打听目标"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>送药换提问机会</figcaption>
+              </figure>
             </div>
-            <figure class="fig">
-              <div class="media wipe" data-zoom><img src="../assets/bitter-banquet/banquet.jpg" alt="宴会" loading="lazy"></div>
-            </figure>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">03</span>
-          <h2>设计决策</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv"><strong>一朵蘑菇，三种用途。</strong>同一样东西既是药（换钱、换线索），也是毒药（长什么样取决于你的推理），还是物证（只有和毒药完全一致才算数）。培育、推理和嫁祸都在抢同一笔钱和同一块地方。多问问题能加快推理，但嫌疑也会跟着上升。</li>
-            <li class="rv"><strong>说谎的人只说反话，不会乱说。</strong>线索从来不是噪音。矛盾本身就是证据，玩家靠逻辑揪出说谎的人，而不是靠运气。</li>
-            <li class="rv"><strong>五组共十一种结局，</strong>全部由玩家实际做了什么来决定。</li>
-          </ul>
+          </article>
+          <article class="story with-media" id="testimony">
+            <div class="narrative">
+              <h3>一句谎话怎样变成线索</h3>
+              <p>
+                有三位贵族总会说谎来保护目标。如果其中一人声称目标从不碰甜点，识破这句谎话就能确定要培育素面蘑菇。我让笔记本根据玩家的信任标记重新解读之前的证词，自动排除不可能的性状。
+              </p>
+              <p>
+                我给提问加了另一层代价。每向保护者打听一次，对方就会向侦探告发你一次。送药时也可以放弃提问，改看对方的反应。这样有机会认出目标的仇人，又不会被告发。
+              </p>
+            </div>
+            <div class="photos set1">
+              <figure class="plate notebook" id="view-notebook">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/notebook.jpg"
+                  data-full="../assets/bitter-banquet/notebook.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/notebook-1080.webp"
+                    width="1920"
+                    height="1080"
+                    alt="用来推理的笔记本"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>通过笔记本排除性状</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="story with-media" id="investigation">
+            <div class="narrative">
+              <h3>决定判决的最后一朵蘑菇</h3>
+              <p>
+                早期试玩时，我几乎不用考虑侦探。我把调查改成按动机与物证的总分判定。目标身亡后，侦探会逮捕嫌疑最高的人，如果你和别人并列第一，被捕的就是你。
+              </p>
+              <p>
+                宴会上需要一朵三项性状都正确的四级毒蘑菇。要嫁祸给别人，每天可以往一位贵族的房间里偷放一朵二级或以上的蘑菇。只要颜色、形状和花纹与最终使用的毒蘑菇一致，普通蘑菇计一分，带毒的计两分。正常送药不算物证。
+              </p>
+              <p>
+                图里是我的一局试玩。开局时我有三分嫌疑，两次告密让我升到五分。第十二天，我往御前女官房里放了一朵普通的二级蘑菇，她的嫌疑升到六分。如果当时把它卖掉，我们就会同为五分，被捕的会是我。
+              </p>
+            </div>
+            <div class="photos set2">
+              <figure class="plate banquet" id="view-banquet">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/banquet.jpg"
+                  data-full="../assets/bitter-banquet/banquet.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/banquet-1080.webp"
+                    width="1920"
+                    height="1080"
+                    alt="宴会"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>最终宴会</figcaption>
+              </figure>
+              <figure class="plate ending" id="view-ending">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/ending.jpg"
+                  data-full="../assets/bitter-banquet/ending.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/ending-1080.webp"
+                    width="1920"
+                    height="1080"
+                    alt="侦探逮捕了御前女官。她的物证有六分，药师的三分物证和两分动机合计五分。"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>御前女官六分，药师五分</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/bitter-banquet/ending.jpg" alt="其中一个结局" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">04</span>
-          <h2>迭代</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv">10 月下旬：纸面原型和规则。提案在班级投票里排第一。</li>
-            <li class="rv">11 月中旬：第一个数字原型，接着一天之内重新设计了三次，每一版不是太复杂，就是太难懂。</li>
-            <li class="rv">12 月 3 日：几次重新设计已经偏离了最初的想法，所以我回到了原点。</li>
-            <li class="rv">12 月 5 日：我测试了三个能玩的核心玩法，没有一个好玩。我只留下故事，重做玩法，快速试了四个合成类的小玩具，只有遗传这个方向有潜力。</li>
-            <li class="rv">12 月 7 日：围绕培育做出了现在的版本。</li>
-            <li class="rv">12 月 9 日：好几次测试里侦探都没什么威胁，所以我把它重做成了嫁祸系统。</li>
-            <li class="rv">12 月 11 日至 12 日：老师指出游戏没有教学，所以我加了带引导的第一天。同学提了八条意见，八条都处理了。</li>
-          </ul>
+      </section>
+      <section id="production" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>游戏制作</h2>
+            <span class="rule"></span>
+          </header>
+          <dl class="facts">
+            <div>
+              <dt>一天内测试的核心原型</dt>
+              <dd>4</dd>
+            </div>
+            <div>
+              <dt>个人试玩记录</dt>
+              <dd>17</dd>
+            </div>
+            <div>
+              <dt>测试语言</dt>
+              <dd>2</dd>
+            </div>
+          </dl>
+          <article class="story plain" id="prototypes">
+            <div class="narrative">
+              <h3>为什么选择遗传机制</h3>
+              <p>
+                经过三轮迭代，玩法依然过于复杂。我保留了宫廷阴谋的设定，用一天时间分别测试放牧、遗传、连锁反应和回声四个原型，比较每种机制能给玩家带来哪些选择。
+              </p>
+              <p>
+                我选择遗传机制，因为玩家能在配对前判断哪些性状可以保住、哪些需要冒险。我先后试过药剂和植物，最终选用蘑菇，让玩家能一眼分辨形状、颜色和花纹。从重做原型到确定核心循环，整个过程不超过一周。
+              </p>
+            </div>
+          </article>
+<article class="story plain study" id="verdict">
+ <div class="narrative"><h3>复测侦探的判决</h3><p>早期版本中，侦探会在夜间搜查蘑菇房。在我的三局试玩中，侦探共来了 13 次，嫌疑分却始终为零。我把夜间搜查改成宴会后的调查，让玩家想办法把另一个人的嫌疑推得比自己更高。</p></div>
+ <div class="records lab-study">
+ <div class="night-panel"><h4>原型 · 夜间搜查</h4><div class="record-sub">三局个人试玩记录</div>
+ <div role="img" aria-label="三局个人试玩中，侦探分别到访六晚、三晚和四晚。三局嫌疑分均为零。"><div class="night-grid" aria-hidden="true"><span>夜晚</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>嫌疑分</span><b>第 1 局</b><i></i><i class="visit"></i><i class="visit"></i><i class="visit"></i><i class="visit"></i><i class="visit"></i><i></i><i></i><i></i><i class="visit"></i><i></i><strong>0</strong><b>第 2 局</b><i></i><i></i><i class="visit"></i><i></i><i class="visit"></i><i></i><i></i><i></i><i></i><i></i><i class="visit"></i><strong>0</strong><b>第 3 局</b><i></i><i></i><i class="visit"></i><i></i><i class="visit"></i><i class="visit"></i><i></i><i></i><i class="visit"></i><i></i><i></i><strong>0</strong></div></div>
+ <div class="visit-key"><span><i class="visit"></i>侦探到访</span><span><i></i>未到访</span></div></div>
+ <div class="current"><h4>当前版本 · 第十二天</h4><div class="record-sub">同一朵二级蘑菇，两种选择</div>
+ <div class="action-test" role="group" aria-label="同一朵二级蘑菇，两种选择" hidden><button type="button" aria-pressed="true" aria-controls="result-0">栽赃</button><button type="button" aria-pressed="false" aria-controls="result-1">卖掉</button></div>
+ <div aria-live="polite" aria-atomic="true"><div id="result-0" class="decision-result"><b class="fallback-label">栽赃</b><div class="score"><span>药师</span><div class="track"><i style="--score:5"></i></div><b>5</b></div><div class="score"><span>御前女官</span><div class="track"><i style="--score:6"></i></div><b>6</b></div><div class="ruling">侦探逮捕御前女官。蘑菇给她增加了一分物证。</div></div><div id="result-1" class="decision-result"><b class="fallback-label">卖掉</b><div class="score"><span>药师</span><div class="track"><i style="--score:5"></i></div><b>5</b></div><div class="score"><span>御前女官</span><div class="track"><i style="--score:5"></i></div><b>5</b></div><div class="ruling">侦探逮捕药师。嫌疑并列最高时，玩家落网。</div></div></div></div></div>
+ <div class="study-note">两种结果都用同一份对局记录复测过，只改了第十二天处理这朵蘑菇的选择。</div></article>
+          <article class="story with-media" id="tutorial">
+            <div class="narrative">
+              <h3>让玩家掌握新手引导的节奏</h3>
+              <p>
+                我在测试中发现，新手引导会在玩家读完当前提示前跳到下一步。我取消了自动跳转，让玩家确认后再继续。根据后续反馈，我还增加了重新开始的选项，并支持从目录直接跳转到对应规则。
+              </p>
+              <p>自动化测试对游戏规则做了 53,153 次检查，并分别用中文和英文从开局跑到结局。</p>
+            </div>
+            <div class="photos set1">
+              <figure class="plate guide" id="view-guide">
+                <a
+                  class="media"
+                  href="../assets/bitter-banquet/guide.jpg"
+                  data-full="../assets/bitter-banquet/guide.jpg"
+                  ><img
+                    src="../assets/bitter-banquet/preview/guide-1080.webp"
+                    width="1600"
+                    height="900"
+                    alt="新手引导的第一步突出显示王储的药单，说明玩家需要匹配哪些性状。"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>新手引导中的第一张药单</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">05</span>
-          <h2>测试</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv">一共记录了 17 次测试，每次都导出游玩日志，逐条看过。</li>
-            <li class="rv">自动化检查：53,153 条规则测试，中英文各跑一遍的完整通关测试，以及两种语言、两种分辨率下共 100 张界面截图。</li>
-          </ul>
+      </section>
+      <section id="credits" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>分工</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="team">
+            <div class="narrative">
+              <h3 class="credit-label">我的职责</h3>
+              <p>
+                我主导项目，决定最终玩法、系统、平衡和美术方向。Claude Code（Anthropic）负责用 HTML、CSS 和
+                JavaScript 实现游戏。我亲自试玩每个版本，判断采纳哪些反馈，并从用 ChatGPT
+                生成的图中挑选美术素材。
+              </p>
+            </div>
+          </article>
         </div>
+      </section>
+      <nav class="page move" aria-label="更多项目">
+        <a class="return" href="index.html#work">← 所有项目</a
+        ><a class="next-game" href="endsight.html"
+          ><svg
+            aria-hidden="true"
+            class="emblem"
+            viewbox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M31 37A17 17 0 1 1 25 6a15 15 0 1 0 13 22 17 17 0 0 1-7 9Z"></path>
+            <path d="M32 8q1 10 9 10-8 1-9 10-1-9-9-10 8 0 9-10Z"></path>
+            <path d="M42 4v6M39 7h6M8 37v7M4.5 40.5h7"></path></svg
+          ><span><small>下个项目</small>Endsight</span
+          ><svg
+            aria-hidden="true"
+            class="icon"
+            viewbox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12h20m-8-8 8 8-8 8"></path></svg
+        ></a>
+      </nav>
+    </main>
+    <footer class="foot">
+      <span>Sicheng (Acey) Wang</span
+      ><a class="" href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a
+      ><a
+        class=""
+        href="https://www.linkedin.com/in/acey-wang"
+        target="_blank"
+        rel="noopener"
+        data-link="linkedin"
+        >LinkedIn ↗</a
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caption">
+      <div class="tools">
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="enlarge" title="放大" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="fit" title="适应窗口" aria-label="适应窗口">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M7 10h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="close" title="关闭" aria-label="关闭">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">06</span>
-          <h2>AI 的使用</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">从核心循环到采纳哪些反馈，所有设计决定都是我做的。代码由 Claude Code（Anthropic）按我的设计和指示编写，每个版本都是我亲自玩过才验收。美术用 ChatGPT 生成；风格由我决定，每张图都是我挑的。</p>
-        </div>
+      <div class="canvas" tabindex="0"></div>
+      <div class="steps">
+        <button type="button" class="previous" title="上一张" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 4-8 8 8 8" />
+          </svg>
+        </button>
+        <span class="count"></span>
+        <button type="button" class="following" title="下一张" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 4 8 8-8 8" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <div class="band band--green pager">
-      <div class="wrap">
-        <a class="btn btn--secondary rv" href="index.html#work">返回作品列表</a>
-        <a class="btn btn--primary rv" href="endsight.html">下一个：Endsight</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="band band--light site-footer">
-    <div class="wrap">
-      <p class="rv">联系方式：<a href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a></p>
-      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-  </footer>
-</body>
+    </dialog>
+  </body>
 </html>

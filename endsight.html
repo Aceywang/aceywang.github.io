@@ -1,188 +1,771 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Endsight | Sicheng (Acey) Wang</title>
-  <meta name="description" content="A Love Letter variant where you play two cards and their sum decides your move.">
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/endsight.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/endsight.html">
-  <link rel="preload" href="assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
-  <script src="assets/links.js" defer></script>
-  <script src="js/main.js" defer></script>
-</head>
-<body data-side="Endsight">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
-
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/logo.svg" alt="" width="32" height="32">
-        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menu">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <nav class="nav-menu" id="nav-menu">
-        <a class="nav-link" href="index.html#work">Work</a>
-        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Design CV</a>
-        <a class="btn btn--secondary" href="assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>Production CV</a>
-        <a class="nav-link" href="zh/endsight.html" hreflang="zh-CN" lang="zh-CN">中文</a>
-        <a class="nav-mail" href="mailto:acey.wang.game@gmail.com" aria-label="Email">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
-        </a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Endsight | Sicheng (Acey) Wang</title>
+    <meta
+      name="description"
+      content="Endsight is a physical card game for two to six players. Explore a three-card hand, try a pair and see how playtesting changed the deck and rulebook."
+    />
+    <meta name="theme-color" content="#201438" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aceywang.github.io/endsight.html" />
+    <link rel="alternate" hreflang="en" href="https://aceywang.github.io/endsight.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/endsight.html" />
+    <link rel="alternate" hreflang="x-default" href="https://aceywang.github.io/endsight.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aceywang.github.io/endsight.html" />
+    <meta property="og:title" content="Endsight | Sicheng (Acey) Wang" />
+    <meta
+      property="og:description"
+      content="Endsight is a physical card game for two to six players. Explore a three-card hand, try a pair and see how playtesting changed the deck and rulebook."
+    />
+    <meta property="og:image" content="https://aceywang.github.io/assets/endsight/card.jpg" />
+    <link
+      rel="preload"
+      href="assets/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/project.css" />
+    <script defer src="assets/links.js"></script>
+    <script defer src="js/art.js"></script>
+    <link rel="stylesheet" href="css/endsight.css" />
+    <script defer src="js/endsight.js"></script>
+    <link rel="preload" href="css/endsight-demo.css" as="style" />
+    <script defer src="js/endsight-demo.js"></script>
+    <script defer src="js/main.js"></script>
+    <script defer src="js/project.js"></script>
+    <link rel="stylesheet" href="css/iteration.css" />
+  </head>
+  <body id="top" class="case endsight" data-hue="3">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Sicheng (Acey) Wang"
+        ><img alt="" src="assets/logo.svg" /><span>Sicheng <i class="acey">(Acey)</i> Wang</span></a
+      >
+      <nav aria-label="Main">
+        <a class="all" href="index.html#work">Projects</a
+        ><a href="assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener"
+          >Design CV<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener"
+          >Production CV<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="mailto:acey.wang.game@gmail.com"
+          >Email<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a class="locale" lang="zh-CN" hreflang="zh-CN" href="zh/endsight.html">中文</a>
       </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="band band--light proj-head">
-      <div class="wrap">
-        <h1 class="rv">Endsight</h1>
-        <dl class="proj-meta">
-          <div class="rv">
-            <dt>Role:</dt>
-            <dd>Lead designer (gameplay, mechanics, art direction, worldbuilding) and playtest organizer</dd>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="backplane" aria-hidden="true">
+          <div class="haze h3"></div>
+          <div class="drawings" data-motif="3"></div>
+        </div>
+        <div class="page">
+          <div class="twocol">
+            <div class="about">
+              <p class="kicker">
+                <svg
+                  aria-hidden="true"
+                  class="emblem"
+                  viewbox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M31 37A17 17 0 1 1 25 6a15 15 0 1 0 13 22 17 17 0 0 1-7 9Z"></path>
+                  <path d="M32 8q1 10 9 10-8 1-9 10-1-9-9-10 8 0 9-10Z"></path>
+                  <path d="M42 4v6M39 7h6M8 37v7M4.5 40.5h7"></path></svg
+                >Physical card game · 2–6 players
+              </p>
+              <h1>Endsight</h1>
+              <p class="role">Lead designer · Team of three <span>·</span> Oct 2026</p>
+              <p class="pitch">
+                I led the design of this tabletop adaptation of Seiji Kanai’s Love Letter. Players draw two
+                cards, play two and keep one. I wanted the card left in your hand to matter as much as the
+                pair you play.
+              </p>
+              <div class="actions">
+                <a class="btn btn--primary" href="#card-pairs" data-demo="match" hidden>Play a sample match</a
+                ><a class="btn btn--secondary" href="#card-pairs" hidden data-demo="sandbox"
+                  >Try a card combination</a
+                ><a
+                  class="outside rulebook"
+                  href="assets/endsight/Endsight_Rulebook_v5.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >Rulebook (PDF) ↗</a
+                >
+              </div>
+              <a class="teamlink" href="#credits">Physical prototype · Credits ↓</a>
+            </div>
+            <div class="feature">
+              <div class="fan">
+                <a
+                  href="assets/endsight/glimmers/dawn-1.webp"
+                  class="fan-card"
+                  data-full="assets/endsight/glimmers/dawn-1.webp"
+                  ><img
+                    src="assets/endsight/glimmers/dawn-1.webp"
+                    width="600"
+                    height="800"
+                    alt="Dawn 1"
+                    fetchpriority="high" /></a
+                ><a
+                  href="assets/endsight/glimmers/dawn-3.webp"
+                  class="fan-card"
+                  data-full="assets/endsight/glimmers/dawn-3.webp"
+                  ><img
+                    src="assets/endsight/glimmers/dawn-3.webp"
+                    width="600"
+                    height="800"
+                    alt="Dawn 3"
+                    fetchpriority="high" /></a
+                ><a
+                  href="assets/endsight/glimmers/night-4.webp"
+                  class="fan-card"
+                  data-full="assets/endsight/glimmers/night-4.webp"
+                  ><img
+                    src="assets/endsight/glimmers/night-4.webp"
+                    width="600"
+                    height="800"
+                    alt="Night 4"
+                    fetchpriority="high"
+                /></a>
+              </div>
+            </div>
           </div>
-          <div class="rv">
-            <dt>Team:</dt>
-            <dd>Course project (DGM 6650) with Fangda Song and Xiaolong Xu, who prepared materials, summarized playtests, coordinated the team, and pushed back on rules that got too complex</dd>
+          <div class="paths">
+            <a class="path" href="#design"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6.7 12 2l9 4.7-9 4.6Z M3 12l9 4.7 9-4.7 M3 17l9 4.7 9-4.7"></path></svg
+              ><span>Game design</span><b>Deciding which card to keep</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a
+            ><a class="path" href="#production"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5.5h18M3 12h18M3 18.5h18M7 3v5M16 9.5v5M10 16v5"></path></svg
+              ><span>Production</span><b>Playtests and print production</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+            ></a>
           </div>
-          <div class="rv">
-            <dt>Timeline:</dt>
-            <dd>Oct 2026</dd>
-          </div>
-          <div class="rv">
-            <dt>Players:</dt>
-            <dd>2 to 6</dd>
-          </div>
-        </dl>
-        <div class="btn-row rv">
-          <a class="btn btn--secondary" href="assets/endsight/Endsight_Rulebook_v5.pdf" target="_blank" rel="noopener" data-file>Rulebook (PDF)</a>
-          <a class="btn btn--primary" data-link="playingcards" target="_blank" rel="noopener">Play online on PlayingCards.io</a>
         </div>
-        <div class="cards6">
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-dawn.jpg" alt="Endsight card: Dawn 4"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-dusk.jpg" alt="Endsight card: Dusk 4"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-night.jpg" alt="Endsight card: Night 4"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-bloodmoon.jpg" alt="Endsight card: Blood Moon"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-omega.jpg" alt="Endsight card: Omega"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="assets/endsight/card-lore.jpg" alt="Endsight Lore card: Attune"></div>
-          </figure>
+      </section>
+      <nav class="jumpbar" aria-label="On this page">
+        <div class="page">
+          <a class="back" href="#main" aria-label="Endsight · Back to top"
+            ><svg
+              aria-hidden="true"
+              class="emblem"
+              viewbox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M31 37A17 17 0 1 1 25 6a15 15 0 1 0 13 22 17 17 0 0 1-7 9Z"></path>
+              <path d="M32 8q1 10 9 10-8 1-9 10-1-9-9-10 8 0 9-10Z"></path>
+              <path d="M42 4v6M39 7h6M8 37v7M4.5 40.5h7"></path></svg
+            ><span>Endsight</span
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7"></path></svg></a
+          ><a href="#design">Game design</a><a href="#production">Production</a><a href="#credits">Credits</a>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">01</span>
-          <h2>Overview</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">Endsight is a variant of Love Letter (by Seiji Kanai), built for a course assignment. Players are seers racing toward a final vision.</p>
+      </nav>
+      <section id="design" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>Game design</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="hand">
+            <div class="narrative">
+              <h3>Which card would you keep?</h3>
+              <p>
+                You hold Dawn 1, Dawn 3 and Night 4. Each pair’s total selects one of nine actions, called
+                Omens. Here are three ways to play that hand under the basic rules.
+              </p>
+              <div class="choices">
+                <div class="choice">
+                  <img
+                    src="assets/endsight/glimmers/dawn-1.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  /><img
+                    src="assets/endsight/glimmers/dawn-3.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <p>
+                    1 + 3 gives you Scry. Look at an opponent’s hand. Two Dawn cards also trigger a Dawn Echo,
+                    so you can look at the hidden Veil and the top card if the deck still has one. You keep
+                    Night 4, the highest numbered Glimmer.
+                  </p>
+                </div>
+                <div class="choice">
+                  <img
+                    src="assets/endsight/glimmers/dawn-1.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  /><img
+                    src="assets/endsight/glimmers/night-4.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <p>
+                    1 + 4 gives you Chart. If the deck has enough cards, draw three and choose one of the four
+                    now in your hand. You can replace the Dawn 3 you kept.
+                  </p>
+                </div>
+                <div class="choice">
+                  <img
+                    src="assets/endsight/glimmers/dawn-3.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  /><img
+                    src="assets/endsight/glimmers/night-4.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <p>
+                    3 + 4 gives you Clash. Now you compare the Hues of the cards you and your opponent kept.
+                    If you know they hold Night, your Dawn 1 wins the duel.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <section
+              id="card-pairs"
+              class="pairs"
+              tabindex="-1"
+              aria-labelledby="pairs-title"
+              hidden
+            ></section>
+          </article>
+          <article class="story with-media" id="cards">
+            <div class="narrative">
+              <h3>Putting the choices on the card</h3>
+              <p>
+                Our first playtest exposed how much players had to remember. I kept the two-card play, cut
+                three status markers and reduced six color combinations to three Echoes. Under the basic
+                rules, two cards of the same Hue trigger that Hue’s Echo.
+              </p>
+              <p>
+                I added a five-row table to each Glimmer so players can look up the Omen using the other card’s number. One playtester reported rarely needing the reference card.
+              </p>
+              <p>
+                The full game can change those options. If you hold Blood Moon, you must keep it. An
+                Afterimage can replace a card as you play it, and the Long Night Lore card lets a single Night
+                card trigger Night Echo.
+              </p>
+            </div>
+            <div class="photos set6">
+              <figure class="plate card-dawn" id="view-card-dawn">
+                <a
+                  class="media"
+                  href="assets/endsight/card-dawn.jpg"
+                  data-full="assets/endsight/card-dawn.jpg"
+                  ><img
+                    src="assets/endsight/preview/card-dawn-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight card: Dawn 4"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Dawn 4</figcaption>
+              </figure>
+              <figure class="plate card-dusk" id="view-card-dusk">
+                <a
+                  class="media"
+                  href="assets/endsight/card-dusk.jpg"
+                  data-full="assets/endsight/card-dusk.jpg"
+                  ><img
+                    src="assets/endsight/preview/card-dusk-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight card: Dusk 4"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Dusk 4</figcaption>
+              </figure>
+              <figure class="plate card-night" id="view-card-night">
+                <a
+                  class="media"
+                  href="assets/endsight/card-night.jpg"
+                  data-full="assets/endsight/card-night.jpg"
+                  ><img
+                    src="assets/endsight/preview/card-night-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight card: Night 4"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Night 4</figcaption>
+              </figure>
+              <figure class="plate card-bloodmoon" id="view-card-bloodmoon">
+                <a
+                  class="media"
+                  href="assets/endsight/card-bloodmoon.jpg"
+                  data-full="assets/endsight/card-bloodmoon.jpg"
+                  ><img
+                    src="assets/endsight/preview/card-bloodmoon-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight card: Blood Moon"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Blood Moon</figcaption>
+              </figure>
+              <figure class="plate card-omega" id="view-card-omega">
+                <a
+                  class="media"
+                  href="assets/endsight/card-omega.jpg"
+                  data-full="assets/endsight/card-omega.jpg"
+                  ><img
+                    src="assets/endsight/preview/card-omega-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight card: Omega"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Omega</figcaption>
+              </figure>
+              <figure class="plate card-lore" id="view-card-lore">
+                <a
+                  class="media"
+                  href="assets/endsight/card-lore.jpg"
+                  data-full="assets/endsight/card-lore.jpg"
+                  ><img
+                    src="assets/endsight/preview/card-lore-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight Lore card: Attune"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Attune</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="story plain" id="snuff">
+            <div class="narrative">
+              <h3>Why I removed Snuff</h3>
+              <p>
+                I tried giving eliminated players a way to stay involved. A rule called Snuff let them cancel
+                another player’s Echo after that player had committed both cards.
+              </p>
+              <p>
+                In the final playtest, players described that interruption as random revenge. The person
+                playing the pair had no chance to respond. I removed Snuff from the fifth version of the
+                rules.
+              </p>
+            <p>I considered letting eliminated players predict the winner for first pick in the next round. That would have added another exception to the draft order, so I dropped the idea.</p></div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">02</span>
-          <h2>The core change: play two, keep one</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">In Love Letter, you hold two cards and play one, so each turn has two options. In Endsight, you draw two, hold three, then play two and keep one, so each turn has three options. The two cards you play are added together, and the total (0 to 8) decides which of nine effects you trigger. If both cards share a color, you also trigger an extra effect called an Echo. Every choice changes both your effect and your hand.</p>
+      </section>
+      <section id="production" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>Production</h2>
+            <span class="rule"></span>
+          </header>
+          <dl class="facts">
+            <div>
+              <dt>Playtests organized</dt>
+              <dd>8</dd>
+            </div>
+            <div>
+              <dt>Written responses</dt>
+              <dd>7</dd>
+            </div>
+            <div>
+              <dt>Rulebook versions</dt>
+              <dd>5</dd>
+            </div>
+          </dl>
+          <article class="story plain" id="playtests">
+            <div class="narrative">
+              <h3>Testing the draft and the endgame</h3>
+              <p>
+                Short playtests rarely reached the endgame. I organized eight sessions, including three full matches, to test how round results affected the next draft and which ending players reached.
+              </p>
+              <p>
+                Winning a round earns a Vestige, but players with fewer Vestiges pick their Afterimage and Lore first for the next round.
+              </p>
+              
+            </div>
+          </article>
+<article class="story plain study" id="rule-changes">
+ <div class="narrative"><h3>Putting exceptions where players need them</h3><p>After the final playtest, two players reported difficulty finding rule exceptions during a match. In version five of the rulebook, I moved all 18 exceptions next to the rules they modify and checked each one against the previous version.</p><p>For example, the rule for a tie in Mirror now sits on the same page as Mirror itself.</p></div>
+ <div class="photos proof-pages"><figure><div class="doc-label">Earlier rules · Page 6</div><h4>One list at the back</h4><a class="excerpt draft" href="assets/endsight/exceptions-draft.png" data-full="assets/endsight/exceptions-draft.png"><img alt="The Mirror tie rule appears under Ties in section 14, Special Cases." width="1428" height="1848" src="assets/endsight/exceptions-draft.png" loading="lazy"/><span aria-hidden="true">↗</span></a><figcaption>The Mirror tie rule appears under Ties in section 14, Special Cases.</figcaption></figure><figure><div class="doc-label">Version 5 · Page 3</div><h4>Beside the Omen table</h4><a class="excerpt v5" href="assets/endsight/exceptions-v5.png" data-full="assets/endsight/exceptions-v5.png"><img alt="The same rule appears just below the Omens table in section 5." width="1428" height="1848" src="assets/endsight/exceptions-v5.png" loading="lazy"/><span aria-hidden="true">↗</span></a><figcaption>The same rule appears just below the Omens table in section 5.</figcaption></figure></div>
+ <div class="checks"><div><b>18 / 18</b> Exceptions verified in version 5</div><div class="page-counts"><span>Page 2 <b>5</b></span><span>Page 3 <b>6</b></span><span>Page 4 <b>2</b></span><span>Page 5 <b>4</b></span><span>Page 6 <b>1</b></span></div></div>
+ </article>
+          <article class="story with-media" id="printing">
+            <div class="narrative">
+              <h3>Keeping a physical deck consistent</h3>
+              <p>
+                When we corrected the sleeve measurements, resizing whole cards with an image generator
+                changed the borders and backgrounds. I separated the art from the text and approved one sample
+                per Hue. Claude then typeset the deck with a script.
+              </p>
+              <p>
+                I spotted two swapped illustrations in the printed deck. I combined the corrected Twilight and
+                Long Night cards with 15 extra Vestige tokens on one sheet, so we could keep the rest of the
+                deck.
+              </p>
+            </div>
+            <div class="photos set1">
+              <figure class="plate reprint" id="view-reprint">
+                <a class="media" href="assets/endsight/reprint.jpg" data-full="assets/endsight/reprint.jpg"
+                  ><img
+                    src="assets/endsight/preview/reprint-720.webp"
+                    width="1121"
+                    height="1450"
+                    alt="The replacement print sheet with Twilight, Long Night and fifteen Vestige tokens."
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Twilight and Long Night on the replacement sheet</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">03</span>
-          <h2>Iteration</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv">After week 2, my instructor and our first playtest agreed the game was too complex. I kept "play two, keep one" and cut everything else back: six color combinations became three Echoes, two extra markers and one effect were removed, and Afterimage became a simple card swap.</li>
-            <li class="rv">Playtests showed some new rules were unclear, so I rewrote them (rulebook v3 to v4).</li>
-            <li class="rv">After the final class playtest and seven written peer reviews, I removed Snuff, which felt like random revenge, and moved each special case next to the rule it affects (v5).</li>
-            <li class="rv">I did not take every note. Classmates suggested adding symbols to the colors, but each color already has a name and a distinct art style, so symbols would only add clutter.</li>
-          </ul>
+      </section>
+      <section id="credits" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>Credits</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="team">
+            <div class="narrative">
+              <h3 class="credit-label">Team and tools</h3>
+              <p>
+                I led gameplay design, art direction and worldbuilding, and organized playtests. Fangda Song
+                coordinated the team, prepared materials and summarized tests. Xiaolong Xu helped prepare
+                materials and gave gameplay feedback. Both helped identify rules that had become too complex.
+              </p>
+              <p>
+                I used Claude to help write prompts and ChatGPT to generate the illustrations. We used AI for
+                translation and proofreading, then checked the wording against the rules. Claude handled card
+                typography and print layout with scripts.
+              </p>
+            </div>
+          </article>
         </div>
+      </section>
+      <nav class="page move" aria-label="More projects">
+        <a class="return" href="index.html#work">← All projects</a
+        ><a class="next-game" href="circuit-confession.html"
+          ><svg
+            aria-hidden="true"
+            class="emblem"
+            viewbox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+            <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+            <circle cx="42" cy="24" r="2.1"></circle>
+            <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+          ><span><small>Next project</small>Circuit Confession</span
+          ><svg
+            aria-hidden="true"
+            class="icon"
+            viewbox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12h20m-8-8 8 8-8 8"></path></svg
+        ></a>
+      </nav>
+    </main>
+    <footer class="foot">
+      <span>Sicheng (Acey) Wang</span
+      ><a class="" href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a
+      ><a
+        class=""
+        href="https://www.linkedin.com/in/acey-wang"
+        target="_blank"
+        rel="noopener"
+        data-link="linkedin"
+        >LinkedIn ↗</a
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caption">
+      <div class="tools">
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="enlarge" title="Zoom in" aria-label="Zoom in">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="fit" title="Fit image" aria-label="Fit image">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M7 10h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="close" title="Close" aria-label="Close">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">04</span>
-          <h2>Playtesting</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">Seven to eight rounds with three to four players each, including extra sessions I organized in class.</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom data-optional><img src="assets/endsight/table.jpg" alt="Endsight being played at a table" loading="lazy"></div>
-        </figure>
+      <div class="canvas" tabindex="0"></div>
+      <div class="steps">
+        <button type="button" class="previous" title="Previous image" aria-label="Previous image">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 4-8 8 8 8" />
+          </svg>
+        </button>
+        <span class="count"></span>
+        <button type="button" class="following" title="Next image" aria-label="Next image">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 4 8 8-8 8" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">05</span>
-          <h2>Deadline call</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">On submission day, with about seven hours left, I set priorities: required components first, then the rulebook, then the reflection. I reprinted only the rulebook.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">06</span>
-          <h2>How AI was used</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">I generated the card art with ChatGPT, using prompts written with Claude. Card text layout and print files were produced by a script.</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="band band--green pager">
-      <div class="wrap">
-        <a class="btn btn--secondary rv" href="index.html#work">Back to all work</a>
-        <a class="btn btn--primary rv" href="circuit-confession.html">Next: Circuit Confession</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="band band--light site-footer">
-    <div class="wrap">
-      <p class="rv">Contact: <a href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a></p>
-      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-  </footer>
-</body>
+    </dialog>
+  </body>
 </html>

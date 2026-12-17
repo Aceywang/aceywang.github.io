@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 780" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <pattern id="dust" width="217" height="186" patternUnits="userSpaceOnUse" fill="#f9e5a2">
+      <circle cx="14" cy="25" r="1" opacity=".45"/>
+      <circle cx="174" cy="72" r=".9" opacity=".28"/>
+      <circle cx="52" cy="110" r="1.2" opacity=".16"/>
+      <circle cx="97" cy="52" r=".6" opacity=".36"/>
+      <circle cx="145" cy="137" r=".8" opacity=".5"/>
+      <circle cx="113" cy="147" r="1.1" opacity=".2"/>
+      <circle cx="189" cy="168" r=".8" opacity=".3"/>
+      <circle cx="79" cy="172" r=".6" opacity=".48"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#dust)"/>
+  <g fill="none" stroke="#dfba70" opacity=".16"><circle cx="1100" cy="-200" r="380"/><circle cx="1100" cy="-200" r="392"/><circle cx="1100" cy="-200" r="435"/><path d="M730 0L1150 200L1290 0 M1100 0V235"/><circle cx="1100" cy="180" r="15"/></g><path fill="#eaca87" d="M1100 153L1104 176L1127 180L1104 184L1100 207L1096 184L1073 180L1096 176Z"/>
+</svg>

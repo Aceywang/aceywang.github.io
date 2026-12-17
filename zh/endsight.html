@@ -1,188 +1,762 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Endsight | Sicheng (Acey) Wang</title>
-  <meta name="description" content="《情书》的变体：每回合打出两张牌，点数之和决定你做什么。">
-  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/endsight.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/endsight.html">
-  <link rel="preload" href="../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
-  <script src="../assets/links.js" defer></script>
-  <script src="../js/main.js" defer></script>
-</head>
-<body data-side="Endsight">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
-
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="../assets/logo.svg" alt="" width="32" height="32">
-        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="菜单">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <nav class="nav-menu" id="nav-menu">
-        <a class="nav-link" href="index.html#work">作品</a>
-        <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>设计简历</a>
-        <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>制作简历</a>
-        <a class="nav-link" href="../endsight.html" hreflang="en" lang="en">EN</a>
-        <a class="nav-mail" href="mailto:acey.wang.game@gmail.com" aria-label="发邮件">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
-        </a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Endsight | Sicheng (Acey) Wang</title>
+    <meta
+      name="description"
+      content="Endsight 是一款供 2 至 6 人游玩的实体卡牌游戏。试着从一手牌中选出两张，看看试玩怎样影响卡面设计和规则书。"
+    />
+    <meta name="theme-color" content="#201438" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aceywang.github.io/zh/endsight.html" />
+    <link rel="alternate" hreflang="en" href="https://aceywang.github.io/endsight.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/endsight.html" />
+    <link rel="alternate" hreflang="x-default" href="https://aceywang.github.io/endsight.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aceywang.github.io/zh/endsight.html" />
+    <meta property="og:title" content="Endsight | Sicheng (Acey) Wang" />
+    <meta
+      property="og:description"
+      content="Endsight 是一款供 2 至 6 人游玩的实体卡牌游戏。试着从一手牌中选出两张，看看试玩怎样影响卡面设计和规则书。"
+    />
+    <meta property="og:image" content="https://aceywang.github.io/assets/endsight/card.jpg" />
+    <link
+      rel="preload"
+      href="../assets/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+    <script defer src="../assets/links.js"></script>
+    <script defer src="../js/art.js"></script>
+    <link rel="stylesheet" href="../css/endsight.css" />
+    <script defer src="../js/endsight.js"></script>
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/project.js"></script>
+    <link rel="stylesheet" href="../css/iteration.css" />
+  </head>
+  <body id="top" class="case endsight" data-hue="3">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Sicheng (Acey) Wang"
+        ><img alt="" src="../assets/logo.svg" /><span>Sicheng <i class="acey">(Acey)</i> Wang</span></a
+      >
+      <nav aria-label="主导航">
+        <a class="all" href="index.html#work">项目</a
+        ><a href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener"
+          >设计简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener"
+          >制作简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="mailto:acey.wang.game@gmail.com"
+          >邮件联系<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a class="locale" lang="en" hreflang="en" href="../endsight.html">English</a>
       </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="band band--light proj-head">
-      <div class="wrap">
-        <h1 class="rv">Endsight</h1>
-        <dl class="proj-meta">
-          <div class="rv">
-            <dt>职责：</dt>
-            <dd>主策划（玩法、机制、美术指导、世界观），兼测试组织者</dd>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="backplane" aria-hidden="true">
+          <div class="haze h3"></div>
+          <div class="drawings" data-motif="3"></div>
+        </div>
+        <div class="page">
+          <div class="twocol">
+            <div class="about">
+              <p class="kicker">
+                <svg
+                  aria-hidden="true"
+                  class="emblem"
+                  viewbox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M31 37A17 17 0 1 1 25 6a15 15 0 1 0 13 22 17 17 0 0 1-7 9Z"></path>
+                  <path d="M32 8q1 10 9 10-8 1-9 10-1-9-9-10 8 0 9-10Z"></path>
+                  <path d="M42 4v6M39 7h6M8 37v7M4.5 40.5h7"></path></svg
+                >实体卡牌游戏 · 2 至 6 人
+              </p>
+              <h1>Endsight</h1>
+              <p class="role">主设计师 · 三人团队 <span>·</span> 2026 年 10 月</p>
+              <p class="pitch">
+                我主导了 Endsight 的玩法设计。改编 Seiji Kanai
+                的《情书》时，我把每回合的选择改成摸两张、打两张、留一张。选牌时，留哪张和打哪两张同样重要。
+              </p>
+              <div class="actions">
+                <a class="btn btn--primary" href="#card-pairs" hidden>试试卡牌组合</a
+                ><a
+                  class="btn btn--secondary"
+                  href="../assets/endsight/Endsight_Rulebook_v5.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  >规则书（PDF） ↗</a
+                >
+              </div>
+              <a class="teamlink" href="#credits">实体原型 · 分工 ↓</a>
+            </div>
+            <div class="feature">
+              <div class="fan">
+                <a
+                  href="../assets/endsight/glimmers/dawn-1.webp"
+                  class="fan-card"
+                  data-full="../assets/endsight/glimmers/dawn-1.webp"
+                  ><img
+                    src="../assets/endsight/glimmers/dawn-1.webp"
+                    width="600"
+                    height="800"
+                    alt="Dawn 1"
+                    fetchpriority="high" /></a
+                ><a
+                  href="../assets/endsight/glimmers/dawn-3.webp"
+                  class="fan-card"
+                  data-full="../assets/endsight/glimmers/dawn-3.webp"
+                  ><img
+                    src="../assets/endsight/glimmers/dawn-3.webp"
+                    width="600"
+                    height="800"
+                    alt="Dawn 3"
+                    fetchpriority="high" /></a
+                ><a
+                  href="../assets/endsight/glimmers/night-4.webp"
+                  class="fan-card"
+                  data-full="../assets/endsight/glimmers/night-4.webp"
+                  ><img
+                    src="../assets/endsight/glimmers/night-4.webp"
+                    width="600"
+                    height="800"
+                    alt="Night 4"
+                    fetchpriority="high"
+                /></a>
+              </div>
+            </div>
           </div>
-          <div class="rv">
-            <dt>团队：</dt>
-            <dd>课程项目（DGM 6650），队友是 Fangda Song 和 Xiaolong Xu。他们负责准备材料、整理测试结果、协调团队，并在规则变得太复杂时提出反对。</dd>
+          <div class="paths">
+            <a class="path" href="#design"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6.7 12 2l9 4.7-9 4.6Z M3 12l9 4.7 9-4.7 M3 17l9 4.7 9-4.7"></path></svg
+              ><span>游戏设计</span><b>留哪一张牌</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a
+            ><a class="path" href="#production"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5.5h18M3 12h18M3 18.5h18M7 3v5M16 9.5v5M10 16v5"></path></svg
+              ><span>游戏制作</span><b>试玩组织与实体制作</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+            ></a>
           </div>
-          <div class="rv">
-            <dt>时间：</dt>
-            <dd>2026 年 10 月</dd>
-          </div>
-          <div class="rv">
-            <dt>人数：</dt>
-            <dd>2 至 6 人</dd>
-          </div>
-        </dl>
-        <div class="btn-row rv">
-          <a class="btn btn--secondary" href="../assets/endsight/Endsight_Rulebook_v5.pdf" target="_blank" rel="noopener" data-file>规则书（PDF）</a>
-          <a class="btn btn--primary" data-link="playingcards" target="_blank" rel="noopener">在 PlayingCards.io 上在线玩</a>
         </div>
-        <div class="cards6">
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="../assets/endsight/card-dawn.jpg" alt="Endsight 卡牌：Dawn 4"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="../assets/endsight/card-dusk.jpg" alt="Endsight 卡牌：Dusk 4"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="../assets/endsight/card-night.jpg" alt="Endsight 卡牌：Night 4"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="../assets/endsight/card-bloodmoon.jpg" alt="Endsight 卡牌：Blood Moon"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="../assets/endsight/card-omega.jpg" alt="Endsight 卡牌：Omega"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media media--card wipe" data-zoom><img src="../assets/endsight/card-lore.jpg" alt="Endsight 的 Lore 牌：Attune"></div>
-          </figure>
+      </section>
+      <nav class="jumpbar" aria-label="页内导航">
+        <div class="page">
+          <a class="back" href="#main" aria-label="Endsight · 回到顶部"
+            ><svg
+              aria-hidden="true"
+              class="emblem"
+              viewbox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M31 37A17 17 0 1 1 25 6a15 15 0 1 0 13 22 17 17 0 0 1-7 9Z"></path>
+              <path d="M32 8q1 10 9 10-8 1-9 10-1-9-9-10 8 0 9-10Z"></path>
+              <path d="M42 4v6M39 7h6M8 37v7M4.5 40.5h7"></path></svg
+            ><span>Endsight</span
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7"></path></svg></a
+          ><a href="#design">游戏设计</a><a href="#production">游戏制作</a><a href="#credits">分工</a>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">01</span>
-          <h2>概述</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">Endsight 是《情书》（Love Letter，Seiji Kanai 设计）的一个变体，原本是一次课程作业。玩家扮演一群先知，比谁先看到最终的幻象。</p>
+      </nav>
+      <section id="design" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>游戏设计</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="hand">
+            <div class="narrative">
+              <h3>你会留下哪张牌？</h3>
+              <p>
+                假设你手里有 Dawn 1、Dawn 3 和 Night 4。两张牌的点数之和对应九种基础行动中的一种，称为
+                Omen。这手牌按基础规则有三种打法。
+              </p>
+              <div class="choices">
+                <div class="choice">
+                  <img
+                    src="../assets/endsight/glimmers/dawn-1.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  /><img
+                    src="../assets/endsight/glimmers/dawn-3.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <p>
+                    打 1 和 3 触发 Scry，查看对手手牌。两张 Dawn 还会触发 Dawn Echo，让你查看开局暗置的 Veil
+                    和牌堆顶牌。若牌堆已空，就只看 Veil。手里留下的是数字牌中点数最高的 Night 4。
+                  </p>
+                </div>
+                <div class="choice">
+                  <img
+                    src="../assets/endsight/glimmers/dawn-1.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  /><img
+                    src="../assets/endsight/glimmers/night-4.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <p>
+                    打 1 和 4 触发 Chart。牌堆充足时再摸三张，从手中的四张牌里留一张。原本留下的 Dawn 3
+                    也可以换掉。
+                  </p>
+                </div>
+                <div class="choice">
+                  <img
+                    src="../assets/endsight/glimmers/dawn-3.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  /><img
+                    src="../assets/endsight/glimmers/night-4.webp"
+                    width="600"
+                    height="800"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <p>
+                    打 3 和 4 触发 Clash。这次要比的是双方留牌的颜色。如果你知道对方手里是
+                    Night，留下点数最低的 Dawn 1 反而能赢。
+                  </p>
+                </div>
+              </div>
+            </div>
+            <section
+              id="card-pairs"
+              class="pairs"
+              tabindex="-1"
+              aria-labelledby="pairs-title"
+              hidden
+            ></section>
+          </article>
+          <article class="story with-media" id="cards">
+            <div class="narrative">
+              <h3>把可选行动印在牌面上</h3>
+              <p>
+                第一次试玩时，玩家光是记住六种配色组合就很费力。我保留了打二留一，删掉三种状态标记，把六种配色组合简化为三种
+                Echo。按基础规则，打出的两张牌同色，就会触发对应的 Echo。
+              </p>
+              <p>
+                我在每张数字牌的插画下方加入五行对照表。玩家按另一张牌的点数查表，就能找到对应的基础行动。一位试玩者反馈，自己几乎不需要再查参考卡。
+              </p>
+              <p>
+                完整对局还会改变你能做的选择。拿到 Blood Moon 必须留下它。出牌时可以用 Afterimage
+                替换一张打出的牌，持有 Long Night 这张 Lore 时，打一张 Night 搭配其他颜色也能触发 Night Echo。
+              </p>
+            </div>
+            <div class="photos set6">
+              <figure class="plate card-dawn" id="view-card-dawn">
+                <a
+                  class="media"
+                  href="../assets/endsight/card-dawn.jpg"
+                  data-full="../assets/endsight/card-dawn.jpg"
+                  ><img
+                    src="../assets/endsight/preview/card-dawn-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight 卡牌：Dawn 4"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Dawn 4</figcaption>
+              </figure>
+              <figure class="plate card-dusk" id="view-card-dusk">
+                <a
+                  class="media"
+                  href="../assets/endsight/card-dusk.jpg"
+                  data-full="../assets/endsight/card-dusk.jpg"
+                  ><img
+                    src="../assets/endsight/preview/card-dusk-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight 卡牌：Dusk 4"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Dusk 4</figcaption>
+              </figure>
+              <figure class="plate card-night" id="view-card-night">
+                <a
+                  class="media"
+                  href="../assets/endsight/card-night.jpg"
+                  data-full="../assets/endsight/card-night.jpg"
+                  ><img
+                    src="../assets/endsight/preview/card-night-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight 卡牌：Night 4"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Night 4</figcaption>
+              </figure>
+              <figure class="plate card-bloodmoon" id="view-card-bloodmoon">
+                <a
+                  class="media"
+                  href="../assets/endsight/card-bloodmoon.jpg"
+                  data-full="../assets/endsight/card-bloodmoon.jpg"
+                  ><img
+                    src="../assets/endsight/preview/card-bloodmoon-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight 卡牌：Blood Moon"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Blood Moon</figcaption>
+              </figure>
+              <figure class="plate card-omega" id="view-card-omega">
+                <a
+                  class="media"
+                  href="../assets/endsight/card-omega.jpg"
+                  data-full="../assets/endsight/card-omega.jpg"
+                  ><img
+                    src="../assets/endsight/preview/card-omega-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight 卡牌：Omega"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Omega</figcaption>
+              </figure>
+              <figure class="plate card-lore" id="view-card-lore">
+                <a
+                  class="media"
+                  href="../assets/endsight/card-lore.jpg"
+                  data-full="../assets/endsight/card-lore.jpg"
+                  ><img
+                    src="../assets/endsight/preview/card-lore-400.webp"
+                    width="1024"
+                    height="1536"
+                    alt="Endsight 的 Lore 牌：Attune"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>Attune</figcaption>
+              </figure>
+            </div>
+          </article>
+          <article class="story plain" id="snuff">
+            <div class="narrative">
+              <h3>为什么删掉出局后的干预机制</h3>
+              <p>
+                我想让出局的玩家还能参与这一轮，便设计了 Snuff。等其他玩家选定两张牌后，出局者可以取消对方的
+                Echo。
+              </p>
+              <p>
+                最后一次试玩时，玩家觉得这种干预像随机报复。出牌的人已经做了决定，却没有机会应对。我在第五版规则里删掉了
+                Snuff。
+              </p>
+            <p>我也考虑过让出局者预测赢家，猜中就能在下一轮优先选牌。但这会让选牌顺序多一条例外，我最终放弃了这个方案。</p></div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">02</span>
-          <h2>核心改动：打二留一</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">在《情书》里，你手上有两张牌，打出一张，所以每回合有两种选择。在 Endsight 里，你摸两张，手上有三张，然后打出两张、留下一张，所以每回合有三种选择。打出的两张牌点数相加，总和（0 到 8）决定你触发九种效果里的哪一种。如果两张牌颜色相同，还会额外触发一个叫 Echo 的效果。每个选择都会同时改变你触发的效果和你的手牌。</p>
+      </section>
+      <section id="production" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>游戏制作</h2>
+            <span class="rule"></span>
+          </header>
+          <dl class="facts">
+            <div>
+              <dt>组织的试玩场次</dt>
+              <dd>8</dd>
+            </div>
+            <div>
+              <dt>书面反馈</dt>
+              <dd>7</dd>
+            </div>
+            <div>
+              <dt>规则书版本</dt>
+              <dd>5</dd>
+            </div>
+          </dl>
+          <article class="story plain" id="playtests">
+            <div class="narrative">
+              <h3>测试轮间选牌与结局触发条件</h3>
+              <p>
+                短时间试玩很少能推进到结局。我组织了 8 场试玩，其中 3 场从开局一直进行到决出胜负，重点检验每轮的结果如何影响下一轮的选牌顺序，以及不同结局的触发条件。
+              </p>
+              <p>
+                每赢一轮可以获得一枚 Vestige，但下一轮开始前，持有 Vestige 较少的玩家有权优先选择 Afterimage 和 Lore。
+              </p>
+              
+            </div>
+          </article>
+<article class="story plain study" id="rule-changes">
+ <div class="narrative"><h3>把 18 条例外移到对应规则旁</h3><p>最后一场试玩后，两位玩家都提到，对局中很难查到例外条款。我在第五版规则书中把 18 条例外分别移到对应规则旁，再对照上一版逐条核查。</p><p>例如，玩家现在能在介绍 Mirror 的同一页查到平局怎么处理。</p></div>
+ <div class="photos proof-pages"><figure><div class="doc-label">早期规则 · 第 6 页</div><h4>集中在规则书末页</h4><a class="excerpt draft" href="../assets/endsight/exceptions-draft.png" data-full="../assets/endsight/exceptions-draft.png"><img alt="Mirror 的平局规则位于第 14 节的平局条目中。" width="1428" height="1848" src="../assets/endsight/exceptions-draft.png" loading="lazy"/><span aria-hidden="true">↗</span></a><figcaption>Mirror 的平局规则位于第 14 节的平局条目中。</figcaption></figure><figure><div class="doc-label">第五版 · 第 3 页</div><h4>紧接在行动表下方</h4><a class="excerpt v5" href="../assets/endsight/exceptions-v5.png" data-full="../assets/endsight/exceptions-v5.png"><img alt="同一条规则位于第 5 节的 Omens 表格下方。" width="1428" height="1848" src="../assets/endsight/exceptions-v5.png" loading="lazy"/><span aria-hidden="true">↗</span></a><figcaption>同一条规则位于第 5 节的 Omens 表格下方。</figcaption></figure></div>
+ <div class="checks"><div><b>18 / 18</b> 第五版已核对的例外条款</div><div class="page-counts"><span>第 2 页 <b>5 条</b></span><span>第 3 页 <b>6 条</b></span><span>第 4 页 <b>2 条</b></span><span>第 5 页 <b>4 条</b></span><span>第 6 页 <b>1 条</b></span></div></div>
+ </article>
+          <article class="story with-media" id="printing">
+            <div class="narrative">
+              <h3>让整副实体牌保持一致</h3>
+              <p>
+                重新测量卡套后，用图像生成工具重做整张牌会连边框和背景都改掉。我把插画和文字分开，每种颜色先确认一张样牌，再由
+                Claude 用脚本统一排版。
+              </p>
+              <p>
+                检查印刷成品时，我发现 Twilight 和 Long Night 的插画对调了。我把两张修正后的牌和需要补充的 15
+                枚 Vestige 标记放在同一张纸上补印，保留了其余牌组。
+              </p>
+            </div>
+            <div class="photos set1">
+              <figure class="plate reprint" id="view-reprint">
+                <a
+                  class="media"
+                  href="../assets/endsight/reprint.jpg"
+                  data-full="../assets/endsight/reprint.jpg"
+                  ><img
+                    src="../assets/endsight/preview/reprint-720.webp"
+                    width="1121"
+                    height="1450"
+                    alt="补印页上方是 Twilight 和 Long Night，下方是十五枚 Vestige 标记。"
+                    loading="lazy"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+                <figcaption>修正后的 Twilight 与 Long Night 补印页</figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">03</span>
-          <h2>迭代</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv">第二周结束后，老师和我们的第一次测试都认为游戏太复杂了。我保留了“打二留一”，其他部分全部往回砍：六种颜色组合减成三种 Echo，去掉了两个额外标记和一个效果，Afterimage 改成了简单的换牌。</li>
-            <li class="rv">测试发现有些新规则讲得不清楚，所以我重写了这些规则（规则书 v3 到 v4）。</li>
-            <li class="rv">最后一次课堂测试和七份书面互评之后，我删掉了玩起来像随机报复的 Snuff，又把每个特殊情况挪到了它影响的那条规则旁边（v5）。</li>
-            <li class="rv">我没有采纳所有意见。同学建议给颜色加上符号，但每种颜色已经有自己的名字和独特的画风，加符号只会让画面更乱。</li>
-          </ul>
+      </section>
+      <section id="credits" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>分工</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="team">
+            <div class="narrative">
+              <h3 class="credit-label">团队分工与工具</h3>
+              <p>
+                我主导玩法、美术方向和世界观设计，并负责组织试玩。Fangda Song
+                协调团队、准备材料和汇总测试。Xiaolong Xu
+                协助准备材料并提供玩法反馈。两位队友都帮我识别出了过于复杂的规则。
+              </p>
+              <p>
+                我用 Claude 辅助撰写提示词，用 ChatGPT 生成插画。团队用 AI
+                辅助翻译和校对，再对照规则检查措辞。Claude 通过脚本完成卡面文字和印刷文件的排版。
+              </p>
+            </div>
+          </article>
         </div>
+      </section>
+      <nav class="page move" aria-label="更多项目">
+        <a class="return" href="index.html#work">← 所有项目</a
+        ><a class="next-game" href="circuit-confession.html"
+          ><svg
+            aria-hidden="true"
+            class="emblem"
+            viewbox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+            <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+            <circle cx="42" cy="24" r="2.1"></circle>
+            <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+          ><span><small>下个项目</small>Circuit Confession</span
+          ><svg
+            aria-hidden="true"
+            class="icon"
+            viewbox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12h20m-8-8 8 8-8 8"></path></svg
+        ></a>
+      </nav>
+    </main>
+    <footer class="foot">
+      <span>Sicheng (Acey) Wang</span
+      ><a class="" href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a
+      ><a
+        class=""
+        href="https://www.linkedin.com/in/acey-wang"
+        target="_blank"
+        rel="noopener"
+        data-link="linkedin"
+        >LinkedIn ↗</a
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caption">
+      <div class="tools">
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="enlarge" title="放大" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="fit" title="适应窗口" aria-label="适应窗口">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M7 10h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="close" title="关闭" aria-label="关闭">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">04</span>
-          <h2>测试</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">一共七到八轮，每轮三到四名玩家，其中有几场是我在课上额外组织的。</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom data-optional><img src="../assets/endsight/table.jpg" alt="Endsight 实物卡牌在桌上试玩" loading="lazy"></div>
-        </figure>
+      <div class="canvas" tabindex="0"></div>
+      <div class="steps">
+        <button type="button" class="previous" title="上一张" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 4-8 8 8 8" />
+          </svg>
+        </button>
+        <span class="count"></span>
+        <button type="button" class="following" title="下一张" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 4 8 8-8 8" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">05</span>
-          <h2>截止日的取舍</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">提交当天，离截止还有大约七小时，我排了优先级：先做必交的组件，再做规则书，最后写反思。最后只重新打印了规则书。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">06</span>
-          <h2>AI 的使用</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">卡面插画是我用 ChatGPT 生成的，提示词是和 Claude 一起写的。卡牌文字排版和印刷文件由脚本生成。</p>
-        </div>
-      </div>
-    </section>
-
-    <div class="band band--green pager">
-      <div class="wrap">
-        <a class="btn btn--secondary rv" href="index.html#work">返回作品列表</a>
-        <a class="btn btn--primary rv" href="circuit-confession.html">下一个：Circuit Confession</a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="band band--light site-footer">
-    <div class="wrap">
-      <p class="rv">联系方式：<a href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a></p>
-      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-  </footer>
-</body>
+    </dialog>
+  </body>
 </html>

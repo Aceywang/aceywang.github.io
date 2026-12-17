@@ -1,270 +1,1362 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Circuit Confession | Sicheng (Acey) Wang</title>
-  <meta name="description" content="一个中心大厅连着三个区域，每个区域各有一种空间规则。">
-  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
-  <link rel="alternate" hreflang="en" href="https://aceywang.github.io/circuit-confession.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/circuit-confession.html">
-  <link rel="preload" href="../assets/fonts/big-shoulders-display-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/style.css">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__siteReady)document.documentElement.classList.remove("js")},3000);</script>
-  <script src="../assets/links.js" defer></script>
-  <script src="../js/main.js" defer></script>
-</head>
-<body data-side="Circuit Confession">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="side-marquee" aria-hidden="true"><div class="side-marquee__rot"><div class="side-track"></div></div></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Circuit Confession | Sicheng (Acey) Wang</title>
+    <meta
+      name="description"
+      content="Circuit Confession 是一个 UE5 解谜关卡，围绕竖井转环、逐步加深的潜行谜题和七个同伴解谜房间展开。"
+    />
+    <meta name="theme-color" content="#0d2436" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aceywang.github.io/zh/circuit-confession.html" />
+    <link rel="alternate" hreflang="en" href="https://aceywang.github.io/circuit-confession.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/circuit-confession.html" />
+    <link rel="alternate" hreflang="x-default" href="https://aceywang.github.io/circuit-confession.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aceywang.github.io/zh/circuit-confession.html" />
+    <meta property="og:title" content="Circuit Confession | Sicheng (Acey) Wang" />
+    <meta
+      property="og:description"
+      content="Circuit Confession 是一个 UE5 解谜关卡，围绕竖井转环、逐步加深的潜行谜题和七个同伴解谜房间展开。"
+    />
+    <meta property="og:image" content="https://aceywang.github.io/assets/circuit-confession/reel.jpg" />
+    <link
+      rel="preload"
+      href="../assets/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+    <script defer src="../assets/links.js"></script>
+    <script defer src="../js/art.js"></script>
 
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html">
-        <img class="brand-logo" src="../assets/logo.svg" alt="" width="32" height="32">
-        <span class="brand-name">Sicheng <span class="acey">(Acey)</span> Wang</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="菜单">
-        <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
-      </button>
-      <nav class="nav-menu" id="nav-menu">
-        <a class="nav-link" href="index.html#work">作品</a>
-        <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>设计简历</a>
-        <a class="btn btn--secondary" href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener" data-file data-ph-keep>制作简历</a>
-        <a class="nav-link" href="../circuit-confession.html" hreflang="en" lang="en">EN</a>
-        <a class="nav-mail" href="mailto:acey.wang.game@gmail.com" aria-label="发邮件">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
-        </a>
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/project.js"></script>
+    <link rel="stylesheet" href="../css/iteration.css" />
+    <script defer src="../js/iteration.js"></script>
+  </head>
+  <body id="top" class="case circuit-confession" data-hue="1">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Sicheng (Acey) Wang"
+        ><img alt="" src="../assets/logo.svg" /><span>Sicheng <i class="acey">(Acey)</i> Wang</span></a
+      >
+      <nav aria-label="主导航">
+        <a class="all" href="index.html#work">项目</a
+        ><a href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener"
+          >设计简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener"
+          >制作简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="mailto:acey.wang.game@gmail.com"
+          >邮件联系<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a class="locale" lang="en" hreflang="en" href="../circuit-confession.html">English</a>
       </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="band band--light proj-head">
-      <div class="wrap">
-        <h1 class="rv">Circuit Confession</h1>
-        <dl class="proj-meta">
-          <div class="rv">
-            <dt>职责：</dt>
-            <dd>独立设计（关卡设计、谜题设计、叙事）</dd>
-          </div>
-          <div class="rv">
-            <dt>制作工具：</dt>
-            <dd>Unreal Engine 5.8、蓝图、C++、Python 编辑器脚本</dd>
-          </div>
-          <div class="rv">
-            <dt>时间：</dt>
-            <dd>2026 年 10 月至 12 月，约 7 周</dd>
-          </div>
-          <div class="rv">
-            <dt>平台：</dt>
-            <dd>Windows PC</dd>
-          </div>
-        </dl>
-        <div class="media media--embed wipe" data-embed="bilibili" data-title="Circuit Confession 实机录像"></div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">01</span>
-          <h2>概述</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">Circuit Confession 是一个解谜冒险白盒关卡，场景是一座废弃的研究设施。关卡是竖着叠起来的，从下到上依次是围绕电梯井的检修竖井、中心大厅、同伴区域的现实房间和实验室。大厅是中枢，玩家在区域之间都会回到这里；每个区域都围绕各自的一套机制展开。</p>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="backplane" aria-hidden="true">
+          <div class="haze h1"></div>
+          <div class="drawings" data-motif="1"></div>
         </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/circuit-confession/hub.jpg" alt="废弃研究设施的中心大厅" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">02</span>
-          <h2>Below：一个环，串起所有路线</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">一条竖井，中间是一个旋转环，四周围着三层环形楼层和一层底层地面。环上有三道楼梯，每层一道；环每转一次，每道楼梯都会转到本层的另一个房间，所以每条路线都从环出发，最后又回到环上。第一次测试时我发现，玩家还没弄懂开关，就已经能走到后面那条长路线上了，于是我加了一道联锁门：主门开着的时候，这条路线是关上的。</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/circuit-confession/below-ring.jpg" alt="Below 区域的竖井，中间是旋转环" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">03</span>
-          <h2>The Labs：先定规则，再做房间</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">这个区域我先写了规则：所有危险都看得见；中招就算失败；每个房间只有一种解法；操作顺序由机关决定。然后我逐个设计房间，每个房间都经过测试和修改。根据测试做的调整有：房间加大；每个机关只接一根线；移动护盾的速度降到 3.6 m/s；传送带重画，不再像地面格栅；失败后房间会重置。</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/circuit-confession/labs-room.jpg" alt="The Labs 里的一个房间" loading="lazy"></div>
-        </figure>
-        <div class="prose">
-          <p class="rv">塔楼房间的灵感来自《幽灵行者》（Ghostrunner）里的“Gatekeeper”一关。平台一直往下降，接着镜头转到正上方，房间变成俯视角的躲避挑战。难度每次只加一点：要么安全区缩小，要么激光开始移动，不会两样一起来。激光的排布借鉴了弹幕射击游戏。</p>
-        </div>
-        <figure class="fig">
-          <div class="media wipe" data-zoom><img src="../assets/circuit-confession/labs-tower-topdown.jpg" alt="The Labs 的塔楼房间，镜头转到正上方" loading="lazy"></div>
-        </figure>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">04</span>
-          <h2>Duality：七个意识房间，各有一条规则</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">玩家和一名同伴建立连接，依次进入七个意识房间。下面是其中三个：</p>
-        </div>
-        <ul class="rooms">
-          <li>
-            <p class="rv"><strong>传送门房间。</strong>同一个地方有两种状态：完好和坍塌。两种状态里的同一位置都立着一个门框，透过门框能实时看到另一种状态，走过去就切换过去。你在完好状态里做的事，在坍塌状态里也会发生，反过来却不会。同伴一直留在完好状态。路就藏在两种状态的差别里：一道跨不过去的缺口，等一根柱子倒下横在上面就能过了；一面悬崖变成了一道碎石坡。有两条路只在坍塌状态里才有，所以得透过门框看清楚，才能选对。</p>
-            <div class="fig-row fig-row--3">
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="../assets/circuit-confession/portal-intact.jpg" alt="传送门房间，完好状态" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="../assets/circuit-confession/portal-collapsed.jpg" alt="传送门房间，坍塌状态" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-optional><video src="../assets/circuit-confession/clip-portal.mp4" muted loop playsinline preload="metadata" aria-label="传送门房间短片"></video></div>
-              </figure>
+        <div class="page">
+          <div class="twocol">
+            <div class="about">
+              <p class="kicker">
+                <svg
+                  aria-hidden="true"
+                  class="emblem"
+                  viewbox="0 0 48 48"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+                  <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+                  <circle cx="42" cy="24" r="2.1"></circle>
+                  <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+                >UE5 解谜冒险关卡 · PC
+              </p>
+              <h1>Circuit Confession</h1>
+              <p class="role">独立负责关卡和谜题设计 <span>·</span> 2026 年 10 至 12 月</p>
+              <p class="pitch">
+                我设计了这座研究设施的整体布局、三个区域各自的核心机制和谜题。玩家先重排竖井中的通路，再解开一组潜行谜题，最后与同伴协作，在不断变化的空间里找到出路。
+              </p>
+              <div class="actions">
+                <button class="btn btn--primary" data-seek="0" type="button">
+                  <svg
+                    class="play"
+                    width="20"
+                    height="20"
+                    viewbox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                  >观看关卡演示</button
+                ><a
+                  class="outside"
+                  data-link="video"
+                  href="https://youtu.be/WHIrLwgOJdg"
+                  target="_blank"
+                  rel="noopener"
+                  >YouTube
+                  <svg
+                    aria-hidden="true"
+                    class="arrow"
+                    viewbox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg
+                ></a>
+              </div>
+              <a class="teamlink" href="#credits">个人项目 · 虚幻引擎 5.8 · 分工 ↓</a>
             </div>
-          </li>
-          <li>
-            <p class="rv"><strong>无限回廊。</strong>一条之字形回廊，分成四段：停工的生产线、大教堂、森林和时间裂隙，每段有自己的颜色。你往前走的时候，身后那一段会挪到你前面去，所以这条回廊永远走不完。拐角挡住了视线，你看不到它挪动的过程。出口其实在身后：同伴要站的那块板，就在你刚走上的平台最远的一头，朝着你来时的方向。只有回头才看得到。</p>
-            <div class="fig-row fig-row--3">
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="../assets/circuit-confession/corridor.jpg" alt="无限回廊" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-zoom><img src="../assets/circuit-confession/corridor-plate.jpg" alt="无限回廊里同伴要站的那块板" loading="lazy"></div>
-              </figure>
-              <figure class="fig">
-                <div class="media wipe" data-optional><video src="../assets/circuit-confession/clip-corridor.mp4" muted loop playsinline preload="metadata" aria-label="无限回廊短片"></video></div>
-              </figure>
+            <div class="feature">
+              <div id="showreel" class="screen">
+                <button
+                  type="button"
+                  class="reel"
+                  data-seek="0"
+                  aria-label="Circuit Confession 关卡演示，含英文字幕"
+                >
+                  <img
+                    src="../assets/circuit-confession/preview/reel-1080.webp"
+                    width="1600"
+                    height="900"
+                    alt=""
+                    fetchpriority="high"
+                  /><span
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                  ></span>
+                </button>
+              </div>
+              <div class="chapters">
+                <button type="button" data-seek="0"><span>0:00</span> 大厅</button
+                ><button type="button" data-seek="15"><span>0:15</span> 竖井</button
+                ><button type="button" data-seek="29"><span>0:29</span> 实验室</button
+                ><button type="button" data-seek="71"><span>1:11</span> 双重空间</button
+                ><button type="button" data-seek="93"><span>1:33</span> 回廊</button
+                ><button type="button" data-seek="122"><span>2:02</span> 时间走道</button>
+              </div>
             </div>
-          </li>
-          <li>
-            <p class="rv"><strong>时停房间。</strong>这个房间就是事故发生的那一刻：凌晨 2:09 的实验舱，定格在爆炸的瞬间。地面是一条时间走道，沿着它走，时间会匀速往前或往回走，碎片也跟着你飞出去或飞回来。同伴站着的那块碎片不受时间影响。你要用不同时刻的碎片拼出一条路：同伴先把一块碎片定在原处，你再走到另一个时刻，把其余的碎片对齐。一共四个谜题，每个多一条规则。</p>
-            <figure class="fig">
-              <div class="media media--narrow wipe" data-optional><video src="../assets/circuit-confession/clip-timestop.mp4" muted loop playsinline preload="metadata" aria-label="时停房间短片"></video></div>
-            </figure>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">05</span>
-          <h2>关卡布局</h2>
-        </header>
-        <div class="layout-grid">
-          <figure class="fig layout-section">
-            <div class="media media--tall wipe" data-zoom><img src="../assets/circuit-confession/side-section.png" alt="UE5 编辑器里的关卡侧视剖面图，从下到上依次是围绕电梯井的检修竖井、中心大厅、同伴区域的现实房间和实验室" loading="lazy"></div>
-          </figure>
-          <div class="layout-tops">
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-hub.png" alt="UE5 编辑器里中心大厅的俯视图" loading="lazy"></div>
-              <figcaption class="rv">中心大厅</figcaption>
-            </figure>
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-below.png" alt="UE5 编辑器里 Below 的俯视图" loading="lazy"></div>
-              <figcaption class="rv">Below</figcaption>
-            </figure>
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-labs.png" alt="UE5 编辑器里 The Labs 的俯视图" loading="lazy"></div>
-              <figcaption class="rv">The Labs</figcaption>
-            </figure>
-            <figure class="fig">
-              <div class="media media--square wipe" data-zoom><img src="../assets/circuit-confession/map-duality.png" alt="Duality 现实房间和意识房间的俯视图拼合示意，不按比例" loading="lazy"></div>
-              <figcaption class="rv">Duality</figcaption>
-            </figure>
+          </div>
+          <div class="paths">
+            <a class="path" href="#design"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6.7 12 2l9 4.7-9 4.6Z M3 12l9 4.7 9-4.7 M3 17l9 4.7 9-4.7"></path></svg
+              ><span>游戏设计</span><b>空间布局与谜题机制</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a
+            ><a class="path" href="#production"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5.5h18M3 12h18M3 18.5h18M7 3v5M16 9.5v5M10 16v5"></path></svg
+              ><span>游戏制作</span><b>开发取舍与版本测试</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+            ></a>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">06</span>
-          <h2>迭代：时停房间</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">第一版是一组会变换位置的浮岛。测试时玩家很难看出规律，也不好玩，所以我推翻了它，围绕一个想法重做：要变的应该是空间本身的规则。之后的测试又带来了三处修改：</p>
-          <ol class="rv">
-            <li>原来时间会瞬间跳到你踩的位置，感觉很突兀。现在时间匀速流动，并用一道光线标出当前时刻。</li>
-            <li>我自己在第二个谜题卡住了，因为时间轴是从右往左读的。现在改成从左往右，和你往前走时面朝的方向一致。</li>
-            <li>最后一个谜题不靠同伴也能解开，所以我加了一扇门，只有同伴站在上面时才会打开。</li>
-          </ol>
+      </section>
+      <nav class="jumpbar" aria-label="页内导航">
+        <div class="page">
+          <a class="back" href="#main" aria-label="Circuit Confession · 回到顶部"
+            ><svg
+              aria-hidden="true"
+              class="emblem"
+              viewbox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+              <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+              <circle cx="42" cy="24" r="2.1"></circle>
+              <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+            ><span>Circuit Confession</span
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7"></path></svg></a
+          ><a href="#design">游戏设计</a><a href="#production">游戏制作</a><a href="#credits">分工</a>
         </div>
-        <div class="fig-row">
-          <figure class="fig">
-            <div class="media wipe" data-zoom data-optional><img src="../assets/circuit-confession/timestop-old.jpg" alt="时停房间的第一版：一组浮岛" loading="lazy"></div>
-          </figure>
-          <figure class="fig">
-            <div class="media wipe" data-zoom><img src="../assets/circuit-confession/timestop.jpg" alt="时停房间，定格在爆炸的瞬间" loading="lazy"></div>
-          </figure>
+      </nav>
+      <section id="design" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>游戏设计</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="spatial zone" id="layout" aria-labelledby="heading-layout">
+            <div class="narrative">
+              <div class="zone-name">关卡布局</div>
+              <h3 id="heading-layout">一条贯穿研究设施的立体路线</h3>
+              <p>
+                我把检修竖井放在中央大厅下方，把实验室安排在设施顶部。Duality 的现实房间位于实验室与大厅之间。
+              </p>
+              <p>
+                玩家先下到竖井，修复升降梯后乘梯回到大厅，再从大厅乘梯上到实验室。走完实验室后，路线直接接入
+                Duality，最后才回到出发时的大厅。
+              </p>
+              <div class="map-list">
+                <a href="#below"
+                  ><strong>01 Below</strong><span>重排三层楼的路线</span><span aria-hidden="true">↓</span></a
+                ><a href="#labs"
+                  ><strong>02 The Labs</strong><span>潜行谜题的递进</span><span aria-hidden="true">↓</span></a
+                ><a href="#duality"
+                  ><strong>03 Duality</strong><span>和同伴协作解谜</span><span aria-hidden="true">↓</span></a
+                >
+              </div>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-side-section" class="diagram square">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/side-section.png"
+                    data-full="../assets/circuit-confession/side-section.png"
+                    ><img
+                      src="../assets/circuit-confession/preview/side-section-1080.webp"
+                      width="2160"
+                      height="2200"
+                      alt="剖面图显示竖井在中央大厅下方，Duality 的现实房间在大厅与实验室之间。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>关卡剖面</figcaption>
+                </figure>
+                <figure id="view-map-hub" class="diagram square">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/map-hub.png"
+                    data-full="../assets/circuit-confession/map-hub.png"
+                    ><img
+                      src="../assets/circuit-confession/preview/map-hub-1080.webp"
+                      width="1920"
+                      height="1920"
+                      alt="中央大厅平面图，升降梯位于圆形大厅中央。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>大厅平面图</figcaption>
+                </figure>
+                <figure id="view-hub" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/hub.jpg"
+                    data-full="../assets/circuit-confession/hub.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/hub-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="废弃研究设施的中心大厅"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>游戏画面</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="一条贯穿研究设施的立体路线">
+                <button type="button" aria-controls="view-side-section" aria-pressed="true">关卡剖面</button
+                ><button type="button" aria-controls="view-map-hub" aria-pressed="false">大厅平面图</button
+                ><button type="button" aria-controls="view-hub" aria-pressed="false">游戏画面</button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial zone" id="below" aria-labelledby="heading-below">
+            <div class="narrative">
+              <div class="zone-name">01 Below</div>
+              <h3 id="heading-below">一个转环重构三层楼的路线</h3>
+              <p>
+                我在升降梯井周围的转环上布置了两道楼梯和一座平桥。两道楼梯分别通向上层和下层，平桥与中层相接。
+              </p>
+              <p>
+                玩家转动环，让通路对准目标平台。三条通路一起换位，接通眼前房间的同时，另外两层的路线也随之改变。玩家需要反复利用这个转环，一路向下抵达泵房。
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-below-ring" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/below-ring.jpg"
+                    data-full="../assets/circuit-confession/below-ring.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/below-ring-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="Below 区域的竖井，中间是旋转环"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>竖井转环</figcaption>
+                </figure>
+                <figure id="view-below-bridge" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/below-bridge.jpg"
+                    data-full="../assets/circuit-confession/below-bridge.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/below-bridge-1080.webp"
+                      width="2560"
+                      height="1440"
+                      alt="平桥把转环与中层的平台接通。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>中层平桥</figcaption>
+                </figure>
+                <figure id="view-map-below" class="diagram square">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/map-below.png"
+                    data-full="../assets/circuit-confession/map-below.png"
+                    ><img
+                      src="../assets/circuit-confession/preview/map-below-1080.webp"
+                      width="1920"
+                      height="1920"
+                      alt="竖井俯视图，高亮显示转环、两道楼梯和一座平桥。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>平面图</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="一个转环重构三层楼的路线">
+                <button type="button" aria-controls="view-below-ring" aria-pressed="true">竖井转环</button
+                ><button type="button" aria-controls="view-below-bridge" aria-pressed="false">中层平桥</button
+                ><button type="button" aria-controls="view-map-below" aria-pressed="false">平面图</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="15"
+                  data-stop="29"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >0:15</span
+                  ><span class="play-label">看转环如何换位</span><span class="gallery-label">← 返回图片</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial zone" id="labs" aria-labelledby="heading-labs">
+            <div class="narrative">
+              <div class="zone-name">02 The Labs</div>
+              <h3 id="heading-labs">潜行谜题如何逐步加深</h3>
+              <p>
+                我用前几间房引导玩家先观察机关，再推断操作顺序。玩家要切换摄像头监视的区域，分两段穿过房间。到了镜子房，如果先转离入口最近的镜子，光束反而会挡住通往另一个开关的路。
+              </p>
+              <p>
+                我先让玩家在不同房间里学会控制脚步声、跟上移动护盾，再把两条规则放进同一条走廊。我让金属格栅和普通地面交替出现，玩家得在格栅上慢走，到了普通地面再冲刺追上护盾。
+              </p>
+              <p>
+                传送带迷宫里，玩家要在启动运载平台前先设好传送带的方向。到了塔楼，玩家得在下降途中实时选路。我把镜头切到正上方，让玩家看清每一层激光的空隙。
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-map-labs" class="atlas square">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/map-labs.png"
+                    data-full="../assets/circuit-confession/map-labs.png"
+                    ><img
+                      src="../assets/circuit-confession/preview/map-labs-1080.webp"
+                      width="1920"
+                      height="1920"
+                      alt="实验室平面图，显示各房间之间的连接和塔楼里的圆形平台。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>实验室平面图</figcaption>
+                </figure>
+                <figure id="view-labs-mirrors" class="atlas">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/labs-mirrors.jpg"
+                    data-full="../assets/circuit-confession/labs-mirrors.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/labs-mirrors-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="两面镜子改变了光束的方向，影响两个开关之间的通路。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>镜子的操作顺序</figcaption>
+                </figure>
+                <figure id="view-labs-shield" class="atlas">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/labs-shield.jpg"
+                    data-full="../assets/circuit-confession/labs-shield.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/labs-shield-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="移动的护盾在一排激光中留出可供玩家通过的空隙。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>跟随移动护盾</figcaption>
+                </figure>
+                <figure id="view-labs-floor" class="atlas">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/labs-floor.jpg"
+                    data-full="../assets/circuit-confession/labs-floor.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/labs-floor-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="金属格栅和普通地面沿着移动护盾的路线交替出现。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>金属地面与移动护盾</figcaption>
+                </figure>
+                <figure id="view-lab-belts" class="atlas">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/lab-belts.jpg"
+                    data-full="../assets/circuit-confession/lab-belts.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/lab-belts-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="俯视图里的箭头标出了每条传送带的方向。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>传送带迷宫</figcaption>
+                </figure>
+                <figure id="view-labs-tower-topdown" class="atlas">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/labs-tower-topdown.jpg"
+                    data-full="../assets/circuit-confession/labs-tower-topdown.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/labs-tower-topdown-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="The Labs 的塔楼房间，镜头转到正上方"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>塔楼下降平台</figcaption>
+                </figure>
+              </div>
+              <div class="switches">
+                <button class="scene-watch" type="button" aria-pressed="false" data-begin="29" data-stop="71">
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >0:29</span
+                  >
+                  <span class="play-label">看实验室连续演示</span
+                  ><span class="gallery-label">← 返回房间图集</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial zone" id="duality" aria-labelledby="heading-duality">
+            <div class="narrative">
+              <div class="zone-name">03 Duality</div>
+              <h3 id="heading-duality">与同伴一起解开七个房间的谜题</h3>
+              <p>
+                我围绕玩家与同伴的协作设计了七个谜题房间。每次解开谜题后，玩家都会回到研究设施的现实空间，寻找下一个连接点。
+              </p>
+              <p>
+                有一间房里，同伴站在玩家头顶上方的另一层平面上。到了双世界房间，玩家可以进入废墟，同伴则留在完好的空间里。两人各自能抵达哪里，决定了他们能怎样互相帮助。
+              </p>
+              <div class="map-list">
+                <a href="#corridor"
+                  ><strong>无限回廊</strong><span>改变空间顺序</span><span aria-hidden="true">↓</span></a
+                ><a href="#worlds"
+                  ><strong>双世界</strong><span>比较两边的地形</span><span aria-hidden="true">↓</span></a
+                ><a href="#time"
+                  ><strong>时间操控</strong><span>用碎片铺路</span><span aria-hidden="true">↓</span></a
+                >
+              </div>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-map-duality" class="diagram square">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/map-duality.png"
+                    data-full="../assets/circuit-confession/map-duality.png"
+                    ><img
+                      src="../assets/circuit-confession/preview/map-duality-1080.webp"
+                      width="2400"
+                      height="2400"
+                      alt="Duality 的现实房间与七个谜题房间的平面图，非等比例拼合。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>房间平面图 · 非等比例拼图</figcaption>
+                </figure>
+                <figure id="view-duality-mirror" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/duality-mirror.jpg"
+                    data-full="../assets/circuit-confession/duality-mirror.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/duality-mirror-1080.webp"
+                      width="2560"
+                      height="1440"
+                      alt="玩家站在下层通路上，同伴在头顶一条倒置的通路上。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>上下镜像通路</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="与同伴一起解开七个房间的谜题">
+                <button type="button" aria-controls="view-map-duality" aria-pressed="true">房间平面图</button
+                ><button type="button" aria-controls="view-duality-mirror" aria-pressed="false">
+                  上下镜像通路
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial subcase" id="corridor" aria-labelledby="heading-corridor">
+            <div class="narrative">
+              <div class="zone-name">Duality / 无限回廊</div>
+              <h4 id="heading-corridor">四段空间组成一条走不完的回廊</h4>
+              <p>
+                我把四段空间排成之字形。玩家拐弯时，墙角挡住视线，刚走过的一段便能移到前方，重新接入路线。
+              </p>
+              <p>
+                玩家走过工厂、教堂、森林和时间裂隙，眼前又出现了工厂。回头看才能发现留给同伴的踏板。同伴踩下后，前方空间的排列发生变化，路线才会通向出口。
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-loop-overhead" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/loop-overhead.jpg"
+                    data-full="../assets/circuit-confession/loop-overhead.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/loop-overhead-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="从外部俯视回廊的四段空间，箭头标出了其中一段的移动方向。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>外部俯视</figcaption>
+                </figure>
+                <figure id="view-corridor" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/corridor.jpg"
+                    data-full="../assets/circuit-confession/corridor.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/corridor-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="无限回廊"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>回廊内部</figcaption>
+                </figure>
+                <figure id="view-corridor-plate" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/corridor-plate.jpg"
+                    data-full="../assets/circuit-confession/corridor-plate.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/corridor-plate-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="无限回廊里同伴要站的那块板"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>踏板</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="四段空间组成一条走不完的回廊">
+                <button type="button" aria-controls="view-loop-overhead" aria-pressed="true">外部俯视</button
+                ><button type="button" aria-controls="view-corridor" aria-pressed="false">回廊内部</button
+                ><button type="button" aria-controls="view-corridor-plate" aria-pressed="false">踏板</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="98"
+                  data-stop="122"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >1:38</span
+                  ><span class="play-label">看回廊如何重排</span><span class="gallery-label">← 返回图片</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial subcase" id="worlds" aria-labelledby="heading-worlds">
+            <div class="narrative">
+              <div class="zone-name">Duality / 双世界</div>
+              <h4 id="heading-worlds">另一边，倒下的柱子成了桥</h4>
+              <p>
+                我在完好和坍塌的房间里设置了位置对应的门框。透过门框能实时看到另一边。玩家可以来回穿行，同伴始终留在完好的房间。
+              </p>
+              <p>有些开关会同时影响房间的两种状态，具体变化取决于触发的是哪个开关。</p>
+              <p>
+                完好房间里竖立的柱子，在废墟中倒下横跨了缺口。玩家穿过门框前，就能先观察另一边的地形，找出这条路。
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-portal-intact" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/portal-intact.jpg"
+                    data-full="../assets/circuit-confession/portal-intact.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/portal-intact-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="传送门房间，完好状态"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>完好的房间</figcaption>
+                </figure>
+                <figure id="view-portal-collapsed" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/portal-collapsed.jpg"
+                    data-full="../assets/circuit-confession/portal-collapsed.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/portal-collapsed-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="传送门房间，坍塌状态"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>坍塌的房间</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="另一边，倒下的柱子成了桥">
+                <button type="button" aria-controls="view-portal-intact" aria-pressed="true">
+                  完好的房间</button
+                ><button type="button" aria-controls="view-portal-collapsed" aria-pressed="false">
+                  坍塌的房间</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="76"
+                  data-stop="93"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >1:16</span
+                  ><span class="play-label">看两个世界如何联动</span
+                  ><span class="gallery-label">← 返回图片</span>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="spatial subcase" id="time" aria-labelledby="heading-time">
+            <div class="narrative">
+              <div class="zone-name">Duality / 时间操控</div>
+              <h4 id="heading-time">把不同时刻的碎片拼成一条路</h4>
+              <p>我把走道设计成一条时间轴。玩家沿走道前进或后退，破碎的地板随之散开或重新聚拢。</p>
+              <p>
+                同伴脚下的碎片不受时间影响。玩家让同伴站稳，再沿时间走道移动，直到另一块碎片与它对齐。两块来自不同时刻的碎片就这样拼成了通路。
+              </p>
+            </div>
+            <div class="plans">
+              <div class="viewer">
+                <figure id="view-time-gap" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/time-gap.jpg"
+                    data-full="../assets/circuit-confession/time-gap.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/time-gap-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="玩家和同伴面前的缺口隔开了两侧的平台。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>缺口</figcaption>
+                </figure>
+                <figure id="view-time-joined" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/time-joined.jpg"
+                    data-full="../assets/circuit-confession/time-joined.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/time-joined-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="两块地板对齐，在缺口上方连成一条路。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>通路</figcaption>
+                </figure>
+                <figure id="view-timestop" class="diagram">
+                  <a
+                    class="media"
+                    href="../assets/circuit-confession/timestop.jpg"
+                    data-full="../assets/circuit-confession/timestop.jpg"
+                    ><img
+                      src="../assets/circuit-confession/preview/timestop-1080.webp"
+                      width="1920"
+                      height="1080"
+                      alt="时间谜题中，破碎的地板悬在缺口上方。"
+                      loading="lazy"
+                      decoding="async" /><span class="magnify"
+                      ><svg
+                        aria-hidden="true"
+                        class="icon"
+                        viewbox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                        ></path></svg></span
+                  ></a>
+                  <figcaption>实验舱</figcaption>
+                </figure>
+              </div>
+              <div class="switches" role="group" aria-label="把不同时刻的碎片拼成一条路">
+                <button type="button" aria-controls="view-time-gap" aria-pressed="true">缺口</button
+                ><button type="button" aria-controls="view-time-joined" aria-pressed="false">通路</button
+                ><button type="button" aria-controls="view-timestop" aria-pressed="false">实验舱</button
+                ><button
+                  class="scene-watch"
+                  type="button"
+                  aria-pressed="false"
+                  data-begin="122"
+                  data-stop="143"
+                >
+                  <span class="play-label"
+                    ><svg
+                      class="play"
+                      width="20"
+                      height="20"
+                      viewbox="0 0 20 20"
+                      fill="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 3Q5 1.7 6.3 2.5L17 9q1.5 1 0 2L6 17.5q-1 .7-1-.5Z"></path></svg
+                    >2:02</span
+                  ><span class="play-label">看碎片如何拼成通路</span
+                  ><span class="gallery-label">← 返回图片</span>
+                </button>
+              </div>
+            </div>
+          </article>
+<article class="story plain study" id="crossings">
+ <div class="narrative"><h3>从一处断路到四段谜题</h3><p>原型里，玩家碰到第一个缺口就得同时操控时间、指挥同伴。我把这组操作移到第二段，让玩家先看清自己的移动会怎样影响一块地板。</p></div>
+ <div class="blueprint lab-study" data-at="2">
+ <div class="route-sheets" role="img" aria-label="早期原型只有一条直角折线通路。当前关卡有五座平台、四段缺口，最后一段有两条并行路线。">
+  <div class="route-sheet draft"><b>早期原型</b><svg aria-hidden="true" class="floorplan" viewBox="-8 -14 30 35"><rect x="-6.00" y="-12.00" width="12.00" height="24.00" rx="0.36" class="stone"/><rect x="10.00" y="9.00" width="10.00" height="10.00" rx="0.36" class="stone"/><rect x="-4.00" y="-10.00" width="2.00" height="20.00" rx="0.36" class="rail"/><rect x="6.08" y="-2.92" width="5.84" height="5.84" rx="0.36" class="slab"/><rect x="12.08" y="-2.92" width="5.84" height="5.84" rx="0.36" class="slab"/><rect x="12.08" y="3.08" width="5.84" height="5.84" rx="0.36" class="slab"/><circle class="pin" cx="9" cy="0" r="0.9"/></svg></div>
+  <div class="route-sheet built"><b>当前关卡</b><svg aria-hidden="true" class="floorplan" viewBox="-10 -15 98 31"><rect x="-8.00" y="-8.00" width="12.00" height="16.00" rx="0.36" class="stone"/><rect x="10.00" y="-8.00" width="10.00" height="16.00" rx="0.36" class="stone"/><rect x="32.00" y="-8.00" width="10.00" height="16.00" rx="0.36" class="stone"/><rect x="48.00" y="-10.00" width="10.00" height="22.00" rx="0.36" class="stone"/><rect x="76.00" y="-10.00" width="10.00" height="22.00" rx="0.36" class="stone"/><g class="phase phase1"><rect x="-3.00" y="-5.00" width="2.00" height="10.00" rx="0.36" class="rail"/><rect x="4.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><text x="7" y="-10.85" text-anchor="middle" class="ordinal">01</text></g><g class="phase phase2"><rect x="11.50" y="-5.00" width="2.00" height="10.00" rx="0.36" class="rail"/><rect x="20.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><rect x="26.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><circle class="pin" cx="23" cy="0" r="0.9"/><text x="26" y="-10.85" text-anchor="middle" class="ordinal">02</text></g><g class="phase phase3"><rect x="33.50" y="-5.00" width="2.00" height="10.00" rx="0.36" class="rail"/><rect x="42.10" y="-3.00" width="5.80" height="6.00" rx="0.36" class="slab"/><circle class="pin" cx="44.5" cy="0" r="0.9"/><rect x="48.20" y="-4.00" width="0.45" height="8.00" rx="0.08" class="obstacle"/><text x="45" y="-10.85" text-anchor="middle" class="ordinal">03</text></g><g class="phase phase4"><rect x="58.10" y="-8.00" width="5.80" height="6.00" rx="0.36" class="slab"/><rect x="64.10" y="-8.00" width="5.80" height="6.00" rx="0.36" class="slab"/><rect x="70.10" y="-8.00" width="5.80" height="6.00" rx="0.36" class="slab"/><circle class="pin" cx="61" cy="-5" r="0.9"/><rect x="58.10" y="0.00" width="5.90" height="12.00" rx="0.36" class="deck"/><rect x="60.00" y="1.00" width="2.00" height="10.00" rx="0.36" class="rail"/><path d="M65 6 H74" class="shift"/><path class="push" d="M72 4L74 6L72 8"/><text x="67" y="-10.85" text-anchor="middle" class="ordinal">04</text></g></svg></div>
+ </div>
+ <div class="key"><span><i class="tl"></i>时间走道</span><span><i class="tile"></i>地板碎片</span><span><i class="held"></i>同伴固定的位置</span></div>
+ <div class="phase-switch" role="group" aria-label="选择谜题段落" hidden><button type="button" data-phase="1" aria-pressed="false" aria-controls="phase-1"><span>01</span>对齐地板</button><button type="button" data-phase="2" aria-pressed="false" aria-controls="phase-2"><span>02</span>固定碎片</button><button type="button" data-phase="3" aria-pressed="false" aria-controls="phase-3"><span>03</span>移开障碍</button><button type="button" data-phase="4" aria-pressed="false" aria-controls="phase-4"><span>04</span>分头过桥</button></div>
+ <div class="stage-text" aria-live="polite" aria-atomic="true"><div id="phase-1" class="phase-copy"><span class="fallback-label">01 · 对齐地板</span>沿时间走道移动，让一块地板填上缺口。同伴可以直接跟过来。</div><div id="phase-2" class="phase-copy"><span class="fallback-label">02 · 固定碎片</span>两块地板在不同时刻到位。让同伴站在第一块上，固定住它，再调时间让第二块对齐。</div><div id="phase-3" class="phase-copy"><span class="fallback-label">03 · 移开障碍</span>地板对齐时，一排屏幕正好挡住对岸。让同伴固定地板，再拨动时间，让屏幕移开。</div><div id="phase-4" class="phase-copy"><span class="fallback-label">04 · 分头过桥</span>同伴一旦踏上移动平台，平台就会停住。先让同伴站到旁边的第一块碎片上，再乘平台前进，让其余碎片拼成同伴的通路。</div></div>
+ </div><div class="study-note">根据两个版本的关卡布局重绘，两图比例不同。</div></article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--green">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">07</span>
-          <h2>开发过程</h2>
-        </header>
-        <div class="prose">
-          <ul>
-            <li class="rv">打包了 25 个以上的版本，每个都测试、修好之后才做下一个。四位外部测试者对玩法很满意，他们的反馈主要是找出了一些边界情况下的 bug，我都修好了。</li>
-            <li class="rv">每次改动之前先过一遍清单：改什么、为什么改、改完应该看到什么、哪些不在这次范围内。只有在游戏里亲眼看到效果，这次改动才算完成。</li>
-            <li class="rv">完整通关两遍之后，我取消了后续的战斗开发（巡逻、远程敌人、Boss），音效也只保留脚步声，让关卡集中在谜题上。后来发现翻滚能跳过一个谜题房间，我就去掉了玩家的攻击和翻滚。</li>
-            <li class="rv">外部测试版会记录游玩数据。有位测试者说失败之后护盾“乱动”，数据显示，这位测试者是在护盾复位之前就重新进了房间。我改了复位的时机，并在编辑器里复现了一遍，确认已经修好。</li>
-          </ul>
+      </section>
+      <section id="production" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>游戏制作</h2>
+            <span class="rule"></span>
+          </header>
+          <dl class="facts">
+            <div>
+              <dt>解谜区域</dt>
+              <dd>3</dd>
+            </div>
+            <div>
+              <dt>开发版本</dt>
+              <dd>10+</dd>
+            </div>
+            <div>
+              <dt>周用于测试和打磨</dt>
+              <dd>≈2.5</dd>
+            </div>
+          </dl>
+          <article class="story plain" id="scope">
+            <div class="narrative">
+              <h3>取消战斗系统，为关卡测试留出时间</h3>
+              <p>
+                战斗系统所需的动画资源超出了预算。我决定取消战斗，敲定解谜机制，把最后约两周半留给关卡测试和打磨。
+              </p>
+            </div>
+          </article>
+          <article class="story plain" id="recovery">
+            <div class="narrative">
+              <h3>误操作后的恢复机制</h3>
+              <p>
+                十多个版本的迭代中，我根据外部试玩时记录的行进路线和玩家反馈，决定优先修复哪些问题。我自己测试时，重点检查玩家失误后能否继续推进，避免他们被迫重开关卡。
+              </p>
+              <p>
+                在实验室里，我验证了升降梯的避让机制。玩家站在下方时，升降梯会停住，等玩家离开后再继续下降。我还测试了传送带的重置功能，确认运载平台走错路线后，玩家可以重置开关，重新选路。
+              </p>
+            </div>
+          </article>
         </div>
-      </div>
-    </section>
-
-    <section class="band band--light">
-      <div class="wrap">
-        <header class="sec-head rv">
-          <span class="sec-num">08</span>
-          <h2>AI 的使用</h2>
-        </header>
-        <div class="prose">
-          <p class="rv">游戏设计、关卡设计和叙事都是我做的：关卡、关卡规则、谜题，还有每一个房间，都是我逐个设计的。Claude（Anthropic）按照我的设计，通过 Python 编辑器脚本搭出了白盒几何和蓝图，并编写了 C++。每一处改动我都检查过、亲自测过。</p>
+      </section>
+      <section id="credits" class="part">
+        <div class="page">
+          <header class="parthead">
+            <h2>分工</h2>
+            <span class="rule"></span>
+          </header>
+          <article class="story plain" id="team">
+            <div class="narrative">
+              <h3 class="credit-label">我的职责</h3>
+              <p>
+                关卡布局、谜题机制和叙事由我设计，Claude（Anthropic）按我的设计在虚幻引擎 5.8
+                中实现。我负责检查实现效果并亲自试玩。
+              </p>
+            </div>
+          </article>
         </div>
+      </section>
+      <nav class="page move" aria-label="更多项目">
+        <a class="return" href="index.html#work">← 所有项目</a
+        ><a class="next-game" href="bitter-banquet.html"
+          ><svg
+            aria-hidden="true"
+            class="emblem"
+            viewbox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 26C3 19 15 6 23 5c7-2 19 6 21 16 1 5-4 6-16 7-13 2-20 1-23-2Z"></path>
+            <path
+              d="M5.5 26c2-3 11-6 19-6.6 10-1 17 .4 19.5 3M20 24c.5 8-2 14-5 17 4 3 12 3 17 0-5-5-5-11-6-17M10 27l9-2m-4 3 3.5-2M33 27l-4-3M39 25l-11-2M16 34h-4m23 2h3"
+            ></path>
+            <ellipse cx="24" cy="11" rx="2.1" ry="1.8" transform="rotate(-17 24 11)"></ellipse>
+            <path
+              d="M16 15.5c-3 .6-3 2.5-.6 2.4 2.5 0 3.5-3 .6-2.4m18.5-2.7c-3-1.2-3 2.3-.3 2.7 2.4.3 3-1.5.3-2.7"
+            ></path></svg
+          ><span><small>下个项目</small>Bitter Banquet</span
+          ><svg
+            aria-hidden="true"
+            class="icon"
+            viewbox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12h20m-8-8 8 8-8 8"></path></svg
+        ></a>
+      </nav>
+    </main>
+    <footer class="foot">
+      <span>Sicheng (Acey) Wang</span
+      ><a class="" href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a
+      ><a
+        class=""
+        href="https://www.linkedin.com/in/acey-wang"
+        target="_blank"
+        rel="noopener"
+        data-link="linkedin"
+        >LinkedIn ↗</a
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caption">
+      <div class="tools">
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="enlarge" title="放大" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="fit" title="适应窗口" aria-label="适应窗口">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M7 10h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="close" title="关闭" aria-label="关闭">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
       </div>
-    </section>
-
-    <div class="band band--green pager">
-      <div class="wrap">
-        <a class="btn btn--secondary rv" href="index.html#work">返回作品列表</a>
-        <a class="btn btn--primary rv" href="bitter-banquet.html">下一个：Bitter Banquet</a>
+      <div class="canvas" tabindex="0"></div>
+      <div class="steps">
+        <button type="button" class="previous" title="上一张" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 4-8 8 8 8" />
+          </svg>
+        </button>
+        <span class="count"></span>
+        <button type="button" class="following" title="下一张" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 4 8 8-8 8" />
+          </svg>
+        </button>
       </div>
-    </div>
-  </main>
-
-  <footer class="band band--light site-footer">
-    <div class="wrap">
-      <p class="rv">联系方式：<a href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a></p>
-      <p class="rv" hidden><a data-link="linkedin" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-  </footer>
-</body>
+    </dialog>
+  </body>
 </html>
