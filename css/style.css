@@ -382,3 +382,133 @@ noscript p {
     outline: 2px solid Highlight;
   }
 }
+
+/* Contact actions share the current cover's accent and the project's background. */
+.masthead nav a[aria-controls="email-options"]:hover .arrow {
+  transform: translateY(2px);
+}
+html:has(#email-options[open]) {
+  overflow: hidden;
+}
+#email-options {
+  width: min(394px, 100% - 28px);
+  max-width: none;
+  max-height: calc(100% - 28px);
+  padding: 0;
+  margin: auto;
+  border: 1px solid var(--edge, #b3d3e846);
+  border-radius: 14px;
+  color: var(--ink, #fff8ec);
+  background: var(--paper, #111d31);
+  box-shadow: 0 22px 75px #0008;
+  overscroll-behavior: contain;
+}
+#email-options::backdrop {
+  background: #040817a8;
+  backdrop-filter: blur(4px);
+}
+.mail-panel {
+  --inset: clamp(18px, 6vw, 28px);
+  padding: 14px var(--inset) 12px;
+  background: radial-gradient(ellipse at 8% -30%, color-mix(in srgb, var(--spot) 12%, transparent), transparent 72%);
+}
+.mail-head,
+.mail-panel a,
+.mail-panel button {
+  display: flex;
+  align-items: center;
+}
+.mail-head {
+  justify-content: space-between;
+}
+#email-heading {
+  font: 600 13px/1.5 var(--font-body);
+  color: var(--spot);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mail-close {
+  justify-content: center;
+  margin-right: -12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--muted, var(--dim));
+}
+#email-address {
+  font: 500 clamp(17px, 5.5vw, 23px)/1.4 var(--font-body);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+  cursor: text;
+  margin: 2px 0 22px;
+}
+.mail-copy,
+.mail-panel a {
+  width: 100%;
+  font: 500 16px/1.4 var(--font-body);
+  gap: 12px;
+}
+.mail-copy {
+  min-height: 48px;
+  padding: 10px;
+  justify-content: center;
+  border-radius: 7px;
+  color: #101421;
+  background: var(--spot);
+}
+.mail-copy:hover {
+  filter: brightness(1.08);
+}
+.mail-copy:not(.copied) svg:nth-child(2),
+.mail-copy.copied svg:first-child {
+  display: none;
+}
+.mail-copy.copied {
+  background: var(--tone);
+}
+.mail-status {
+  color: var(--tone);
+  font-size: 14px;
+  margin-top: 10px;
+}
+.mail-status:empty,
+.mail-copy.copied + .mail-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: 0;
+}
+.mail-panel a {
+  min-height: 54px;
+  padding: 12px 0;
+}
+.mail-panel .mail-gmail {
+  margin-top: 10px;
+}
+.mail-app {
+  border-top: 1px solid var(--edge, var(--line));
+}
+.mail-panel a svg:first-child {
+  color: var(--spot);
+}
+.mail-panel a svg:last-child {
+  color: var(--muted, var(--dim));
+  width: 17px;
+  margin-left: auto;
+}
+.mail-panel a:hover,
+.mail-close:hover {
+  color: var(--spot);
+}
+@media (max-width: 360px) {
+  .mail-panel a,
+  .mail-copy {
+    font-size: 15px;
+    gap: 9px;
+  }
+}

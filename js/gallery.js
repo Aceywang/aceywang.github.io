@@ -194,18 +194,24 @@
     other = language.getAttribute("href");
   const selected = () =>
     ["production", "design"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "work";
+  // Keep the gallery filter separate from the chapter a visitor opens in a project.
+  const projectLinks = [...document.querySelectorAll(".worklist a[href], #perspective a[href]")]
+    .filter((a) => a.getAttribute("href").split("#")[0].endsWith(".html"))
+    .map((a) => [a, a.getAttribute("href").split("#")[0], a.hash]);
   function view(mode) {
     document.body.dataset.view = mode;
     const section = mode === "work" ? "" : "#" + mode;
     language.setAttribute("href", other + section);
+    const source = section ? "?from=" + mode : "";
+    for (const [link, page, chapter] of projectLinks) {
+      link.setAttribute("href", page + source + (chapter || section));
+    }
     filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === mode)));
     const projects = [...originals];
     if (mode === "production")
       projects.sort((a, b) => Number(b.dataset.priority || 0) - Number(a.dataset.priority || 0));
     projects.forEach((art, i) => {
       if (gallery.children[i] !== art) gallery.insertBefore(art, gallery.children[i]);
-      const link = art.querySelector(".project");
-      link.setAttribute("href", link.getAttribute("href").split("#")[0] + section);
     });
     resetShelf();
   }

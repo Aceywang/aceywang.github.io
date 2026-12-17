@@ -36,6 +36,8 @@
     <script defer src="js/main.js"></script>
     <script defer src="js/gallery.js"></script>
     <link rel="stylesheet" href="css/iteration.css" />
+    <link rel="stylesheet" href="css/perspective.css" />
+    <script defer src="js/perspective.js"></script>
   </head>
   <body id="top" class="home" data-hue="0" data-view="work">
     <a class="skip" href="#main">Skip to content</a>
@@ -313,6 +315,65 @@
                 <path d="M19 2 28 11l-9 9M28 11H2"></path>
               </svg>
             </button>
+          </div>
+        </section>
+        <section id="perspective" aria-labelledby="opinion-question">
+          <div class="opinion-label">
+            <svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35">
+              <circle cx="16" cy="16" r="11" stroke-dasharray="13.28 4" transform="rotate(10 16 16)" />
+              <path d="m24 8-5 11-11 5 5-11z"/>
+              <path d="M16 1v6M16 25v6M1 16h6M25 16h6M24 8l-8 8-3-3z" fill="currentColor"/>
+            </svg>
+            <span>My perspective</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="opinion-lead">
+            <h2 id="opinion-question">If players can make their own games, <span>what gives a studio an edge?</span></h2>
+            <p>AI helps me build prototypes that would have taken a team. Players have access to the same tools. A studio can draw on years of playtesting and reuse tools it’s built across projects. I’d use that advantage to spot promising ideas sooner, take on more ambitious commissions and support games years after launch.</p>
+          </div>
+          <div class="opinion-points">
+            <details>
+              <summary>
+                <span class="point-tag">Design</span>
+                <span class="point-title">I judge AI’s ideas the same way I judge my own</span>
+                <span class="point-brief">For Circuit Confession, I gave Claude a set of constraints and asked it to propose level layouts. I reviewed and revised them, then scrapped them all. I designed the final layouts myself and had Claude implement them in Unreal.</span>
+                <span class="point-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="point-more">
+                <p>As a new designer, I want to see how people play a level while I still have time to rethink the layout. With Claude handling implementation, I can get a playable version in front of them sooner.</p>
+                <p>I asked Claude for layouts because I was prepared to use one. I wanted to see if it could come up with a better way to arrange the space than I could.</p>
+                <p>Take the rotating ring in the first area. One turn changes the routes on three floors. I can check every connection myself. What I want to see in a playtest is whether players can tell which path they just opened while they’re still standing at the controls.</p>
+                <p>If Claude comes up with a layout I’d never have thought of and players find it easier to read in a playtest, I’ll drop mine.</p>
+                <a href="circuit-confession.html#below">See how the ring works in Circuit Confession <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span class="point-tag">Business idea</span>
+                <span class="point-title">I’d like to make custom games affordable</span>
+                <span class="point-brief">Plenty of players can describe a game they’ve wanted for years but can’t find anywhere. If AI brings development costs down far enough, I’d like to try building a game for just one of them.</span>
+                <span class="point-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="point-more">
+                <p>A designer would talk through the idea with the player and build a few playable versions. The player could try them and decide which mechanics to keep. After delivery, the studio would handle feedback and fixes. Players who want regular updates could subscribe.</p>
+                <p>A single player has to be able to afford the designer’s time. The studio also has to keep up with maintenance as it takes on more commissions.</p>
+                <p>One place a studio could save time is testing. Say a player discovers that picking up an item before talking to a character makes a quest impossible to finish. The team could turn that sequence into an automated test and run it against every game that uses the same quest system.</p>
+                <p>I’d track how many hours a designer spends on each game from the first conversation to delivery, and how much work each update to a shared system creates for games we’ve already shipped. Both costs affect what we’d have to charge.</p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span class="point-tag">R&amp;D</span>
+                <span class="point-title">I want the way you solve a puzzle to shape the next one</span>
+                <span class="point-brief">One player climbs onto a crate to get over a wall. Another jumps from a ledge. I’d like to use AI to design a different follow-up puzzle for each of them.</span>
+                <span class="point-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="point-more">
+                <p>The first player needs a crate to hold down a pressure plate that opens a door. They also need that same crate on the other side to climb a wall. The second player faces a set of platforms at different heights and has to figure out which one to jump from.</p>
+                <p>It’s hard to justify building a whole level in advance for a solution only one player might find. I’d put some of the studio’s research budget into finding out whether AI could recognize a solution we never anticipated and build a puzzle around it for that one player.</p>
+                <p>We’d have to check that the new puzzle has a solution. Then I’d watch people play it to see if they have to think through a new problem or can just repeat their last move. The more puzzles a model can generate, the more valuable it is to know which ones are worth playing.</p>
+              </div>
+            </details>
           </div>
         </section>
       </main>

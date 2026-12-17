@@ -36,6 +36,8 @@
     <script defer src="../js/main.js"></script>
     <script defer src="../js/gallery.js"></script>
     <link rel="stylesheet" href="../css/iteration.css" />
+    <link rel="stylesheet" href="../css/perspective.css" />
+    <script defer src="../js/perspective.js"></script>
   </head>
   <body id="top" class="home" data-hue="0" data-view="work">
     <a class="skip" href="#main">跳到正文</a>
@@ -310,6 +312,65 @@
                 <path d="M19 2 28 11l-9 9M28 11H2"></path>
               </svg>
             </button>
+          </div>
+        </section>
+        <section id="perspective" aria-labelledby="opinion-question">
+          <div class="opinion-label">
+            <svg width="25" height="25" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35">
+              <circle cx="16" cy="16" r="11" stroke-dasharray="13.28 4" transform="rotate(10 16 16)" />
+              <path d="m24 8-5 11-11 5 5-11z"/>
+              <path d="M16 1v6M16 25v6M1 16h6M25 16h6M24 8l-8 8-3-3z" fill="currentColor"/>
+            </svg>
+            <span>我的观点</span>
+            <span class="rule" aria-hidden="true"></span>
+          </div>
+          <div class="opinion-lead">
+            <h2 id="opinion-question">当玩家也能做游戏，<span>游戏公司靠什么竞争？</span></h2>
+            <p>如果我能靠 AI 缩小自己和专业团队的差距，玩家也可以。我希望团队积累的经验和工具能让我们更快判断哪种玩法值得做，敢于承接更复杂的定制需求，也有能力继续维护几年前交到玩家手里的游戏。</p>
+          </div>
+          <div class="opinion-points">
+            <details>
+              <summary>
+                <span class="point-tag">设计实践</span>
+                <span class="point-title">我和 AI 的方案接受同样的检验</span>
+                <span class="point-brief">开发《Circuit Confession》时，我把关卡布局的规则和限制交给 Claude，由它提出方案，我负责审核和修改。最终我否决了全部布局，自己重新设计，再交给 Claude 实现。</span>
+                <span class="point-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="point-more">
+                <p>作为刚入行的设计师，我希望在还有时间调整布局时，就能看到玩家实际是怎么走的。由 Claude 负责实现，我能更早把可玩的版本交给玩家。</p>
+                <p>在我看来，拥抱 AI 的前提是让它真正参与决策。它提出的方案有机会被选中，也得和我的方案接受同样的检验。</p>
+                <p>以第一区域的转环为例，转动一次就能重构整个区域的通路。除了检查路线能不能走通，我还关心玩家站在操作机关的位置，能不能看懂这次旋转给自己打开了哪条路。</p>
+                <p>如果有一天 AI 能提出以我的经验根本想不到、试玩效果又更好的布局，我愿意推翻自己的方案。我没有理由因为自己是设计师，就给自己的方案优先权。</p>
+                <a href="circuit-confession.html#below">查看《Circuit Confession》的转环设计 <span aria-hidden="true">↗</span></a>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span class="point-tag">商业设想</span>
+                <span class="point-title">我看好面向普通玩家的游戏定制</span>
+                <span class="point-brief">很多玩家都能描述一款自己一直想玩、市场上却找不到的游戏。如果 AI 能大幅降低开发成本，我想试试只为一位玩家立项。</span>
+                <span class="point-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="point-more">
+                <p>由专业设计师跟玩家沟通，做出几个可玩的版本，让他亲自试过再决定保留哪些机制。交付以后，团队继续处理反馈、修复问题。对于希望长期更新的玩家，还可以提供订阅服务。</p>
+                <p>这个模式最难的地方，是让普通玩家付得起专业设计师的时间。如果每份订单都要从头做起，客户越多，公司背负的维护成本就越高。</p>
+                <p>公司可以让多款游戏共用一套测试工具。比如，一名玩家发现了一种能让任务永久卡死的操作顺序。团队可以把它写成自动化测试，检查所有共用这套任务系统的游戏。下一次系统更新时，这些玩家都能从中受益。</p>
+                <p>我会记录每款游戏从第一次沟通到交付需要多少设计工时，以及每次升级共用系统时，团队要花多少时间为已经交付的游戏返工。这些成本决定了普通玩家能否负担得起定制服务。</p>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span class="point-tag">研发方向</span>
+                <span class="point-title">我想让玩家的解法决定下一道谜题</span>
+                <span class="point-brief">假如一名玩家踩着箱子翻过矮墙，另一名玩家从高处跳了过去，我想让 AI 根据这两种解法，为他们分别设计下一关。</span>
+                <span class="point-toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="point-more">
+                <p>第一个玩家得想办法用箱子压住开门的踏板，再把同一个箱子带到门后垫脚。第二个玩家需要在几座高度不同的平台之间选择起跳点。</p>
+                <p>我愿意把一部分研发预算投向过去成本太高的玩法。提前为每种可能的解法做一关，有些关卡可能只有极少数人会玩到。如果 AI 能从实际操作中识别出设计师没预料到的解法，再围绕这个解法生成新题，哪怕只有一个人发现了这条路，游戏也能给他相应的挑战。</p>
+                <p>团队得先验证新谜题有解，还得通过试玩判断它究竟给玩家带来了新的挑战，还是让他重复同一套操作。生成模型能提供的方案越多，团队判断方案好坏的能力就越有价值。</p>
+              </div>
+            </details>
           </div>
         </section>
       </main>

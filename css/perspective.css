@@ -1,0 +1,147 @@
+#perspective {
+  --ink-soft: #d0d7e4;
+  --gutter: clamp(18px,2.6vw,46px);
+  --control: clamp(34px,2.8vw,44px);
+  margin-block: clamp(38px,4vw,68px) clamp(22px,2.2vw,40px);
+  scroll-margin-top: clamp(20px,3vw,50px);
+}
+.opinion-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--tone);
+  font: 500 14px/1.25 var(--font-body);
+  letter-spacing: .15em;
+}
+.opinion-label .rule { margin-left: 12px }
+.opinion-lead { padding-block: clamp(20px,2.25vw,38px) clamp(24px,2.5vw,44px) }
+.opinion-lead h2 {
+  font: 500 clamp(28px,3.05vw,54px)/1.36 "Songti SC","Noto Serif CJK SC",SimSun,var(--serif);
+  color: #fff9ef;
+  text-wrap: balance;
+}
+.opinion-lead h2 span { color: var(--spot); display: inline-block }
+.opinion-lead p {
+  max-width: 56em;
+  margin-top: 14px;
+  font: 400 clamp(16px,1.25vw,21px)/1.8 var(--font-body);
+  color: #e1e5ed;
+  text-wrap: balance;
+}
+.opinion-points details { --note: #94deef; border-top: 1px solid #d7e0f53b; }
+.opinion-points details:nth-child(2) { --note: #ffd099 }
+.opinion-points details:nth-child(3) { --note: #e2c5ff }
+.opinion-points summary {
+  display: grid;
+  grid-template-columns: max-content minmax(0,1fr) var(--control);
+  align-items: center;
+  gap: 9px 0;
+  list-style: none;
+  cursor: pointer;
+  padding: clamp(20px,1.9vw,34px) 0;
+  touch-action: manipulation;
+}
+.opinion-points summary::-webkit-details-marker { display:none }
+.opinion-points summary:focus-visible { outline: 2px solid var(--note); outline-offset: 3px; }
+.point-tag {
+  color: var(--note);
+  font: 500 clamp(13px,1.02vw,17px)/1.2 var(--font-body);
+  letter-spacing: .1em;
+  border-right: 1px solid #e4eaff4a;
+  padding-right: 1em;
+  margin-right: 1.1em;
+}
+.point-title {
+  color: #fffcf4;
+  font: 500 clamp(20px,1.62vw,28px)/1.43 var(--font-body);
+  text-wrap: balance;
+}
+.point-brief, .point-more {
+  max-width: 58em;
+  color: var(--ink-soft);
+  font: 400 clamp(16px,1.15vw,19px)/1.78 var(--font-body);
+  text-wrap: pretty;
+}
+.point-brief { grid-area: 2/1/3/3; margin-inline-end: var(--gutter); max-width: 67em; text-wrap: balance }
+.point-toggle {
+  display: grid;
+  place-content: center;
+  grid-area: 1/3/3/4;
+  width: var(--control);
+  aspect-ratio: 1;
+  border: 1px solid #d6ddf654;
+  border-radius: 50%;
+  color: var(--note);
+  transition: background-color .18s,color .18s;
+}
+.point-toggle::before, .point-toggle::after {
+  content: "";
+  grid-area: 1/1;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+}
+.point-toggle::after { transform: rotate(90deg) }
+details[open] .point-toggle::after { display: none }
+details[open] .point-toggle { color: #141729; background: var(--note) }
+details[open] .point-title { color: var(--note) }
+.point-more {
+  margin: -.45em calc(var(--control) + var(--gutter)) 0 0;
+  padding: 0 0 clamp(22px,2.25vw,38px);
+}
+.point-more p + p { margin-top: .94em }
+.point-more a {
+  display: inline-block;
+  margin-top: 1em;
+  color: var(--note);
+  font-size: .96em;
+}
+@media(hover:hover) {
+  .opinion-points summary:hover .point-toggle { background: var(--note); color: #141729 }
+  .opinion-points summary:hover .point-title { color: var(--note) }
+  .point-more a:hover { text-decoration: underline; text-underline-offset: 4px }
+}
+@media(max-width: 800px) {
+  #perspective { --control: 32px; margin-bottom: 8px }
+  .opinion-points summary { grid-template-columns: minmax(0,1fr) var(--control); gap: 7px 14px }
+  .point-tag { border: 0; padding: 0; margin: 0 }
+  .point-title { grid-area: 2/1; font-size: 19px }
+  .point-toggle { grid-area: 1/2/3/3 }
+  .point-brief { grid-area: 3/1/4/3; margin: 0 }
+  .point-more { margin: -.35em 0 0; }
+  .opinion-lead p { margin-top: 12px; line-height: 1.68 }
+  .opinion-lead h2 { font-size: clamp(24px,7.1vw,34px) }
+}
+@media(max-width: 730px) {
+  .opinion-lead h2 span { display: block }
+  .opinion-lead p, .point-brief { text-wrap: pretty }
+}
+@media(max-width: 540px) {
+  #perspective { margin-top: 30px }
+  .opinion-label { font-size: 13px }
+  .opinion-label svg { width: 22px }
+  .opinion-lead p, .point-brief, .point-more { font-size: 15px; line-height: 1.72 }
+  .point-title { font-size: 18px }
+}
+@media(forced-colors:active) {
+  .point-toggle { border-color: ButtonText }
+  .point-toggle::before,.point-toggle::after { background: ButtonText; forced-color-adjust: none }
+}
+
+html[lang="en"] .opinion-label { letter-spacing: .055em }
+html[lang="en"] .opinion-lead h2 {
+  font-family: var(--serif);
+  letter-spacing: -.032em;
+  line-height: 1.12;
+  font-size: clamp(30px,3.15vw,55px);
+}
+html[lang="en"] .opinion-lead h2 span { display: inline }
+html[lang="en"] .opinion-lead p { max-width: 98ch; line-height: 1.55; text-wrap: pretty }
+html[lang="en"] .point-brief { max-width: 103ch; line-height: 1.56 }
+html[lang="en"] .point-tag { letter-spacing: .015em; white-space: nowrap }
+html[lang="en"] .point-title { letter-spacing: -.018em; line-height: 1.26 }
+html[lang="en"] .point-more { max-width: 80ch; line-height: 1.66 }
+@media(max-width: 800px) {
+  html[lang="en"] .opinion-lead h2 { font-size: clamp(28px,6.8vw,38px) }
+  html[lang="en"] .point-title { text-wrap: pretty }
+}
