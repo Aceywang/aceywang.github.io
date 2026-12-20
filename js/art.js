@@ -320,7 +320,17 @@
     ellipse(714, -110, 805, 422, 2, 0.24) +
     ellipse(714, -110, 813, 432, 2, 0.2);
   const scene = document.querySelector(".drawings");
-  const motifs = [s0, s1, s2, s3];
+  const s4 =
+    place(716, 188,
+      disk(0, 0, 153, 0.21) + disk(0, 0, 161, 0.16) + ticks(144, 165, 177, 0, 2.5, 0.25) +
+      path("M-186 0Q0 -152 186 0Q0 152 -186 0Z", 1.2, 0.42) +
+      path("M-128 0Q0 -112 128 0Q0 112 -128 0Z", 1.2, 0.48) +
+      disk(0, 0, 54, 0.35) + disk(0, 0, 43, 0.36) + ticks(36, 27, 38, 0, 10, 0.4) +
+      path("M0 -29Q-16 0 0 29Q16 0 0 -29Z", 1.4, 0.62) +
+      star(-206, 0, 6) + star(206, 0, 6) + star(0, -120, 6) + star(0, 120, 6)) +
+    path("M-44 298Q188 -37 510 188Q332 418 -20 135 M922 188 Q1206 -58 1470 308 Q1110 381 922 188", 0.85, 0.22) +
+    path("M-30 290Q194 -20 503 188 M928 188Q1196 -40 1472 324", 0.9, 0.25);
+  const motifs = [s0, s1, s2, s3, s4];
   scene.innerHTML = scene.hasAttribute("data-motif")
     ? wrap(scene.dataset.motif, motifs[+scene.dataset.motif])
     : motifs.map((s, i) => wrap(i, s)).join("");

@@ -18,7 +18,7 @@
   function tint(val) {
     clearTimeout(resetId);
     const hue = String(val);
-    document.body.dataset.hue = ["1", "2", "3"].includes(hue) ? hue : "0";
+    document.body.dataset.hue = ["1", "2", "3", "4"].includes(hue) ? hue : "0";
   }
   const order = () => Array.from(gallery.children);
   function center() {

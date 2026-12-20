@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>饥忆 | Sicheng (Acey) Wang</title>
+    <meta
+      name="description" content="《饥忆》是一款支持网页和 Windows 的单人卡组构筑游戏。试试三张牌之间的取舍，再看看我怎样测试一种只要打到首领就能通关的回血打法。"
+    />
+    <meta name="theme-color" content="#241c1a" />
+    <link rel="icon" href="../assets/logo.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://aceywang.github.io/zh/famnesia.html" />
+    <link rel="alternate" hreflang="en" href="https://aceywang.github.io/famnesia.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://aceywang.github.io/zh/famnesia.html" />
+    <link rel="alternate" hreflang="x-default" href="https://aceywang.github.io/famnesia.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aceywang.github.io/zh/famnesia.html" />
+    <meta property="og:title" content="饥忆 | Sicheng (Acey) Wang" />
+    <meta
+      property="og:description" content="《饥忆》是一款支持网页和 Windows 的单人卡组构筑游戏。试试三张牌之间的取舍，再看看我怎样测试一种只要打到首领就能通关的回血打法。"
+    />
+    <meta property="og:image" content="https://aceywang.github.io/assets/famnesia/key-art.webp" />
+    <link
+      rel="preload"
+      href="../assets/fonts/ibm-plex-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/project.css" />
+    <script defer src="../assets/links.js"></script>
+    <script defer src="../js/art.js"></script>
+
+    <script defer src="../js/main.js"></script>
+    <script defer src="../js/project.js"></script>
+    <link rel="stylesheet" href="../css/famnesia.css" />
+    <script defer src="../js/famnesia.js"></script>
+  </head>
+  <body id="top" class="case famnesia" data-hue="4">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <a href="index.html" class="brand" aria-label="Sicheng (Acey) Wang"
+        ><img alt="" src="../assets/logo.svg" /><span>Sicheng <i class="acey">(Acey)</i> Wang</span></a
+      >
+      <nav aria-label="主导航">
+        <a class="all" href="index.html#work">项目</a
+        ><a href="../assets/resume/Sicheng_Wang_Design_Resume.pdf" target="_blank" rel="noopener"
+          >设计简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="../assets/resume/Sicheng_Wang_Production_Resume.pdf" target="_blank" rel="noopener"
+          >制作简历<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a href="mailto:acey.wang.game@gmail.com"
+          >邮件联系<svg
+            aria-hidden="true"
+            class="arrow"
+            viewbox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg></a
+        ><a class="locale" lang="en" hreflang="en" href="../famnesia.html">English</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="opening">
+        <div class="backplane" aria-hidden="true">
+          <div class="haze h4"></div>
+          <div class="drawings" data-motif="4"></div>
+        </div>
+        <div class="page">
+          <div class="twocol">
+            <div class="about">
+              <p class="kicker">
+                <svg aria-hidden="true" class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M24 2 33 12 44 9 40 23 24 46 8 23 4 9 15 12ZM15 12 24 22 33 12M9 22 24 37 39 22"/><path d="M6 22Q24 2 42 22Q24 41 6 22Z" fill="var(--base, #171521)"/><circle cx="24" cy="22" r="8"/><path d="M24 14Q17 22 24 30Q31 22 24 14" fill="currentColor"/></svg>单人卡组构筑 · 网页与 Windows</p>
+              <h1>饥忆</h1>
+              <p class="role">独立负责玩法与系统设计 <span>·</span> 2026 年 12 月</p>
+              <p class="pitch">每击败一名对手，你的牌组里就会多一张死者的记忆。我设计了六位首领，让玩家在 30 种记忆中做出不同的取舍。眼下烧掉一张牌能保住性命，却可能让最后的首领更难对付。</p>
+              <div class="actions">
+                <a
+                  class="btn btn--primary"
+                  href="https://acey-wang.itch.io/famnesia"
+                  target="_blank"
+                  rel="noopener"
+                  data-link="famnesia"
+                  >在 itch.io 试玩
+                  <svg
+                    aria-hidden="true"
+                    class="arrow"
+                    viewbox="0 0 20 20"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4.5 15.5l11-11M5.5 4.5h10v10"></path></svg
+                ></a>
+                <a class="btn btn--secondary" href="../assets/famnesia/Famnesia-Windows-x64-v1.0.zip" download>下载 Windows 版 ↓</a>
+              </div>
+              <small class="systems">Windows 10/11 · x64 · WebView2 · 47 MB 压缩包</small>
+              <a class="teamlink" href="#credits">HTML、CSS、JavaScript、C++ · 分工 ↓</a>
+            </div>
+            <div class="feature">
+              <img
+                class="print-cover"
+                alt=""
+                src="../assets/famnesia/preview/card-620.webp"
+                width="620"
+                height="775"
+              />
+              <figure class="plate featured hero">
+                <a
+                  class="media"
+                  href="../assets/famnesia/battle-zh-CN.webp"
+                  data-full="../assets/famnesia/battle-zh-CN.webp"
+                  ><img
+                    src="../assets/famnesia/battle-zh-CN.webp"
+                    width="1920"
+                    height="1080"
+                    alt="面对蚀日之王，玩家可以正常翻牌，也可以暗扣三张。"
+                    fetchpriority="high"
+                    decoding="async" /><span class="magnify"
+                    ><svg
+                      aria-hidden="true"
+                      class="icon"
+                      viewbox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0"
+                      ></path></svg></span
+                ></a>
+              </figure>
+            </div>
+          </div>
+          <div class="paths">
+            <a class="path" href="#design"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 6.7 12 2l9 4.7-9 4.6Z M3 12l9 4.7 9-4.7 M3 17l9 4.7 9-4.7"></path></svg
+              ><span>游戏设计</span><b>烧掉一张牌，影响两场战斗</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg></a
+            ><a class="path" href="#production"
+              ><svg
+                aria-hidden="true"
+                class="icon"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 5.5h18M3 12h18M3 18.5h18M7 3v5M16 9.5v5M10 16v5"></path></svg
+              ><span>游戏制作</span><b>平衡测试与原型迭代</b
+              ><svg
+                aria-hidden="true"
+                class="down"
+                viewbox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v18m-7-7 7 7 7-7"></path></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <nav class="jumpbar" aria-label="页内导航">
+        <div class="page">
+          <a class="back" href="#main" aria-label="饥忆 · 回到顶部"
+            ><svg aria-hidden="true" class="emblem" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M24 2 33 12 44 9 40 23 24 46 8 23 4 9 15 12ZM15 12 24 22 33 12M9 22 24 37 39 22"/><path d="M6 22Q24 2 42 22Q24 41 6 22Z" fill="var(--base, #171521)"/><circle cx="24" cy="22" r="8"/><path d="M24 14Q17 22 24 30Q31 22 24 14" fill="currentColor"/></svg><span>饥忆</span
+            ><svg
+              aria-hidden="true"
+              class="icon"
+              viewbox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 21V3m-7 7 7-7 7 7"></path></svg></a
+          ><a href="#design">游戏设计</a><a href="#production">游戏制作</a><a href="#credits">分工</a>
+        </div>
+      </nav>
+      <section id="design" class="part">
+        <div class="page">
+          <header class="parthead"><h2>游戏设计</h2><span class="rule"></span></header>
+          <article class="story with-media" id="burn">
+            <div class="narrative"><h3>你会烧掉哪张牌？</h3>
+              <p>你需要 7 点力量才能获胜，桌上三张牌合计只有 4 点。现在停手，差的 3 点就要用 3 点生命来补。骸骨祭坛可以让你烧掉另外两张牌中的一张，换取 3 点力量。烧掉的牌会永久离开牌组，它原来的点数也要扣掉。</p>
+              <p>你还有 18 点生命，整局已经烧了两张牌。再烧一张，击败灰烬新娘所需的力量就会从 15 升到 16。她是这局最后两位首领之一。</p>
+              <p>试试下面三种选择。为方便比较，演示会在选择后立即结算。实际对局中还可以花 1 点生命再翻一张牌。</p></div>
+            <div class="fm-example"><div class="fm-eyebrow">规则演示<span>采石匠 · 目标 7</span></div><div class="fm-cards photos"><a data-full href="../assets/famnesia/card-0-zh-CN.webp"><img loading="lazy" src="../assets/famnesia/card-0-zh-CN.webp" alt="余烬"/><span>余烬</span></a><a data-full href="../assets/famnesia/card-1-zh-CN.webp"><img loading="lazy" src="../assets/famnesia/card-1-zh-CN.webp" alt="灰烬祭司"/><span>灰烬祭司</span></a><a data-full href="../assets/famnesia/card-2-zh-CN.webp"><img loading="lazy" src="../assets/famnesia/card-2-zh-CN.webp" alt="骸骨祭坛"/><span>骸骨祭坛</span></a></div><div class="fm-picks" role="group" aria-label="骸骨祭坛的选择" hidden><button type="button">跳过</button><button type="button">烧掉余烬</button><button type="button">烧掉灰烬祭司</button></div><div class="fm-results" aria-live="polite" aria-atomic="true"><div class="fm-result"><dl><div><dt>力量</dt><dd>4<small> / 7</small></dd></div><div><dt>剩余生命</dt><dd>15</dd></div><div><dt>新娘目标</dt><dd>15</dd></div></dl><p><b>跳过。</b>还差 3 点力量，失去 3 点生命。你可以选择保留这三张牌。</p></div><div class="fm-result"><dl><div><dt>力量</dt><dd>11<small> / 7</small></dd></div><div><dt>剩余生命</dt><dd>18</dd></div><div><dt>新娘目标</dt><dd>16</dd></div></dl><p><b>烧掉余烬。</b>余烬离场少了 1 点，祭坛和余烬各加 3 点，祭司再加 2 点。你打赢了这场战斗，新娘也变强了。</p></div><div class="fm-result"><dl><div><dt>力量</dt><dd>5<small> / 7</small></dd></div><div><dt>剩余生命</dt><dd>16</dd></div><div><dt>新娘目标</dt><dd>16</dd></div></dl><p><b>烧掉灰烬祭司。</b>祭司离场少了 2 点，祭坛加 3 点。你失去 2 点生命，新娘的目标也提高了。</p></div></div></div>
+          </article>
+          <article id="bosses"><div class="narrative fm-lead"><h3>为什么一开局就公布两位首领</h3><p>有一次，我的焚烧牌组快成型了，才发现这局要打灰烬新娘。我把首领预告提前到了开局。现在，如果看到新娘和千面圣女同时出现，我就可以把牌留到圣女那一战，借她的能力连烧两次。到了那时，新娘的目标已经锁定了。</p></div><div class="fm-bosses photos"><figure><a data-full href="../assets/famnesia/boss-1.webp"><img src="../assets/famnesia/boss-1.webp" alt="蚀日之王" width="720" height="288" loading="lazy"/></a><figcaption><strong>蚀日之王</strong> 第三次免费翻牌时，你可以暗扣三张，只算印刷数值。也可以照常翻一张，使用牌上的能力。</figcaption></figure><figure><a data-full href="../assets/famnesia/boss-2.webp"><img src="../assets/famnesia/boss-2.webp" alt="千面圣女" width="720" height="288" loading="lazy"/></a><figcaption><strong>千面圣女</strong> 可以重复一次入场效果。想让骸骨祭坛再发动一次，就得准备另一张能烧的牌。</figcaption></figure><figure><a data-full href="../assets/famnesia/boss-3.webp"><img src="../assets/famnesia/boss-3.webp" alt="无名骑士" width="720" height="288" loading="lazy"/></a><figcaption><strong>无名骑士</strong> 最后两次免费翻牌可以一起换成 5 点力量。剩下的牌值得赌吗？</figcaption></figure><figure><a data-full href="../assets/famnesia/boss-4.webp"><img src="../assets/famnesia/boss-4.webp" alt="永生帝" width="720" height="288" loading="lazy"/></a><figcaption><strong>永生帝</strong> 两条命分别需要 9 点和 10 点力量，共用九次免费翻牌。第一条命用过的牌，第二条命不能再用。</figcaption></figure><figure><a data-full href="../assets/famnesia/boss-5.webp"><img src="../assets/famnesia/boss-5.webp" alt="灰烬新娘" width="720" height="288" loading="lazy"/></a><figcaption><strong>灰烬新娘</strong> 起始目标为 15。终局前每累计焚毁三张牌，目标就提高 1 点。</figcaption></figure><figure><a data-full href="../assets/famnesia/boss-6.webp"><img src="../assets/famnesia/boss-6.webp" alt="昨日之神" width="720" height="288" loading="lazy"/></a><figcaption><strong>昨日之神</strong> 洗牌时可能混入腐朽。终局前每累计加入两张腐朽，目标提高 1 点，即便后来把它们移出也算。</figcaption></figure></div></article>
+        </div>
+      </section>
+      <section id="production" class="part">
+        <div class="page">
+          <header class="parthead"><h2>游戏制作</h2><span class="rule"></span></header>
+          <article class="story with-media" id="testing">
+            <div class="narrative"><h3>为什么限制额外翻牌的次数</h3>
+              <p>在一个早期版本里，我让程序优先选回血牌，每场都用完免费翻牌。100 局模拟里，它有 95 局进入首领战，这 95 局全赢了。每回 1 点生命，它就能多买一次翻牌机会。</p>
+              <p>我希望玩家仍能花生命换一次翻盘的机会。于是我把每场首领战的付费翻牌限制在两次，用同样的开局重跑。通关次数降到 76。再把每位首领的目标提高 1 点，通关次数降到 67。</p>
+              <p>我保留了这两处改动。少赢的 28 局中，仅限制翻牌次数就少赢了 19 局。这样一来，普通战斗里的回血牌可以保留原来的效果。</p></div>
+            <figure class="fm-chart"><figcaption>每组 100 局模拟中的通关次数</figcaption><div><span>付费翻牌不限次数</span><b>95</b><i aria-hidden="true" style="--wins:95%"></i></div><div><span>每位首领最多付费翻两张</span><b>76</b><i aria-hidden="true" style="--wins:76%"></i></div><div><span>保留上限，目标再提高 1 点</span><b>67</b><i aria-hidden="true" style="--wins:67%"></i></div><small>相同的 100 个开局 · 自动模拟 · 优先回血</small></figure>
+          </article>
+          <article class="story plain" id="prototypes">
+            <div class="narrative"><h3>两个原型让我重新考虑战斗的意义</h3>
+              <p>在我的地下城防守原型里，一位同学几乎一眼就能找到最优解，接下来就看骰子了。我又试着让玩家用财宝把敌对势力引入同一间房。这次我能左右胜负，但过几个回合，之前选谁赢对我就没什么影响了。</p>
+              <p>我希望一场战斗能改变下一场的打法。玩实体版《Friday》时，我总在想，值不值得花 1 点生命再翻一张牌？在《饥忆》里，我的答案取决于之前赢到了哪些牌。如果余烬已经在桌上，骸骨祭坛还在牌库里，我就愿意冒这个险。我在牌池里放入多张相同的关键牌，让玩家更有机会凑出自己想要的组合。</p></div>
+
+          </article>
+        </div>
+      </section>
+      <section id="credits" class="part">
+        <div class="page">
+          <header class="parthead"><h2>分工</h2><span class="rule"></span></header>
+          <article class="story plain" id="team"><div class="narrative"><h3 class="credit-label">我的职责</h3><p>我筛选原型，设计卡牌组合与首领规则，决定如何调整平衡。我亲自试玩各版，并确定美术和音乐方向。</p><p>我用 Claude 和 Codex 制作原型，用 Codex 实现游戏、运行自动化测试和制作音乐。插画由 ChatGPT 生成，再由我挑选。</p></div></article>
+        </div>
+      </section>
+      <nav class="page move" aria-label="更多项目">
+        <a class="return" href="index.html#work">← 所有项目</a
+        ><a class="next-game" href="circuit-confession.html"
+          ><svg
+            aria-hidden="true"
+            class="emblem"
+            viewbox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.65"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M41 16a18 18 0 1 0 0 16M36 18a13 13 0 1 0 0 12M23 24h19"></path>
+            <circle cx="23" cy="24" r="2.7" fill="currentColor"></circle>
+            <circle cx="42" cy="24" r="2.1"></circle>
+            <path d="M24 2v6m0 32v6M2 24h7"></path></svg
+          ><span><small>下个项目</small>Circuit Confession</span
+          ><svg
+            aria-hidden="true"
+            class="icon"
+            viewbox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M2 12h20m-8-8 8 8-8 8"></path></svg
+        ></a>
+      </nav>
+    </main>
+    <footer class="foot">
+      <span>Sicheng (Acey) Wang</span
+      ><a class="" href="mailto:acey.wang.game@gmail.com">acey.wang.game@gmail.com</a
+      ><a
+        class=""
+        href="https://www.linkedin.com/in/acey-wang"
+        target="_blank"
+        rel="noopener"
+        data-link="linkedin"
+        >LinkedIn ↗</a
+      >
+    </footer>
+    <dialog id="lightbox" aria-labelledby="caption">
+      <div class="tools">
+        <p id="caption" aria-live="polite"></p>
+        <button type="button" class="enlarge" title="放大" aria-label="放大">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M10 7v6m-3-3h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="fit" title="适应窗口" aria-label="适应窗口">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M14.5 14.5 21 21 M7 10h6 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0" />
+          </svg>
+        </button>
+        <button type="button" class="close" title="关闭" aria-label="关闭">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 5l14 14M5 19 19 5" />
+          </svg>
+        </button>
+      </div>
+      <div class="canvas" tabindex="0"></div>
+      <div class="steps">
+        <button type="button" class="previous" title="上一张" aria-label="上一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 4-8 8 8 8" />
+          </svg>
+        </button>
+        <span class="count"></span>
+        <button type="button" class="following" title="下一张" aria-label="下一张">
+          <svg
+            aria-hidden="true"
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 4 8 8-8 8" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>

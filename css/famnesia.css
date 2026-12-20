@@ -1,0 +1,76 @@
+.case.famnesia {
+  --base: #10111c;
+  --paper: #201d24;
+  --content: #e7e0d8;
+  --muted: #cbbfb5;
+  --ink: #fff7e7;
+  --bright: #ffcf85;
+  --gold: #ffa892;
+  --edge: #edc3824a;
+  --focus: #fff1c8;
+  --hero: #231c22;
+  --wash: 120, 76, 44;
+}
+.famnesia .about h1 { font-size: clamp(54px, 6.3vw, 96px); }
+.famnesia .actions { gap: 12px; margin-bottom: 12px; }
+.famnesia .systems { display:block; color:var(--muted); font-size: 13px; margin-bottom: 9px; }
+.famnesia .fm-example,.famnesia .fm-chart { min-width:0; }
+.fm-example { padding:clamp(14px,2vw,32px); background:radial-gradient(ellipse at top,#4c3024aa,transparent 75%),var(--paper); border-block:1px solid var(--edge); }
+.fm-eyebrow,.fm-chart figcaption { color:var(--bright); font-weight:500; letter-spacing:.06em; font-size:14px; }
+.fm-eyebrow { display:flex; justify-content:space-between; gap:6px 16px; flex-wrap:wrap; margin-bottom:20px; }
+.fm-eyebrow span { color:var(--ink); letter-spacing:0; }
+.fm-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.2vw,20px);}
+.fm-cards a { text-align:center; font-size:clamp(13px,1vw,16px); color:var(--ink); }
+.fm-cards img { display:block;width:100%;max-width:190px; margin:0 auto 10px; aspect-ratio: .715; object-fit:contain; transition: opacity .18s; }
+.fm-cards img.burned { opacity:.33; }
+.fm-cards a:hover img,.fm-cards a:focus-visible img {opacity:1;}
+.fm-cards a,.fm-bosses a {cursor:zoom-in;}
+.fm-picks { display:flex; margin:19px 0; gap:1px; }
+.fm-picks button { min-width:0; flex:1 1 0; line-height:1.25; font-size:clamp(14px,1.08vw,17px); padding:9px 5px; min-height:46px; color:var(--ink); background:var(--base); border:1px solid var(--edge); }
+.fm-picks button:hover { border-color:var(--bright); }
+.fm-picks [aria-pressed=true] { color:var(--base); background:var(--bright); font-weight:600; }
+.fm-picks button:focus-visible {position:relative;z-index:1;}
+.fm-result dl { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:3px;}
+.fm-result dt {font-size:clamp(13px,1.02vw,16px);color:var(--muted);}
+.fm-result dd {color:var(--bright);font:clamp(30px,3vw,46px)/1.2 var(--serif);}
+.fm-result small {font-size:.62em;color:var(--muted);}
+.fm-result p { margin-top:14px; color:var(--content);font-size:clamp(14px,1.1vw,17px);line-height:1.55;min-height:4.65em; }
+.fm-result p b { font-weight:600; color:var(--ink); }
+.fm-lead { display:grid; grid-template-columns:minmax(0,40fr) minmax(0,54fr);gap:6%;align-items:start; }
+.fm-lead h3 {max-width: 19ch; }
+.fm-bosses {margin-top:clamp(28px,3.6vw,60px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(25px,2.8vw,45px) clamp(15px,2vw,35px);}
+.fm-bosses a { display:block;overflow:hidden;background:#070918; }
+.fm-bosses img {width:100%;height:auto;display:block;aspect-ratio:2.5;object-fit:cover; transition:transform .22s; }
+.fm-bosses a:is(:hover,:focus-visible) img {transform:scale(1.035);}
+.fm-bosses figcaption { font-size:clamp(15px,1.1vw,17px);line-height:1.55;color:var(--content); text-wrap:pretty; }
+.fm-bosses strong {display:block;color:var(--bright);margin:16px 0 8px;font:clamp(24px,1.95vw,32px)/1.12 var(--serif);letter-spacing:-.02em;}
+.fm-chart {padding:clamp(20px,3vw,52px);background:linear-gradient(128deg,#332627,#1e1c27);border-top:1px solid var(--edge);}
+.fm-chart figcaption {margin-bottom:28px;}
+.fm-chart div {display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 16px;margin-block:18px;}
+.fm-chart b {color:var(--bright);font:32px/1 var(--serif);}
+.fm-chart i {grid-column:1/-1;height:8px; background:linear-gradient(to right, var(--bright) var(--wins),var(--edge) var(--wins));}
+.fm-chart div:last-of-type i {--bright: var(--gold);}
+.fm-chart small {color:var(--muted);font-size:14px;display:block;margin-top:26px;}
+@media(max-width:980px){
+ .fm-bosses {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .fm-example {padding:15px}
+ .famnesia #burn,.famnesia #testing,.fm-lead {grid-template-columns:minmax(0,1fr);gap:26px;}
+ .fm-lead h3 {margin-bottom:0;max-width:none;}
+ .fm-result p {min-height:3.1em;}
+ .fm-cards img {max-width:165px;}
+}
+@media(max-width:610px){
+ .fm-bosses {grid-template-columns: minmax(0,1fr);}
+ .fm-cards span {display:none;}
+ .fm-picks button {font-size:13.5px;}
+ .fm-example {padding-inline:10px;}
+ .fm-result p {min-height:6.2em;}
+ .fm-eyebrow {letter-spacing:0;font-size:13px;}
+ .famnesia .actions .btn {padding:12px 15px;font-size:14px;}
+ .famnesia .about h1 {font-size:clamp(48px,13vw,68px);}
+ .fm-result dt {font-size:12px;}
+}
+@media(prefers-reduced-motion:reduce){
+ .fm-cards img,.fm-bosses img {transition:none;}
+ .fm-bosses a:is(:hover,:focus-visible) img {transform:none;}
+}

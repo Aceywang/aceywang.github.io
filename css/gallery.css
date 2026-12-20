@@ -761,3 +761,19 @@ body[data-view="production"] .fl-d {
     display: block;
   }
 }
+
+.worklist article[data-number="4"] {
+  --accent: #ffdc9a;
+  --rim: #d19657;
+  --shade: 22, 18, 25;
+}
+.worklist article[data-number="4"] .project .art {
+  width: 100%;
+  height: 82%;
+  object-position: 46% 0;
+  mask-image: linear-gradient(black 0 62%,transparent 82%);
+}
+.worklist article[data-number="4"] .print {
+  background: linear-gradient(#181721,#251c22);
+}
+body[data-hue="4"] .edu { color:#efdbce; }

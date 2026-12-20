@@ -1,4 +1,4 @@
-/* Shared type, masthead and the four cover palettes */
+/* Shared type, masthead and the cover palettes */
 @font-face {
   font-family: "IBM Plex Sans";
   font-weight: 100 700;
@@ -512,3 +512,17 @@ html:has(#email-options[open]) {
     gap: 9px;
   }
 }
+
+/* Famnesia · eclipse */
+body[data-hue="4"] {
+  --spot: #f8d190;
+  --tone: #ffce90;
+  --stars: #ffcf83;
+}
+.haze.h4 {
+  background:
+    radial-gradient(ellipse 34% 68% at 51% 18%, #b55f2085, transparent 95%),
+    radial-gradient(ellipse 55% 58% at 0% 18%, #5b322b91, transparent),
+    linear-gradient(135deg,#261c22,#47301f 47%,#111425 94%);
+}
+body[data-hue="4"] .h4, body[data-hue="4"] .drawing.d4 { opacity: 1; }

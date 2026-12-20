@@ -20,6 +20,9 @@ window.SITE_LINKS = {
   // Bitter Banquet 在 itch.io 的试玩页
   itch: "https://acey-wang.itch.io/bitter-banquet",
 
+  // 饥忆的浏览器试玩页
+  famnesia: "https://acey-wang.itch.io/famnesia",
+
   // 底部的 LinkedIn 个人主页
   linkedin: "https://www.linkedin.com/in/acey-wang"
 };
