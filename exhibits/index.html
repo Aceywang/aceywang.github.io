@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#f8f8f2">
+<meta name="description" content="Bank a jet, shelter reef fish and play a carousel. Three interactive exhibit prototypes directed by Sicheng (Acey) Wang.">
+<meta property="og:title" content="Interactive exhibits · Sicheng (Acey) Wang">
+<meta property="og:description" content="Explore flight, coral reefs and musical gears in three playable 3D exhibits.">
+<meta property="og:image" content="https://aceywang.github.io/exhibits/flight.webp">
+<title>Interactive exhibits · Sicheng (Acey) Wang</title>
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+
+<style>
+@font-face{font-family:News;src:url('../portfolio/normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:News;src:url('../portfolio/italic.woff2') format('woff2');font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:Plex;src:url('../assets/fonts/ibm-plex-sans-latin.woff2') format('woff2');font-weight:100 700;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#122f43;--sub:#425969;--rule:#b8c8c9;--paper:#faf9f3;--serif:News,Georgia,serif}
+body{margin:0;font:16px/1.46 Plex,system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse 75% 45% at 1% 0%,#e6efed,transparent),var(--paper);min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,p{margin:0}
+.shell{width:min(90%,1440px);margin:auto}
+header,footer,.intro,.identity,.launch,.meta,.byline,.subject{display:flex;align-items:center}
+header,.intro,.meta,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);min-height:clamp(70px,9vh,100px);gap:12px}
+.identity{gap:13px;font:530 clamp(22px,1.85vw,32px)/1.12 var(--serif);letter-spacing:-.042em}
+.identity img{width:32px;height:auto}
+header a{font-size:15px;font-weight:550;white-space:nowrap}
+header a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible{outline:3px solid #007482;outline-offset:6px}
+.arrow{display:inline-block;height:1em;width:1em;vertical-align:-.14em;margin-left:.22em}
+.intro{margin:clamp(30px,5.6vh,65px) 0 clamp(24px,4vh,48px);gap:20px;align-items:baseline}
+h1{font:465 clamp(52px,5.3vw,88px)/1.07 var(--serif);letter-spacing:-.046em;word-spacing:.07em}
+h1 i{font-weight:420;color:#305f77}
+.intro p{color:var(--sub);font-size:clamp(15px,1.14vw,18px)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.2vw,38px)}
+.project{--accent:#185884;display:flex;flex-direction:column;align-items:stretch;position:relative;min-width:0}
+.project.reef{--accent:#006758}
+.project.carousel{--accent:#9a4322}
+.art{display:block;position:relative;aspect-ratio:1.56;background:#e7edea;overflow:hidden;border-radius:6px}
+.art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease-out}
+.subject{font-size:12px;letter-spacing:.104em;text-transform:uppercase;font-weight:650;gap:10px;color:var(--accent)}
+.meta{margin-top:clamp(16px,2.6vh,29px)}
+.meta svg{color:var(--accent);width:31px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.num{font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.subject:before{content:'';width:23px;height:1px;background:currentColor;opacity:.65}
+.subject .num{order:-1}
+h2{font:510 clamp(30px,2.65vw,44px)/1.12 var(--serif);letter-spacing:-.032em;word-spacing:.04em;margin:10px 0 11px}
+.project p{color:var(--sub);font-size:clamp(16px,1.22vw,19px);line-height:1.48;margin-bottom:clamp(18px,2.8vh,30px);max-width:38ch;text-wrap:pretty}
+.launch{margin-top:auto;gap:9px;color:white;background:var(--accent);border:1px solid var(--accent);border-radius:5px;font:550 15px/1 Plex,sans-serif;min-height:46px;padding:6px 18px;width:fit-content;transition:background .18s,border-color .18s}
+.launch svg{transition:transform .18s;height:17px;width:17px}
+.project:focus-visible .launch,.project:hover .launch{background:var(--ink);border-color:var(--ink)}
+.project:hover .launch svg{transform:translateX(3px)}
+.project:hover .art img{transform:scale(1.035)}
+footer{border-top:1px solid var(--rule);margin-top:clamp(35px,6.4vh,90px);padding:20px 0 30px;gap:18px;color:var(--sub);font-size:14px}
+footer strong{color:var(--ink);font-weight:600}
+footer .year{letter-spacing:.1em;font-size:12px;font-weight:550;white-space:nowrap}
+@media(max-width:1050px){.intro{display:block}.intro p{margin-top:10px}.meta svg{width:24px}.subject{gap:7px;font-size:11px}.subject:before{width:16px}}
+@media(max-width:800px){
+.shell{width:min(90%,610px)}header{min-height:70px}.identity{gap:9px;font-size:clamp(19px,4.5vw,25px)}.identity img{width:25px}header a{font-size:14px}
+.intro{margin:26px 0 23px}.intro p{margin-top:8px;font-size:15px}h1{font-size:clamp(32px,8.7vw,55px)}
+nav{grid-template-columns:1fr;gap:36px}.meta{margin-top:13px}.subject{font-size:12px;gap:10px}.meta svg{width:30px}h2{font-size:32px;margin:6px 0 8px}.project p{max-width:44ch;margin-bottom:15px}.launch{font-size:15px}footer{flex-wrap:wrap;margin-top:35px;font-size:14px}.art{aspect-ratio:1.58}}
+@media(prefers-reduced-motion:reduce){.project .art img,.project .launch,.project .launch svg{transition:none;transform:none!important}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12H20M13 5L20 12 13 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+</defs></svg>
+<div class="shell">
+<header><div class="identity"><img alt="" src="../assets/logo.svg" width="32" height="34">Sicheng (Acey) Wang</div>
+<a href="mailto:acey.wang.game@gmail.com">Email me <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg></a></header>
+<main>
+<div class="intro"><h1>Interactive <i>exhibits</i></h1><p>Choose a prototype to try it in your browser.</p></div>
+<nav aria-label="Interactive prototypes">
+<a class="project flight" href="./flight/" aria-labelledby="f-go f-title" aria-describedby="f-description">
+<span class="art"><img src="./flight.webp" width="1092" height="700" alt="A DC-9 above the clouds"></span>
+<div class="meta"><span class="subject"><span class="num">01</span>Flight</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 17Q16 -1 31 12M3 21Q15 10 29 16"/><path d="m25 4 6 8-9 1"/></svg></div>
+<h2 id="f-title">Air in Motion</h2>
+<p id="f-description">Bank a jet and follow the airflow. Why does one wing rise as the other dips?</p>
+<span id="f-go" class="launch">Play exhibit<svg aria-hidden="true"><use href="#go"/></svg></span>
+</a>
+<a class="project reef" href="./reef/" aria-labelledby="r-go r-title" aria-describedby="r-description">
+<span class="art"><img src="./reef.webp" width="1092" height="700" alt="A reef shark swimming over a school of fish and coral"></span>
+<div class="meta"><span class="subject"><span class="num">02</span>Reef ecology</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 6q4-5 8 0t7 0t7 0t8 0M1 13q4-5 8 0t7 0t7 0t8 0M1 20q4-5 8 0t7 0t7 0t8 0"/></svg></div>
+<h2 id="r-title">Reef Food Web</h2>
+<p id="r-description">Find shelter for three fish. Does a safe hiding spot take them too far from food?</p>
+<span id="r-go" class="launch">Play exhibit<svg aria-hidden="true"><use href="#go"/></svg></span>
+</a>
+<a class="project carousel" href="./carousel/" aria-labelledby="c-go c-title" aria-describedby="c-description">
+<span class="art"><img src="./carousel.webp" width="1092" height="700" alt="A gold and red carousel driven by two gears"></span>
+<div class="meta"><span class="subject"><span class="num">03</span>Gears &amp; sound</span><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M3 10v5M9 5v14M15 1v22M21 7v10M27 4v16"/></svg></div>
+<h2 id="c-title">Carousel Beats</h2>
+<p id="c-description">Change the gears and listen. Can you play eight notes with a single push?</p>
+<span id="c-go" class="launch">Play exhibit<svg aria-hidden="true"><use href="#go"/></svg></span>
+</a>
+</nav>
+</main>
+<footer><p><strong>Independent student work.</strong> I directed and tested these exhibits. AI tools helped with research and writing and produced the models, code and music.</p><span class="year">2026</span></footer>
+</div>
+</body>
+</html>
