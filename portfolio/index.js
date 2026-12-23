@@ -459,6 +459,7 @@ function chooseArtwork(i,el){
 let field=0;
 const fields=['','design','production'];
 function homeHash(){return '#'+code()+(field?'/'+fields[field]:'')}
+const exhibitHash=()=>'#exhibits'+(field?'?focus='+fields[field]:'');
 function projectOrder(){
  const order=items.map((_,i)=>i);
  if(field!==2)return order;
@@ -476,6 +477,7 @@ function selectField(k){
  window.scrollTo(0,y)
 }
 function buildWorks(){
+ if(by('exhibit-jump'))by('exhibit-jump').href=localizedURL(exhibitHash());
  const works=by('works'),title=headLine(text('Selected works','代表作品'),'01');
  by('statement').innerHTML=field===2?text('Game<br><em>production</em>','游戏<em>制作</em>'):text('I design<br><em>games.</em>','我设计<em>游戏。</em>');
  const intro=$('.about p');
@@ -529,17 +531,50 @@ function buildProcess(){
  process.append(grid);
  if(window.focusProcessArt)grid.querySelectorAll(".decision-art").forEach((el,i)=>window.focusProcessArt(el,i,lang));
 }
+function buildExhibits(){
+ const section=by('exhibits');
+ if(!section)return;
+ const title=headLine(text('Interactive exhibits','互动展项'),'04');
+ title.querySelector('h2').id='exhibit-title';
+ const gallery=link(text('Gallery ↗','合集（英文）↗'),'exhibits/','lower-link');
+ gallery.setAttribute('aria-label',text('Exhibit gallery (opens in a new tab)','互动展项合集（英文，在新标签页打开）'));
+ title.append(gallery);
+ const grid=m('div','exhibit-grid');
+ const exhibits=[
+  ['flight','Air in Motion',text('Bank a jet and compare the airflow and lift on its two wings.','让飞机向一侧倾斜，对比两翼的气流与升力。')],
+  ['reef','Reef Food Web',text('Trace a reef food chain and see what happens when fewer fish graze on algae.','顺着食物链看谁吃谁，再看看吃藻的鱼减少后，珊瑚礁有什么变化。')],
+  ['carousel','Carousel Beats',text('Swap gears to play eight notes with one push, then compose your own rhythm.','换一组齿轮，试着一推奏出八个音，再编一段自己的节奏。')]
+ ];
+ for(const [id,name,description] of exhibits){
+  const card=link('','exhibits/'+id+'/','exhibit-card');
+  const cover=artImage('exhibits/'+id+'.webp','');
+  cover.width=1092;cover.height=700;cover.fetchPriority='low';
+  const heading=m('h3','',name);
+  heading.lang='en';
+  const summary=m('p','',description);
+  summary.id='exhibit-'+id;
+  card.setAttribute('aria-label',text('Play exhibit: '+name+' (opens in a new tab)','试玩展项 '+name+'（英文，在新标签页打开）'));
+  card.setAttribute('aria-describedby',summary.id);
+  card.append(cover,heading,summary,m('span','lower-link',text('Play exhibit ↗','试玩展项（英文）↗')));
+  grid.append(card)
+ }
+ const credit=m('p','exhibit-credit',text(
+  'I directed and tested these independent prototypes. AI tools helped with research and writing and produced the models, code and music.',
+  '这三件原型是我的自主项目。我负责确定方向、试用和提出修改意见，AI 工具协助调研与写作，并生成模型、代码和音乐。'
+ ));
+ section.replaceChildren(title,grid,credit)
+}
 function buildHome(){
  const about=by('about'),bottom=by('contact-end'),extra=window.FolioHome;
- buildWorks();buildProcess();buildAnalysis();
+ buildWorks();buildProcess();buildAnalysis();buildExhibits();
  const profile=extra?.about?.[code()];
- about.replaceChildren(headLine(text('About me','关于我'),'04'));
+ about.replaceChildren(headLine(text('About me','关于我'),'05'));
  const info=m('div','bio-grid'),bio=m('div','bio-copy'),edu=m('div','background');
  bio.append(m('h3','', 'Sicheng (Acey) Wang'),m('p','',profile?.bio||text('I also run playtests, choose which prototypes to pursue and set priorities for each build.','我组织试玩、筛选原型，决定每个版本优先解决哪些问题。')));
  if(profile?.experience)bio.insertBefore(m('p','',profile.experience),bio.lastChild);
  edu.append(m('div','eyebrow',text('Education','教育经历')),m('p','',profile?.education||$('.university').textContent),m('div','eyebrow',text('Availability','求职计划')),m('p','',$('.available').textContent));
  info.append(bio,edu);about.append(info);
- bottom.replaceChildren(headLine(text('Contact','联系我'),'05'));
+ bottom.replaceChildren(headLine(text('Contact','联系我'),'06'));
  const links=m('div','contact-links');
  const mail=link('acey.wang.game@gmail.com ↗',by('email').href,'mail');mail.removeAttribute('target');
  links.append(mail);
@@ -755,7 +790,7 @@ function restoreOrigin(last){
 const siteRoot=new URL('./',document.baseURI);
 document.querySelector('base').href=siteRoot.href;
 const localizedURL=hash=>location.protocol==='file:'?new URL(hash,location.href).href:new URL((code()==='zh'?'zh/':'')+hash,siteRoot).href;
-const oldTargets={work:'works',design:'works',production:'works',perspective:'perspective','opinion-question':'perspective',main:'home',top:'top'};
+const oldTargets={exhibits:'exhibits',work:'works',design:'works',production:'works',perspective:'perspective','opinion-question':'perspective',main:'home',top:'top'};
 const skip=document.querySelector('.skip-to-content');
 skip.onclick=e=>{
  e.preventDefault();
@@ -765,10 +800,10 @@ skip.onclick=e=>{
 history.scrollRestoration='manual';
 const path=()=>active<0?homeHash():'#'+code()+'/'+items[active].id+(chap?'/'+doc(active).sections[chap].id:'')+(field?'?focus='+fields[field]:'');
 function remember(){if(active>=0)positions.set(active,[chap,plate])}
-function update(push=false){
+function update(push=false,hash=path()){
  const depth=history.state?.depth||0;
  const state={project:active,chapter:chap,plate,homeY,returnPoint,depth:active<0?0:push&&(depth||history.state?.project===-1)?depth+1:depth};
- history[push?'pushState':'replaceState'](state,'',localizedURL(path()))
+ history[push?'pushState':'replaceState'](state,'',localizedURL(hash))
 }
 function returnHome(){
  if(modal.open){closeMedia();return}
@@ -780,7 +815,8 @@ function open(i,explicit=0){
  if(i<0||i>=items.length||active===i)return;
  if(active<0){
     homeY=scrollY;saveOrigin();
-    history.replaceState({...history.state,homeY,returnPoint},'',location.href);
+    // Returning from a game should restore the control that opened it, even after an exhibit jump.
+    history.replaceState({...history.state,homeY,returnPoint},'',localizedURL(homeHash()));
  }else{
     history.replaceState({...history.state,articleY:scrollY,viewport:innerWidth+'x'+innerHeight,locale:code()},'',location.href)
  }
@@ -810,6 +846,7 @@ function fromURL(){
  const legacy=Object.hasOwn(oldTargets,loc)?oldTargets[loc]:null;
  if(!locale||legacy)locale=/\/zh\/(?:index\.html)?$/.test(location.pathname)?'zh':'en';
  if(legacy==='works')id=loc;
+ if(legacy==='exhibits')id=new URLSearchParams(query).get('focus');
  const wasField=field;
  field=Math.max(0,fields.indexOf(i<0?id:new URLSearchParams(query).get('focus')));
  if(i<0&&homeLocale)locale=homeLocale;
@@ -820,6 +857,7 @@ function fromURL(){
  const j=i<0?0:Math.max(0,doc(i).sections.findIndex(s=>s.id===section));
  const previous=history.state;
  render(i,j,previous?.plate||0);
+ if(legacy==='exhibits')by('exhibits')?.focus({preventScroll:true});
  if(legacy&&i<0){by(legacy)?.scrollIntoView({block:'start',behavior:'instant'});homeY=scrollY}
  if(i>=0&&previous?.articleY!=null&&previous.project===i&&previous.locale===code()&&previous.viewport===innerWidth+'x'+innerHeight){
    window.scrollTo({top:previous.articleY,behavior:'instant'});
@@ -829,9 +867,15 @@ function fromURL(){
    });
    if(target&&by('part-'+j).getBoundingClientRect().top<0)target.focus({preventScroll:true})
  }
- update()
+ update(false,legacy==='exhibits'?exhibitHash():path())
 }
 window.addEventListener('popstate',fromURL);
+// A repeated jump in a filtered view has no native fragment target or popstate event.
+by('exhibit-jump')?.addEventListener('click',e=>{
+ if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&location.href===e.currentTarget.href){
+   e.preventDefault();fromURL()
+ }
+});
 by('home-link').onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();if(active<0)window.scrollTo(0,0);returnHome()}};
 by('lang').onclick=()=>{if(active<0)homeY=scrollY;lang=1-lang;localize();render(active,chap,plate);update();if(active<0||!chap)by('lang').focus({preventScroll:true})};
 function jump(k,focus=false){
