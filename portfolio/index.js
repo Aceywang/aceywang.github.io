@@ -753,7 +753,9 @@ function makeIndex(){
  if(n>slots){
   for(const direction of [-1,1]){
    const label=direction<0?text('Previous project','上一件作品'):text('Next project','下一件作品');
-   const arrow=btn('','project-arrow',()=>advance(direction));
+   // Pointer and key holds are handled below. Keep native assistive clicks working.
+   const arrow=btn('','project-arrow',e=>{if(!e.detail&&!held)startDrive(direction)});
+   arrow.dataset.dir=direction;
    arrow.setAttribute('aria-label',label);
    arrow.innerHTML='<svg aria-hidden="true" width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21V3M3 10l7-7 7 7"/></svg>';
    arrows.append(arrow)
@@ -804,39 +806,106 @@ function makeIndex(){
   bend=Math.min(24,list.clientWidth*.085);
   list.style.height=((slots-1)*step+row)+'px';draw()
  }
+ // Both idle motion and the arrows advance the same fractional position.
+ // Taps extend a short pulse. There is no per-click distance or queue.
+ const slow=1/6500,fast=3.6/1000;
+ let held=null,direction=0,pulseEnd=0,speed=0,focused=true;
+ function resetDrive(){
+  held=null;direction=speed=pulseEnd=0;
+  arrows.removeAttribute('data-driving')
+ }
  function tick(now){
-  if(last)pos=wrap(pos+Math.min(60,now-last)/6500);
-  last=now;draw();raf=requestAnimationFrame(tick)
+  raf=0;
+  const dt=Math.min(48,Math.max(0,now-last));last=now;
+  const driving=held||now<pulseEnd;
+  const target=driving?direction*fast:inside||keyFocus?0:slow;
+  if(direction){
+   // Time-based easing keeps acceleration and braking independent of refresh rate.
+   const before=speed;
+   speed+=(target-speed)*(1-Math.exp(-dt/(driving?44:62)));
+   pos=wrap(pos+dt*(before+speed)/2);
+   if(!driving&&Math.abs(speed-target)<.00002)resetDrive()
+  }else pos=wrap(pos+dt*target);
+  draw();sync()
  }
  function sync(){
-  cancelAnimationFrame(raf);raf=last=0;
-  if(n>slots&&inView&&!inside&&!keyFocus&&!drag&&!document.hidden&&!reduce.matches)raf=requestAnimationFrame(tick)
+  const enabled=n>slots&&inView&&focused&&!document.hidden&&!drag&&!reduce.matches;
+  if(!enabled)resetDrive();
+  if(enabled&&(direction||(!inside&&!keyFocus))){
+   if(!raf){if(!last)last=performance.now();raf=requestAnimationFrame(tick)}
+  }else{
+   cancelAnimationFrame(raf);raf=last=0
+  }
  }
  function scrub(value){
-  pos=wrap(value);draw();show(-1)
+  resetDrive();pos=wrap(value);draw();show(-1)
  }
- function advance(direction){
-  scrub(Math.round(pos)+direction)
+ function startDrive(sign,input=null){
+  if(reduce.matches){scrub(pos+sign);return}
+  held=input;direction=sign;pulseEnd=performance.now()+155;
+  arrows.dataset.driving=sign;
+  show(-1);sync()
  }
- // A mouse click on an already keyboard-focused arrow does not fire focusin again.
- on(arrows,'pointerdown',()=>{keyFocus=false;sync()});
+ function release(){
+  held=null;arrows.removeAttribute('data-driving');sync()
+ }
+ function arrowAt(e){
+  const button=document.elementFromPoint(e.clientX,e.clientY)?.closest('.project-arrow');
+  return button&&arrows.contains(button)?Number(button.dataset.dir):0
+ }
+ on(arrows,'pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  const sign=arrowAt(e);
+  if(!sign)return;
+  keyFocus=false;
+  arrows.setPointerCapture(e.pointerId);
+  startDrive(sign,{id:e.pointerId})
+ });
+ on(arrows,'pointermove',e=>{
+  if(held?.id!==e.pointerId)return;
+  if(!(e.buttons&1)){release();return}
+  // Pointer capture keeps releases reliable. Hit-test the actual arrow under the mouse.
+  const sign=arrowAt(e);
+  if(sign&&sign!==direction)startDrive(sign,held)
+ });
+ function endPointer(e){
+  if(held?.id!==e.pointerId)return;
+  inside=scope.contains(document.elementFromPoint(e.clientX,e.clientY));
+  release()
+ }
+ on(window,'pointerup',endPointer);
+ on(window,'pointercancel',endPointer);
+ on(arrows,'lostpointercapture',endPointer);
  on(scope,'pointerenter',e=>{if(e.pointerType!=='touch'){inside=true;sync()}});
  on(scope,'pointerleave',e=>{if(e.pointerType!=='touch'){inside=false;sync()}});
- on(scope,'focusin',e=>{keyFocus=e.target.matches(':focus-visible');sync()});
- on(scope,'focusout',()=>{keyFocus=false;sync()});
+ // Stop coasting if the user reaches for a project.
+ on(pane,'pointerenter',()=>{if(!held){resetDrive();sync()}});
+ on(scope,'focusin',e=>{
+  keyFocus=e.target.matches(':focus-visible');
+  if(pane.contains(e.target))resetDrive();
+  sync()
+ });
+ on(scope,'focusout',()=>{keyFocus=false;if(held?.key)resetDrive();sync()});
  on(scope,'keydown',e=>{
   keyFocus=true;sync();
-  if(arrows.contains(e.target)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowUp','ArrowDown'].includes(e.key)){
-    e.preventDefault();advance(e.key==='ArrowUp'?-1:1)
-  }
+  if(!arrows.contains(e.target)||e.altKey||e.ctrlKey||e.metaKey)return;
+  const key=e.key;
+  if(!['ArrowUp','ArrowDown','Enter',' '].includes(key))return;
+  e.preventDefault();
+  if(!e.repeat)startDrive(key==='ArrowUp'?-1:key==='ArrowDown'?1:Number(e.target.dataset.dir),{key})
  });
+ on(window,'keyup',e=>{
+  if(held?.key===e.key){e.preventDefault();release()}
+ });
+ on(window,'blur',()=>{focused=false;sync()});
+ on(window,'focus',()=>{focused=true;inside=scope.matches(':hover');sync()});
  let wheelAt=-Infinity;
  on(scope,'wheel',e=>{
   if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY)||n<=slots)return;
   e.preventDefault();
   if(e.timeStamp-wheelAt<125)return;
   wheelAt=e.timeStamp;
-  advance(Math.sign(e.deltaY));
+  scrub(Math.round(pos)+Math.sign(e.deltaY));
   const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('.entry');
   if(b)show(+b.dataset.index)
  },{passive:false});
@@ -864,7 +933,8 @@ function makeIndex(){
  const resize=new ResizeObserver(measure),visibility=new IntersectionObserver(([s])=>{inView=s.isIntersecting;sync()});
  resize.observe(scope);visibility.observe(scope);
  on(reduce,'change',sync);on(document,'visibilitychange',sync);
- on(window,'pageshow',()=>{inside=scope.matches(':hover');sync()});
+ on(window,'pagehide',()=>{focused=false;sync()});
+ on(window,'pageshow',()=>{focused=true;inside=scope.matches(':hover');sync()});
  stopWheel=()=>{controller.abort();resize.disconnect();visibility.disconnect();cancelAnimationFrame(raf)};
  inside=scope.matches(':hover');measure();sync()
 }

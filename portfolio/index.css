@@ -252,7 +252,8 @@ dt{font-weight:550;color:var(--accent)}dd{white-space:pre-line}
 .project-arrow{display:grid;place-items:center;width:100%;height:36px;color:var(--blue);border-radius:5px}
 .project-arrow:last-child svg{transform:rotate(180deg)}
 .project-arrow:is(:hover,:focus-visible){color:var(--ink);background:#24567512}
-.project-arrow:active{background:#24567520}
+.project-arrows[data-driving="-1"] .project-arrow:first-child,
+.project-arrows[data-driving="1"] .project-arrow:last-child{color:var(--ink);background:#24567520}
 #home .projects{padding-right:26px;width:calc(90% + min(var(--gutter),58px) + 26px);max-width:451px}
 @media(max-width:1180px){#home .projects{width:calc(100% + var(--gutter) + 26px)}}
 @media(max-width:899px){#home .projects{width:calc(112% + var(--gutter) + 24px)}}
