@@ -731,7 +731,7 @@ function moreInfo(){
   about.append(block);
 }
 
-let stopWheel=()=>{},paused=false;
+let stopWheel=()=>{};
 function makeIndex(){
  stopWheel();
  const list=by('index'),scope=list.parentElement,order=projectOrder(),n=order.length,slots=Math.min(4,n);
@@ -744,15 +744,22 @@ function makeIndex(){
    hint.textContent=touch.matches?text('Swipe up or down · Tap to open','上下滑动 · 点按打开'):hint.dataset[code()]
  }
  on(touch,'change',instructions);instructions();
- const drawing=m('div','orbit'),pane=m('div','wheel-pane'),toggle=by('motion');
+ const drawing=m('div','orbit'),pane=m('div','wheel-pane');
  drawing.setAttribute('aria-hidden','true');
  drawing.innerHTML='<svg width="100%" height="100%" viewBox="0 0 100 500" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".85"><path d="M-8 2Q147 250 -8 498" opacity=".75"/><path d="M-21 2Q134 250 -21 498" stroke-dasharray="1 5"/>'+order.map(()=>'<path d="M0 -5l4 5-4 5-4-5Z" fill="#f9f7ef"/>').join('')+'</svg>';
  const marks=Array.from(drawing.querySelectorAll('path')).slice(2);
  list.replaceChildren(drawing,pane);
- const track=m('input','project-track');
- track.type='range';track.min=0;track.max=n-1;track.step=1;track.value=0;
- track.setAttribute('aria-label',text('First project in view','首行作品'));track.setAttribute('aria-orientation','vertical');
- if(n>slots)list.append(track);
+ const arrows=m('div','project-arrows');
+ if(n>slots){
+  for(const direction of [-1,1]){
+   const label=direction<0?text('Previous project','上一件作品'):text('Next project','下一件作品');
+   const arrow=btn('','project-arrow',()=>advance(direction));
+   arrow.setAttribute('aria-label',label);
+   arrow.innerHTML='<svg aria-hidden="true" width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21V3M3 10l7-7 7 7"/></svg>';
+   arrows.append(arrow)
+  }
+  list.append(arrows)
+ }
  const wrap=x=>(x%n+n)%n;
  let pos=0,step=0,row=0,bend=0,raf=0,last=0,inside=false,keyFocus=false,inView=false,drag=null,slid=false;
  const entries=order.map((i,k)=>{
@@ -777,10 +784,6 @@ function makeIndex(){
  // Each project has just one DOM node. Move it around the back only while fully clipped.
  function draw(){
   if(!step)return;
-  const front=wrap(Math.round(pos));
-  if(+track.value!==front||!track.hasAttribute('aria-valuetext')){
-   track.value=front;track.setAttribute('aria-valuetext',items[order[front]].name[lang]+' · '+(front+1)+' / '+n)
-  }
   entries.forEach((b,k)=>{
     const j=n>slots?wrap(k-pos+1)-1:k,y=j*step,t=(y+row/2)/(slots*step-step+row);
     const curve=(t-.5)*2;
@@ -807,31 +810,33 @@ function makeIndex(){
  }
  function sync(){
   cancelAnimationFrame(raf);raf=last=0;
-  toggle.hidden=n<=slots||reduce.matches;
-  toggle.dataset.paused=String(paused);
-  toggle.title=paused?text('Resume project scrolling','继续滚动作品'):text('Pause project scrolling','暂停滚动作品');
-  toggle.setAttribute('aria-label',toggle.title);
-  if(inView&&!inside&&!keyFocus&&!drag&&!paused&&!document.hidden&&!toggle.hidden)raf=requestAnimationFrame(tick)
+  if(n>slots&&inView&&!inside&&!keyFocus&&!drag&&!document.hidden&&!reduce.matches)raf=requestAnimationFrame(tick)
  }
  function scrub(value){
   pos=wrap(value);draw();show(-1)
  }
- on(toggle,'click',()=>{paused=!paused;sync()});
+ function advance(direction){
+  scrub(Math.round(pos)+direction)
+ }
+ // A mouse click on an already keyboard-focused arrow does not fire focusin again.
+ on(arrows,'pointerdown',()=>{keyFocus=false;sync()});
  on(scope,'pointerenter',e=>{if(e.pointerType!=='touch'){inside=true;sync()}});
  on(scope,'pointerleave',e=>{if(e.pointerType!=='touch'){inside=false;sync()}});
  on(scope,'focusin',e=>{keyFocus=e.target.matches(':focus-visible');sync()});
  on(scope,'focusout',()=>{keyFocus=false;sync()});
- on(scope,'keydown',()=>{keyFocus=true;sync()});
- on(track,'input',()=>scrub(+track.value));
- on(track,'pointerdown',()=>{inside=true;sync()});
- on(track,'pointerup',e=>{if(e.pointerType==='touch'){inside=false;sync()}});
+ on(scope,'keydown',e=>{
+  keyFocus=true;sync();
+  if(arrows.contains(e.target)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowUp','ArrowDown'].includes(e.key)){
+    e.preventDefault();advance(e.key==='ArrowUp'?-1:1)
+  }
+ });
  let wheelAt=-Infinity;
  on(scope,'wheel',e=>{
   if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY)||n<=slots)return;
   e.preventDefault();
   if(e.timeStamp-wheelAt<125)return;
   wheelAt=e.timeStamp;
-  scrub(Math.round(pos)+Math.sign(e.deltaY));
+  advance(Math.sign(e.deltaY));
   const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('.entry');
   if(b)show(+b.dataset.index)
  },{passive:false});
