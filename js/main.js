@@ -15,7 +15,11 @@
   if (filter) {
     for (const link of document.querySelectorAll("a.all, a.return, a.brand")) link.hash = filter;
     const next = document.querySelector("a.next-game");
-    if (next) next.search = "?from=" + filter;
+    if (next) {
+      const url = new URL(next.href);
+      url.searchParams.set("from", filter);
+      next.href = url.href;
+    }
   }
   function sync() {
     const id = location.hash.slice(1);

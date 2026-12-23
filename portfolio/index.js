@@ -156,19 +156,31 @@ window.focusProcessArt = function focusProcessArt(action, i, lang) {
 
 ;'use strict';
 (()=>{
-const {library:items,catalogue}=window.FolioData, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
+// The last project opens a separate gallery. Only games have chapters and embedded demos.
+const series={
+ id:'exhibits',name:['Interactive Exhibits','互动展项'],by:['Exhibit concept and direction','互动概念与设计指导'],
+ cover:'exhibits/carousel.webp',align:'42% 50%',
+ en:{format:'Interactive 3D · Three prototypes',role:'Independent project · Concept, direction and review',
+     hook:'Bank a jet, find shelter for reef fish or make music with a carousel.',
+     listing:'How does a plane turn? Where can a fish hide and still find food? Can one push play a whole tune? Explore each question in a hands-on 3D exhibit.'},
+ zh:{format:'三维互动 · 三件原型',role:'自主项目 · 概念、方向与体验把关',
+     hook:'让飞机转弯，帮珊瑚礁里的鱼找到藏身处，或用旋转木马编一段音乐。',
+     listing:'飞机怎样转弯？鱼躲在哪里，既安全又能觅食？推一次木马能奏出一整段旋律吗？在三个可操作的三维展项中寻找答案。'}
+};
+const items=[...window.FolioData.library,series];
+const {catalogue}=window.FolioData, $=s=>document.querySelector(s), by=id=>document.getElementById(id);
 const body=document.body, home=by('home'),detail=by('detail'),modal=by('viewer'),mount=by('media-root');
-const format=[['Deckbuilder','卡组构筑'],['Puzzle adventure','解谜冒险'],['Strategy & deduction','策略与推理'],['Card game','实体卡牌']];
-const accent=['#8e3d26','#235b74','#8e422b','#514574'];
+const format=[['Deckbuilder','卡组构筑'],['Puzzle adventure','解谜冒险'],['Strategy & deduction','策略与推理'],['Card game','实体卡牌'],['3D prototypes','三维互动原型']];
+const accent=['#8e3d26','#235b74','#8e422b','#514574','#17655e'];
 let lang=0,active=-1,preview=-1,chap=0,plate=0,focusReturn=false,mediaType='',dispose=null,epoch=0,source=null;
 let previousPreview=-1;const positions=new Map(),files=new Map();
-const text=(en,zh)=>lang?zh:en,code=()=>text('en','zh'),doc=i=>catalogue[items[i].id][code()];
+const text=(en,zh)=>lang?zh:en,code=()=>text('en','zh'),doc=i=>(items[i]===series?series:catalogue[items[i].id])[code()];
 const N=i=>('0'+(i+1)).slice(-2), m=(tag,cl,str)=>{let el=document.createElement(tag);if(cl)el.className=cl;if(str!=null)el.textContent=str;return el};
 function btn(title,cl,fn,id){let el=m('button',cl,title);el.type='button';if(id)el.id=id;el.onclick=fn;return el}
 function link(title,href,cl){let a=m('a',cl,title);a.href=href;if(/\.zip$/i.test(href))a.download='';else{a.target='_blank';a.rel='noopener'}return a}
 function img(src,alt=''){let im=new Image();im.alt=alt;im.src=src;return im}
 function script(file){if(!files.has(file))files.set(file,new Promise((resolve,reject)=>{let tag=m('script');tag.src='portfolio/'+file+'.js';tag.onload=resolve;tag.onerror=()=>{files.delete(file);reject(new Error('Could not load '+file))};document.head.append(tag)}));return files.get(file)}
-const cover=items.map((item,i)=>'portfolio/cover-'+i+'.webp');
+const cover=items.map((item,i)=>item.cover||'portfolio/cover-'+i+'.webp');
 function previewWords(i){
  return [m('h2','',items[i].name[lang]),m('div','credit',items[i].by[lang]),m('p','',doc(i).hook)]
 }
@@ -446,6 +458,11 @@ function endsightPrint(el){
 }
 function chooseArtwork(i,el){
  const a=items[i];el.classList.add('scene'+i);
+ if(a===series){
+    el.classList.add('exhibit-art');
+    for(const id of ['flight','reef','carousel'])el.append(artImage('exhibits/'+id+'.webp',''));
+    return
+ }
  if(field===2&&a.id==='endsight')return endsightPrint(el)
  if(field===2&&a.id==='circuit'){
     el.append(artImage('./assets/circuit-confession/preview/corridor-1080.webp',text('A puzzle in the arched corridor of Circuit Confession','Circuit Confession 拱廊中的谜题')));return
@@ -459,7 +476,12 @@ function chooseArtwork(i,el){
 let field=0;
 const fields=['','design','production'];
 function homeHash(){return '#'+code()+(field?'/'+fields[field]:'')}
-const exhibitHash=()=>'#exhibits'+(field?'?focus='+fields[field]:'');
+function exhibitURL(locale=code(),role=fields[field]){
+ const url=new URL('exhibits/',siteRoot);
+ if(locale==='zh')url.searchParams.set('lang','zh');
+ if(role&&fields.includes(role))url.searchParams.set('focus',role);
+ return url.href
+}
 function projectOrder(){
  const order=items.map((_,i)=>i);
  if(field!==2)return order;
@@ -477,7 +499,6 @@ function selectField(k){
  window.scrollTo(0,y)
 }
 function buildWorks(){
- if(by('exhibit-jump'))by('exhibit-jump').href=localizedURL(exhibitHash());
  const works=by('works'),title=headLine(text('Selected works','代表作品'),'01');
  by('statement').innerHTML=field===2?text('Game<br><em>production</em>','游戏<em>制作</em>'):text('I design<br><em>games.</em>','我设计<em>游戏。</em>');
  const intro=$('.about p');
@@ -499,13 +520,14 @@ function buildWorks(){
   const a=items[i],d=doc(i),area=m('article','work-item');area.id='work-'+a.id;area.style.setProperty('--accent',accent[i]);
   const reveal=()=>open(i,0),picture=btn('','work-picture',reveal);picture.setAttribute('aria-label',text('View ','查看')+a.name[lang]);chooseArtwork(i,picture);
   const copy=m('div','work-copy'),buttons=m('div','work-actions');
-  const more=btn(text('View project →','查看项目 →'),'work-open',reveal);more.dataset.index=i;
-  buttons.append(more,btn(a.action[lang],'lower-link work-demo',()=>media('try',i)),link(a.play[lang],a.href,'lower-link'));
-
-  const chosen=focusCase(i);
+  const isSeries=a===series;
+  const more=btn(isSeries?text('Choose an exhibit →','选择展项 →'):text('View project →','查看项目 →'),'work-open',reveal);more.dataset.index=i;
+  buttons.append(more);
+  if(!isSeries)buttons.append(btn(a.action[lang],'lower-link work-demo',()=>media('try',i)),link(a.play[lang],a.href,'lower-link'));
   copy.append(m('div','eyebrow',d.format),m('h3','',a.name[lang]),m('div','work-role',d.role));
   copy.append(m('p','decision-line',d.listing||d.hook));
-  if(field){
+  if(field&&!isSeries){
+    const chosen=focusCase(i);
     const path=m('div','role-path'),j=chosen.result??chosen.j;
     const link=btn(field===2?text('Production notes →','制作记录 →'):text('Design case study →','设计案例 →'),'lower-link role-link',()=>open(i,j));
     link.dataset.toSection=d.sections[j].id;
@@ -519,8 +541,8 @@ function buildProcess(){
  if(field===2)return renderProductionNotes(process);
  process.replaceChildren(headLine(text('Design process','设计过程'),'02'));
  const grid=m('div','process-grid');
- const fallback=items.map((a,i)=>{const j=[3,8,2,4][i],s=doc(i).sections[j];return {i,j,src:s.plates[0].src,[code()]:{title:s.title,body:s.paragraphs[0]}}});
- (extra?.process||fallback).forEach(row=>{
+ const rows=extra?.process??[3,8,2,4].map((j,i)=>{const s=doc(i).sections[j];return {i,j,src:s.plates[0].src,[code()]:{title:s.title,body:s.paragraphs[0]}}});
+ rows.forEach(row=>{
     const section=m('article','decision'),i=row.i,s=row[code()];section.style.setProperty('--accent',accent[i]);
     const action=btn('','decision-art',()=>open(i,row.j));action.setAttribute('aria-label',s.title);
     if(i===1||i===3)comparisonArt(action,i);
@@ -531,50 +553,17 @@ function buildProcess(){
  process.append(grid);
  if(window.focusProcessArt)grid.querySelectorAll(".decision-art").forEach((el,i)=>window.focusProcessArt(el,i,lang));
 }
-function buildExhibits(){
- const section=by('exhibits');
- if(!section)return;
- const title=headLine(text('Interactive exhibits','互动展项'),'04');
- title.querySelector('h2').id='exhibit-title';
- const gallery=link(text('Gallery ↗','合集（英文）↗'),'exhibits/','lower-link');
- gallery.setAttribute('aria-label',text('Exhibit gallery (opens in a new tab)','互动展项合集（英文，在新标签页打开）'));
- title.append(gallery);
- const grid=m('div','exhibit-grid');
- const exhibits=[
-  ['flight','Air in Motion',text('Bank a jet and compare the airflow and lift on its two wings.','让飞机向一侧倾斜，对比两翼的气流与升力。')],
-  ['reef','Reef Food Web',text('Trace a reef food chain and see what happens when fewer fish graze on algae.','顺着食物链看谁吃谁，再看看吃藻的鱼减少后，珊瑚礁有什么变化。')],
-  ['carousel','Carousel Beats',text('Swap gears to play eight notes with one push, then compose your own rhythm.','换一组齿轮，试着一推奏出八个音，再编一段自己的节奏。')]
- ];
- for(const [id,name,description] of exhibits){
-  const card=link('','exhibits/'+id+'/','exhibit-card');
-  const cover=artImage('exhibits/'+id+'.webp','');
-  cover.width=1092;cover.height=700;cover.fetchPriority='low';
-  const heading=m('h3','',name);
-  heading.lang='en';
-  const summary=m('p','',description);
-  summary.id='exhibit-'+id;
-  card.setAttribute('aria-label',text('Play exhibit: '+name+' (opens in a new tab)','试玩展项 '+name+'（英文，在新标签页打开）'));
-  card.setAttribute('aria-describedby',summary.id);
-  card.append(cover,heading,summary,m('span','lower-link',text('Play exhibit ↗','试玩展项（英文）↗')));
-  grid.append(card)
- }
- const credit=m('p','exhibit-credit',text(
-  'I directed and tested these independent prototypes. AI tools helped with research and writing and produced the models, code and music.',
-  '这三件原型是我的自主项目。我负责确定方向、试用和提出修改意见，AI 工具协助调研与写作，并生成模型、代码和音乐。'
- ));
- section.replaceChildren(title,grid,credit)
-}
 function buildHome(){
  const about=by('about'),bottom=by('contact-end'),extra=window.FolioHome;
- buildWorks();buildProcess();buildAnalysis();buildExhibits();
+ buildWorks();buildProcess();buildAnalysis();
  const profile=extra?.about?.[code()];
- about.replaceChildren(headLine(text('About me','关于我'),'05'));
+ about.replaceChildren(headLine(text('About me','关于我'),'04'));
  const info=m('div','bio-grid'),bio=m('div','bio-copy'),edu=m('div','background');
  bio.append(m('h3','', 'Sicheng (Acey) Wang'),m('p','',profile?.bio||text('I also run playtests, choose which prototypes to pursue and set priorities for each build.','我组织试玩、筛选原型，决定每个版本优先解决哪些问题。')));
  if(profile?.experience)bio.insertBefore(m('p','',profile.experience),bio.lastChild);
  edu.append(m('div','eyebrow',text('Education','教育经历')),m('p','',profile?.education||$('.university').textContent),m('div','eyebrow',text('Availability','求职计划')),m('p','',$('.available').textContent));
  info.append(bio,edu);about.append(info);
- bottom.replaceChildren(headLine(text('Contact','联系我'),'06'));
+ bottom.replaceChildren(headLine(text('Contact','联系我'),'05'));
  const links=m('div','contact-links');
  const mail=link('acey.wang.game@gmail.com ↗',by('email').href,'mail');mail.removeAttribute('target');
  links.append(mail);
@@ -742,23 +731,137 @@ function moreInfo(){
   about.append(block);
 }
 
+let stopWheel=()=>{},paused=false;
 function makeIndex(){
- const list=by('index');list.replaceChildren();
- const drawing=m('div','orbit');drawing.setAttribute('aria-hidden','true');
- drawing.innerHTML='<svg width="100%" height="100%" viewBox="0 0 100 500" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".85"><path d="M-8 2Q147 250 -8 498" opacity=".75"/><path d="M-21 2Q134 250 -21 498" stroke-dasharray="1 5"/>'+[95,198,302,405].map(y=>{const x=-8+310*((y-2)/496)*(1-(y-2)/496);return '<path d="M'+x+' '+(y-5)+'l4 5-4 5-4-5Z" fill="#f9f7ef"/>'}).join('')+'</svg>';
- list.append(drawing);
- projectOrder().forEach(i=>{
-  const item=items[i];
-  const b=btn('','entry',()=>open(i));b.dataset.index=i;b.style.setProperty('--tone',accent[i]);
+ stopWheel();
+ const list=by('index'),scope=list.parentElement,order=projectOrder(),n=order.length,slots=Math.min(4,n);
+ const controller=new AbortController(),signal=controller.signal;
+ const on=(el,event,fn,opt)=>el.addEventListener(event,fn,{...opt,signal});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const touch=matchMedia('(hover: none), (pointer: coarse)');
+ const hint=scope.querySelector('.explain');
+ function instructions(){
+   hint.textContent=touch.matches?text('Swipe up or down · Tap to open','上下滑动 · 点按打开'):hint.dataset[code()]
+ }
+ on(touch,'change',instructions);instructions();
+ const drawing=m('div','orbit'),pane=m('div','wheel-pane'),toggle=by('motion');
+ drawing.setAttribute('aria-hidden','true');
+ drawing.innerHTML='<svg width="100%" height="100%" viewBox="0 0 100 500" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".85"><path d="M-8 2Q147 250 -8 498" opacity=".75"/><path d="M-21 2Q134 250 -21 498" stroke-dasharray="1 5"/>'+order.map(()=>'<path d="M0 -5l4 5-4 5-4-5Z" fill="#f9f7ef"/>').join('')+'</svg>';
+ const marks=Array.from(drawing.querySelectorAll('path')).slice(2);
+ list.replaceChildren(drawing,pane);
+ const track=m('input','project-track');
+ track.type='range';track.min=0;track.max=n-1;track.step=1;track.value=0;
+ track.setAttribute('aria-label',text('First project in view','首行作品'));track.setAttribute('aria-orientation','vertical');
+ if(n>slots)list.append(track);
+ const wrap=x=>(x%n+n)%n;
+ let pos=0,step=0,row=0,bend=0,raf=0,last=0,inside=false,keyFocus=false,inView=false,drag=null,slid=false;
+ const entries=order.map((i,k)=>{
+  const item=items[i],b=btn('','entry',()=>open(i));
+  b.dataset.index=i;b.style.setProperty('--tone',accent[i]);
   b.setAttribute('aria-label',text('Open project','打开作品')+' · '+item.name[lang]);
-  const picture=img('portfolio/small-'+i+'.webp');picture.style.objectPosition=i?item.align:'58% 12%';
+  const picture=img(item.cover||'portfolio/small-'+i+'.webp');picture.style.objectPosition=i?item.align:'58% 12%';
   const meta=m('span','meta');meta.append(m('span','title',item.name[lang]),m('span','type',format[i]?.[lang]||doc(i).format));
-  const thumb=m('span','thumb');thumb.append(picture);b.append(thumb,meta);b.onpointerenter=e=>{if(e.pointerType!=='touch'&&!focusReturn)show(i)};
-  b.onpointermove=()=>{if(!focusReturn&&preview!==i)show(i)};
+  const thumb=m('span','thumb');thumb.append(picture);b.append(thumb,meta);
+  b.onpointerenter=e=>{if(e.pointerType!=='touch'&&!drag&&!focusReturn)show(i)};
+  b.onpointermove=e=>{if(e.pointerType!=='touch'&&!drag&&!focusReturn&&preview!==i)show(i)};
   b.onpointerleave=()=>{if(preview===i)show(-1)};
-  b.onfocus=()=>{if(!focusReturn&&b.matches(':focus-visible'))show(i)};
-  b.onblur=()=>{if(preview===i)show(-1)};list.append(b);
- })
+  b.onfocus=()=>{
+    if(!b.matches(':focus-visible')&&!focusReturn)return;
+    const slot=wrap(k-pos);
+    if(n>slots&&slot>slots-1){pos=wrap(k-(slot>=n-1?0:slots-1));draw()}
+    if(!focusReturn)show(i)
+  };
+  b.onblur=()=>{if(preview===i)show(-1)};
+  pane.append(b);return b
+ });
+ // Each project has just one DOM node. Move it around the back only while fully clipped.
+ function draw(){
+  if(!step)return;
+  const front=wrap(Math.round(pos));
+  if(+track.value!==front||!track.hasAttribute('aria-valuetext')){
+   track.value=front;track.setAttribute('aria-valuetext',items[order[front]].name[lang]+' · '+(front+1)+' / '+n)
+  }
+  entries.forEach((b,k)=>{
+    const j=n>slots?wrap(k-pos+1)-1:k,y=j*step,t=(y+row/2)/(slots*step-step+row);
+    const curve=(t-.5)*2;
+    b.style.transform='translate3d('+(-bend*curve*curve).toFixed(2)+'px,'+y.toFixed(2)+'px,0)';
+    // Only soften a row crossing the clip, never fade a fully visible title.
+    const visible=Math.min(1,Math.max(0,1+y/row),Math.max(0,1+(slots-1-j)*step/row));
+    b.style.opacity=String(visible*visible);
+    b.style.pointerEvents=visible<.2?'none':'';
+    const sy=(.12+t)*500/1.24,q=(sy-2)/496;
+    marks[k].setAttribute('transform','translate('+(-8+310*q*(1-q)).toFixed(2)+' '+sy.toFixed(2)+')');
+    marks[k].style.opacity=String(Math.min(1,Math.max(0,1+j),Math.max(0,slots-j)))
+  })
+ }
+ function measure(){
+  if(!list.clientWidth)return;
+  row=Math.max(...entries.map(b=>b.getBoundingClientRect().height));
+  step=row+parseFloat(getComputedStyle(list).rowGap);
+  bend=Math.min(24,list.clientWidth*.085);
+  list.style.height=((slots-1)*step+row)+'px';draw()
+ }
+ function tick(now){
+  if(last)pos=wrap(pos+Math.min(60,now-last)/6500);
+  last=now;draw();raf=requestAnimationFrame(tick)
+ }
+ function sync(){
+  cancelAnimationFrame(raf);raf=last=0;
+  toggle.hidden=n<=slots||reduce.matches;
+  toggle.dataset.paused=String(paused);
+  toggle.title=paused?text('Resume project scrolling','继续滚动作品'):text('Pause project scrolling','暂停滚动作品');
+  toggle.setAttribute('aria-label',toggle.title);
+  if(inView&&!inside&&!keyFocus&&!drag&&!paused&&!document.hidden&&!toggle.hidden)raf=requestAnimationFrame(tick)
+ }
+ function scrub(value){
+  pos=wrap(value);draw();show(-1)
+ }
+ on(toggle,'click',()=>{paused=!paused;sync()});
+ on(scope,'pointerenter',e=>{if(e.pointerType!=='touch'){inside=true;sync()}});
+ on(scope,'pointerleave',e=>{if(e.pointerType!=='touch'){inside=false;sync()}});
+ on(scope,'focusin',e=>{keyFocus=e.target.matches(':focus-visible');sync()});
+ on(scope,'focusout',()=>{keyFocus=false;sync()});
+ on(scope,'keydown',()=>{keyFocus=true;sync()});
+ on(track,'input',()=>scrub(+track.value));
+ on(track,'pointerdown',()=>{inside=true;sync()});
+ on(track,'pointerup',e=>{if(e.pointerType==='touch'){inside=false;sync()}});
+ let wheelAt=-Infinity;
+ on(scope,'wheel',e=>{
+  if(e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY)||n<=slots)return;
+  e.preventDefault();
+  if(e.timeStamp-wheelAt<125)return;
+  wheelAt=e.timeStamp;
+  scrub(Math.round(pos)+Math.sign(e.deltaY));
+  const b=document.elementFromPoint(e.clientX,e.clientY)?.closest('.entry');
+  if(b)show(+b.dataset.index)
+ },{passive:false});
+ on(pane,'pointerdown',e=>{
+  slid=false;
+  if(e.pointerType!=='touch'||n<=slots)return;
+  drag={y:e.clientY,start:pos,id:e.pointerId};sync()
+ });
+ on(pane,'pointermove',e=>{
+  if(drag?.id!==e.pointerId)return;
+  const dy=drag.y-e.clientY;
+  if(!slid&&Math.abs(dy)<7)return;
+  if(!slid)pane.setPointerCapture(e.pointerId);
+  slid=true;scrub(drag.start+dy/step)
+ });
+ // A handled vertical swipe must not turn the next tap into a browser fling stop.
+ on(pane,'touchmove',e=>{if(slid&&e.cancelable&&e.touches.length===1)e.preventDefault()},{passive:false});
+ function finish(e){
+  if(drag?.id!==e.pointerId)return;
+  if(slid)scrub(Math.round(pos));
+  drag=null;sync()
+ }
+ on(pane,'pointerup',finish);on(pane,'pointercancel',finish);
+ on(pane,'click',e=>{if(slid&&e.detail){slid=false;e.preventDefault();e.stopPropagation()}},{capture:true});
+ const resize=new ResizeObserver(measure),visibility=new IntersectionObserver(([s])=>{inView=s.isIntersecting;sync()});
+ resize.observe(scope);visibility.observe(scope);
+ on(reduce,'change',sync);on(document,'visibilitychange',sync);
+ on(window,'pageshow',()=>{inside=scope.matches(':hover');sync()});
+ stopWheel=()=>{controller.abort();resize.disconnect();visibility.disconnect();cancelAnimationFrame(raf)};
+ inside=scope.matches(':hover');measure();sync()
 }
 function localize(){
  document.documentElement.lang=text('en','zh-CN');
@@ -790,7 +893,7 @@ function restoreOrigin(last){
 const siteRoot=new URL('./',document.baseURI);
 document.querySelector('base').href=siteRoot.href;
 const localizedURL=hash=>location.protocol==='file:'?new URL(hash,location.href).href:new URL((code()==='zh'?'zh/':'')+hash,siteRoot).href;
-const oldTargets={exhibits:'exhibits',work:'works',design:'works',production:'works',perspective:'perspective','opinion-question':'perspective',main:'home',top:'top'};
+const oldTargets={work:'works',design:'works',production:'works',perspective:'perspective','opinion-question':'perspective',main:'home',top:'top'};
 const skip=document.querySelector('.skip-to-content');
 skip.onclick=e=>{
  e.preventDefault();
@@ -800,10 +903,10 @@ skip.onclick=e=>{
 history.scrollRestoration='manual';
 const path=()=>active<0?homeHash():'#'+code()+'/'+items[active].id+(chap?'/'+doc(active).sections[chap].id:'')+(field?'?focus='+fields[field]:'');
 function remember(){if(active>=0)positions.set(active,[chap,plate])}
-function update(push=false,hash=path()){
+function update(push=false){
  const depth=history.state?.depth||0;
  const state={project:active,chapter:chap,plate,homeY,returnPoint,depth:active<0?0:push&&(depth||history.state?.project===-1)?depth+1:depth};
- history[push?'pushState':'replaceState'](state,'',localizedURL(hash))
+ history[push?'pushState':'replaceState'](state,'',localizedURL(path()))
 }
 function returnHome(){
  if(modal.open){closeMedia();return}
@@ -815,11 +918,11 @@ function open(i,explicit=0){
  if(i<0||i>=items.length||active===i)return;
  if(active<0){
     homeY=scrollY;saveOrigin();
-    // Returning from a game should restore the control that opened it, even after an exhibit jump.
     history.replaceState({...history.state,homeY,returnPoint},'',localizedURL(homeHash()));
  }else{
     history.replaceState({...history.state,articleY:scrollY,viewport:innerWidth+'x'+innerHeight,locale:code()},'',location.href)
  }
+ if(items[i]===series){location.assign(exhibitURL());return}
  render(i,explicit,0);update(true)
 }
 function render(i,k=0,p=0){
@@ -844,9 +947,11 @@ function fromURL(){
  const [loc,query]=location.hash.slice(1).split('?');
  let [locale,id,section]=loc.split('/'),i=items.findIndex(t=>t.id===id);
  const legacy=Object.hasOwn(oldTargets,loc)?oldTargets[loc]:null;
- if(!locale||legacy)locale=/\/zh\/(?:index\.html)?$/.test(location.pathname)?'zh':'en';
+ if(!locale||legacy||loc==='exhibits')locale=/\/zh\/(?:index\.html)?$/.test(location.pathname)?'zh':'en';
  if(legacy==='works')id=loc;
- if(legacy==='exhibits')id=new URLSearchParams(query).get('focus');
+ if(loc==='exhibits'||items[i]===series){
+   location.replace(exhibitURL(locale,new URLSearchParams(query).get('focus')||''));return
+ }
  const wasField=field;
  field=Math.max(0,fields.indexOf(i<0?id:new URLSearchParams(query).get('focus')));
  if(i<0&&homeLocale)locale=homeLocale;
@@ -857,7 +962,6 @@ function fromURL(){
  const j=i<0?0:Math.max(0,doc(i).sections.findIndex(s=>s.id===section));
  const previous=history.state;
  render(i,j,previous?.plate||0);
- if(legacy==='exhibits')by('exhibits')?.focus({preventScroll:true});
  if(legacy&&i<0){by(legacy)?.scrollIntoView({block:'start',behavior:'instant'});homeY=scrollY}
  if(i>=0&&previous?.articleY!=null&&previous.project===i&&previous.locale===code()&&previous.viewport===innerWidth+'x'+innerHeight){
    window.scrollTo({top:previous.articleY,behavior:'instant'});
@@ -867,15 +971,9 @@ function fromURL(){
    });
    if(target&&by('part-'+j).getBoundingClientRect().top<0)target.focus({preventScroll:true})
  }
- update(false,legacy==='exhibits'?exhibitHash():path())
+ update()
 }
 window.addEventListener('popstate',fromURL);
-// A repeated jump in a filtered view has no native fragment target or popstate event.
-by('exhibit-jump')?.addEventListener('click',e=>{
- if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&location.href===e.currentTarget.href){
-   e.preventDefault();fromURL()
- }
-});
 by('home-link').onclick=e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();if(active<0)window.scrollTo(0,0);returnHome()}};
 by('lang').onclick=()=>{if(active<0)homeY=scrollY;lang=1-lang;localize();render(active,chap,plate);update();if(active<0||!chap)by('lang').focus({preventScroll:true})};
 function jump(k,focus=false){
@@ -1062,7 +1160,9 @@ document.addEventListener('keydown',e=>{
  else if(/^[1-9]$/.test(k)&&+k<=items.length)open(projectOrder()[+k-1]);
  else if(active<0&&(e.target.closest('#index')&&e.target.getBoundingClientRect().bottom>0||e.target===document.body&&scrollY===0)&&['ArrowDown','ArrowUp'].includes(k)){
     e.preventDefault();const all=[...document.querySelectorAll('.entry')],i=all.indexOf(document.activeElement),v=k==='ArrowDown'?1:-1;
-    all[(i<0?(v===1?0:all.length-1):(i+v+all.length)%all.length)].focus({preventScroll:true})
+    const next=all[i<0?(v===1?0:all.length-1):(i+v+all.length)%all.length];
+    next.focus({preventScroll:true});
+    if(next.getBoundingClientRect().bottom>innerHeight||next.getBoundingClientRect().top<0)next.scrollIntoView({block:'nearest'})
  }else if(active>=0&&['ArrowRight','ArrowLeft'].includes(k))turn(chap+(k==='ArrowRight'?1:-1))
 });
 fromURL()

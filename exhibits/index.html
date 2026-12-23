@@ -10,7 +10,7 @@
 <meta property="og:description" content="Explore flight, coral reefs and musical gears in three playable 3D exhibits.">
 <meta property="og:image" content="https://aceywang.github.io/exhibits/flight.webp">
 <title>Interactive exhibits · Sicheng (Acey) Wang</title>
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 
 <style>
 @font-face{font-family:News;src:url('../portfolio/normal.woff2') format('woff2');font-weight:200 800;font-display:swap}
@@ -63,6 +63,24 @@ footer .year{letter-spacing:.1em;font-size:12px;font-weight:550;white-space:nowr
 .intro{margin:26px 0 23px}.intro p{margin-top:8px;font-size:15px}h1{font-size:clamp(32px,8.7vw,55px)}
 nav{grid-template-columns:1fr;gap:36px}.meta{margin-top:13px}.subject{font-size:12px;gap:10px}.meta svg{width:30px}h2{font-size:32px;margin:6px 0 8px}.project p{max-width:44ch;margin-bottom:15px}.launch{font-size:15px}footer{flex-wrap:wrap;margin-top:35px;font-size:14px}.art{aspect-ratio:1.58}}
 @media(prefers-reduced-motion:reduce){.project .art img,.project .launch,.project .launch svg{transition:none;transform:none!important}}
+.navigation,.detailSwitch,.header-links{display:flex;align-items:center;gap:clamp(15px,2.15vw,38px)}
+.navigation{justify-content:space-between;min-height:60px;border-bottom:1px solid var(--rule);flex-wrap:wrap;padding-block:15px;font-size:clamp(14px,1.1vw,20px)}
+.detailSwitch{flex-wrap:wrap}
+.navigation a:hover,.next:hover{text-decoration:underline;text-underline-offset:4px}
+.navigation [aria-current]{color:#305f77;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.return,.next{color:#285972;font-weight:600}
+.next{white-space:nowrap}
+#lang{border-left:1px solid var(--rule);padding-left:1em}
+footer{align-items:baseline}
+@media(max-width:960px){.navigation,.detailSwitch,footer{flex-wrap:wrap;gap:12px 18px}.detailSwitch{font-size:14px}}
+@media(max-width:600px){
+ header{flex-wrap:wrap;padding-block:15px;gap:10px}
+ .header-links{gap:12px}
+ .detailSwitch{display:grid;grid-template-columns:auto auto;gap:10px 14px;font-size:13px}
+ .detailSwitch [aria-current]{grid-column:1/-1}
+ .return{width:100%}
+ .intro h1{font-size:clamp(33px,9vw,54px)}
+}
 </style>
 </head>
 <body>
@@ -70,8 +88,12 @@ nav{grid-template-columns:1fr;gap:36px}.meta{margin-top:13px}.subject{font-size:
 <symbol id="go" viewBox="0 0 24 24"><path d="M3 12H20M13 5L20 12 13 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
 </defs></svg>
 <div class="shell">
-<header><a class="identity" href="../#exhibits" aria-label="Sicheng (Acey) Wang, back to portfolio"><img alt="" src="../assets/logo.svg" width="32" height="34">Sicheng (Acey) Wang</a>
-<a href="mailto:acey.wang.game@gmail.com">Email me <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg></a></header>
+<header><a class="identity" href="../" aria-label="Sicheng (Acey) Wang, back to portfolio"><img alt="" src="../assets/logo.svg" width="32" height="34">Sicheng (Acey) Wang</a>
+<div class="header-links"><a href="mailto:acey.wang.game@gmail.com"><span data-zh="邮件联系">Email me</span> <svg class="arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19L19 5M6 5H19V18" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg></a>
+<a id="lang" href="?lang=zh" data-zh="English">中文</a></div></header>
+<div class="navigation" role="navigation" aria-label="Project navigation">
+<a class="return" href="../" data-zh="← 全部作品">← All projects</a><div class="detailSwitch"></div>
+</div>
 <main>
 <div class="intro"><h1>Interactive <i>exhibits</i></h1><p>Choose a prototype to try it in your browser.</p></div>
 <nav aria-label="Interactive prototypes">
@@ -98,7 +120,9 @@ nav{grid-template-columns:1fr;gap:36px}.meta{margin-top:13px}.subject{font-size:
 </a>
 </nav>
 </main>
-<footer><p><strong>Independent student work.</strong> I directed and tested these exhibits. AI tools helped with research and writing and produced the models, code and music.</p><span class="year">2026</span></footer>
+<footer><p><strong data-zh="独立学生作品。">Independent student work.</strong> <span data-zh="我负责确定方向、试用和提出修改意见。AI 工具协助调研与写作，并生成模型、代码和音乐。">I directed and tested these exhibits. AI tools helped with research and writing and produced the models, code and music.</span></p>
+<a class="next" href="../#en/famnesia">Next project · Famnesia →</a></footer>
 </div>
+<script src="./gallery.js"></script>
 </body>
 </html>
