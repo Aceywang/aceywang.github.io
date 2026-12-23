@@ -1,5 +1,6 @@
 // Keep navigation independent of each WebGL scene, including while its bundle loads.
-(()=>{
+// Resolve locale and return links before the browser can act on fallback URLs.
+document.addEventListener('DOMContentLoaded',()=>{
  const url=new URL(location.href);
  const gallery=new URL('../',url);
  const zh=url.searchParams.get('lang')==='zh',focus=url.searchParams.get('focus');
@@ -64,4 +65,4 @@
  leaveFull.onclick=()=>document.exitFullscreen();
  document.addEventListener('fullscreenchange',()=>{leaveFull.hidden=!document.fullscreenElement});
  mount()
-})();
+},{once:true});

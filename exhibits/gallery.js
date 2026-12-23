@@ -1,5 +1,6 @@
 // The gallery is a real page. Only the chosen exhibit gets its own player.
-(()=>{
+// Resolve locale and return links before the browser can act on fallback URLs.
+document.addEventListener('DOMContentLoaded',()=>{
  const url=new URL(location.href);
  const zh=url.searchParams.get('lang')==='zh';
  const role=url.searchParams.get('focus')||url.searchParams.get('from');
@@ -78,4 +79,4 @@
    if(e.key==='Escape')all.click();
    else if(/^[1-4]$/.test(e.key))gameLinks[+e.key-1].click()
  })
-})();
+},{once:true});
